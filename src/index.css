@@ -360,3 +360,72 @@ html.dark.liquid-glass .glass-dock-thumb-dragging {
     inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
     0 8px 24px -4px rgba(37, 99, 235, 0.50);
 }
+
+/* Stili dei marker personalizzati per la mappa interattiva Leaflet */
+.leaflet-container {
+  background: #e2e8f0;
+  font-family: inherit;
+}
+
+.dark .leaflet-container {
+  background: #0f172a;
+}
+
+.discovery-pin-host {
+  background: transparent;
+  border: 0;
+}
+
+.discovery-map-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+  transform: translate(-50%, -50%);
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border: 1.5px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dark .discovery-map-pin {
+  background: rgba(17, 24, 39, 0.96);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.discovery-map-pin-selected {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+}
+
+.discovery-pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.discovery-pin-dist {
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.discovery-user-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.28);
+}

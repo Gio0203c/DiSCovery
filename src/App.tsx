@@ -11,8 +11,8 @@ import { BottomNav, type AppTab } from './components/BottomNav';
 import { CanteenInfoSheet } from './components/CanteenInfoSheet';
 import { DishDetailSheet } from './components/DishDetailSheet';
 import { Header, type ThemePreference } from './components/Header';
-import { HistoryDbView } from './components/HistoryDbView';
-import { SearchView } from './components/SearchView';
+import { MapView } from './components/MapView';
+import { RecipesSearchView } from './components/RecipesSearchView';
 import { TodayView } from './components/TodayView';
 import { VivendaCycleView } from './components/VivendaCycleView';
 import { useLocalStorage } from './hooks/useLocalStorage';
@@ -191,9 +191,26 @@ export function App() {
     }
   };
 
-  const handleJumpToMenu = (dayOfWeek: number, meal: MealType) => {
+  const [focusTarget, setFocusTarget] = useState<{
+    canteenId: CanteenId;
+    seq: number;
+  } | null>(null);
+
+  const handleJumpToMenu = (
+    dayOfWeek: number,
+    meal: MealType,
+    canteenId?: CanteenId,
+  ) => {
     setSelectedDayOfWeek(dayOfWeek);
     setSelectedMeal(meal);
+    if (canteenId) {
+      setFocusTarget((prev) => ({ canteenId, seq: (prev?.seq ?? 0) + 1 }));
+    }
+    setActiveTab('today');
+  };
+
+  const handleSelectCanteenFromMap = (canteenId: CanteenId) => {
+    setFocusTarget((prev) => ({ canteenId, seq: (prev?.seq ?? 0) + 1 }));
     setActiveTab('today');
   };
 
@@ -273,6 +290,8 @@ export function App() {
                 favorites={favorites}
                 excludedAllergens={excludedAllergens}
                 hideIncompatible={hideIncompatible}
+                focusTarget={focusTarget}
+                onFocusConsumed={() => setFocusTarget(null)}
                 onSelectWeek={(weekId) => void selectWeek(weekId)}
                 onSelectDay={handleSelectDay}
                 onSelectMeal={setSelectedMeal}
@@ -285,23 +304,30 @@ export function App() {
               />
             )}
 
-            {activeTab === 'search' && (
-              <SearchView
+            {activeTab === 'recipes' && (
+              <RecipesSearchView
                 menuPayload={activeWeekMenu}
-                dishesDb={dishesDb}
-                onJumpToMenu={handleJumpToMenu}
-                onOpenDish={handleOpenDish}
-                onOpenRecord={handleOpenRecord}
-              />
-            )}
-
-            {activeTab === 'history' && (
-              <HistoryDbView
                 dishesDb={dishesDb}
                 weeksIndex={weeksIndex}
                 dieteticsIndex={dieteticsIndex}
+                onJumpToMenu={handleJumpToMenu}
+                onOpenDish={handleOpenDish}
                 onOpenRecord={handleOpenRecord}
-                onOpenArchivedWeek={(weekId) => void handleOpenArchivedWeek(weekId)}
+                onOpenArchivedWeek={(weekId) =>
+                  void handleOpenArchivedWeek(weekId)
+                }
+              />
+            )}
+
+            {activeTab === 'map' && (
+              <MapView
+                menuPayload={activeWeekMenu}
+                romeNow={romeNow}
+                selectedDayOfWeek={selectedDayOfWeek}
+                selectedMeal={selectedMeal}
+                favorites={favorites}
+                resolvedDark={resolvedDark}
+                onSelectCanteen={handleSelectCanteenFromMap}
               />
             )}
 

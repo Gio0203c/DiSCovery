@@ -20,8 +20,8 @@ Web App & PWA mobile-first per consultare i menù, gli orari di apertura, le sch
 ## Funzionalità principali
 
 - **Menù del giorno (`Menù`)**: swipe orizzontale centrato su una mensa alla volta, selettore giorni Lun–Sab, switch **Pranzo / Cena** a tutta larghezza, isole portate colorate, stato live (*Aperta ora / Apre alle ... / Chiusa oggi*), distinzione netta tra **`Veg`** e **`Vegano`**, filtro allergeni UE 1–14, mense preferite, tema **Chiaro / Scuro** e modalità **Liquid Glass (iOS 26)** o **Classico**.
-- **Ricerca istantanea (`Cerca`)**: ricerca testuale locale nella settimana corrente o nell'intero ricettario storico (senza backend né database SQL).
-- **Ricettario & Schede dietetiche (`Ricettario`)**: raccoglie tutti i piatti serviti con link diretti alla ricerca di ricette su Google e YouTube, accesso opzionale alle settimane archiviate e integrazione delle **248 tabelle dietetiche ufficiali di Castro Laurenziano** (ingredienti con grammatura netta, peso a cotto, kcal, macronutrienti, minerali e allergeni UE).
+- **Ricettario & Cerca (`Ricettario`)**: vista unificata con barra di ricerca locale (nessun backend né SQL), switch rapido tra **Settimana** (salto diretto a giorno/turno/mensa) e **Ricettario** completo con link a Google/YouTube, **248 tabelle dietetiche ufficiali di Castro Laurenziano** e archivio delle settimane passate.
+- **Mappa & Vicinanza (`Mappa`)**: mappa interattiva Leaflet di Roma (tema chiaro/scuro automatico) con pin di stato live delle 6 mense, geolocalizzazione manuale lato client (*privacy-first*), calcolo di distanza e minuti a piedi e indicazioni pedonali dirette.
 - **Ciclo Vivenda (`Vivenda`)**: calcola automaticamente la settimana attiva (`Sett. I–IV` su rotazione di 4 settimane) mostrando le date reali di **Castro Laurenziano** e **Roma Tre**.
 - **PWA installabile e uso Offline**:
   - Salvataggio automatico del pacchetto settimanale e del ricettario in `localStorage` + Service Worker precache (`sw.js`) con supporto offline su iPhone e Android.
@@ -51,10 +51,10 @@ DiSCovery/
 │   ├── import-castro-dietetics.py  # Estrattore PDF tabelle dietetiche (248 schede + allergeni)
 │   └── scrape.ts                   # Scraper parallelo CIMAS + generatore Vivenda + rebuild DB
 ├── src/
-│   ├── components/                 # Viste UI e modali mobile-first (Today, Search, Ricettario, Vivenda)
+│   ├── components/                 # Viste UI e modali mobile-first (Menù, Ricettario, Mappa, Vivenda)
 │   ├── hooks/                      # Hook caricamento JSON, persistenza offline e preferenze locali
-│   └── lib/                        # Parser CIMAS, lookup dietetico, ricette, rotazione Vivenda e fuso Roma
-├── tests/                          # Suite Vitest (parser, rotazione, orari, dietetica, DB, cache offline)
+│   └── lib/                        # Parser CIMAS, geo/distanze, lookup dietetico, ricette, Vivenda e fuso Roma
+├── tests/                          # Suite Vitest (parser, geo, rotazione, orari, dietetica, DB, cache offline)
 └── LICENSE                         # Licenza GNU Affero General Public License v3.0 (AGPLv3)
 ```
 

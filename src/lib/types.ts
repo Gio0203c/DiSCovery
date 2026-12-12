@@ -106,6 +106,11 @@ export interface CanteenMetadata {
   provider: Provider;
   sourceUrl?: string;
   mapsUrl: string;
+  /** Coordinate geografiche per mappa interattiva e calcolo della distanza. */
+  coords: {
+    lat: number;
+    lng: number;
+  };
   defaultHoursSummary: string;
   defaultSchedule: WeekSchedule;
   defaultNotes?: string;

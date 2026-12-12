@@ -18,6 +18,7 @@ export const CANTEENS: CanteenMetadata[] = [
     sourceUrl: 'https://www.cimasristorazione.com/menu-mense/universita-roma-1/',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Mensa+Universitaria+Via+Cesare+De+Lollis+24b+Roma',
+    coords: { lat: 41.9009, lng: 12.5154 },
     defaultHoursSummary: 'Lun–Ven 11:45–15:00 · 18:45–21:00 · Sab 11:45–15:00',
     defaultSchedule: {
       1: { pranzo: { open: '11:45', close: '15:00' }, cena: { open: '18:45', close: '21:00' } },
@@ -40,6 +41,7 @@ export const CANTEENS: CanteenMetadata[] = [
     sourceUrl: 'https://www.cimasristorazione.com/menu-mense/casal-bertone/',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Residenza+Universitaria+Casal+Bertone+Via+Cesare+Ricotti+26+Roma',
+    coords: { lat: 41.8984, lng: 12.5353 },
     defaultHoursSummary: 'Lun–Ven 12:00–15:00 · 19:00–21:00 · Sab 12:00–15:00',
     defaultSchedule: {
       1: { pranzo: { open: '12:00', close: '15:00' }, cena: { open: '19:00', close: '21:00' } },
@@ -62,6 +64,7 @@ export const CANTEENS: CanteenMetadata[] = [
     provider: 'vivenda',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Mensa+Universitaria+Via+del+Castro+Laurenziano+9+Roma',
+    coords: { lat: 41.9054, lng: 12.5184 },
     defaultHoursSummary: 'Lun–Ven 11:45–15:00 (solo pranzo)',
     defaultSchedule: {
       1: { pranzo: { open: '11:45', close: '15:00' } },
@@ -83,6 +86,7 @@ export const CANTEENS: CanteenMetadata[] = [
     provider: 'vivenda',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Mensa+Universitaria+Via+della+Vasca+Navale+79+Roma',
+    coords: { lat: 41.8559, lng: 12.4699 },
     defaultHoursSummary: 'Lun–Ven 12:00–15:00 (solo pranzo)',
     defaultSchedule: {
       1: { pranzo: { open: '12:00', close: '15:00' } },
@@ -105,6 +109,7 @@ export const CANTEENS: CanteenMetadata[] = [
     sourceUrl: 'https://www.cimasristorazione.com/menu-mense/sette-sale/',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Mensa+Universitaria+Via+delle+Sette+Sale+29+Roma',
+    coords: { lat: 41.8931, lng: 12.4952 },
     defaultHoursSummary: 'Lun–Ven 12:00–15:00 (solo pranzo)',
     defaultSchedule: {
       1: { pranzo: { open: '12:00', close: '15:00' } },
@@ -125,6 +130,7 @@ export const CANTEENS: CanteenMetadata[] = [
     sourceUrl: 'https://www.cimasristorazione.com/menu-mense/foro-italico-roma/',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Mensa+Foro+Italico+Piazza+Lauro+de+Bosis+6+Roma',
+    coords: { lat: 41.9301, lng: 12.4584 },
     defaultHoursSummary: 'Lun–Ven 12:00–15:00 (solo pranzo)',
     defaultSchedule: {
       1: { pranzo: { open: '12:00', close: '15:00' } },

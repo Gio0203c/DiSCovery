@@ -60,6 +60,8 @@ interface TodayViewProps {
   favorites: CanteenId[];
   excludedAllergens: number[];
   hideIncompatible: boolean;
+  focusTarget?: { canteenId: CanteenId; seq: number } | null;
+  onFocusConsumed?: () => void;
   onSelectWeek: (weekId: string) => void;
   onSelectDay: (dayOfWeek: number) => void;
   onSelectMeal: (meal: MealType) => void;
@@ -93,6 +95,8 @@ export function TodayView({
   favorites,
   excludedAllergens,
   hideIncompatible,
+  focusTarget,
+  onFocusConsumed,
   onSelectWeek,
   onSelectDay,
   onSelectMeal,
@@ -110,6 +114,11 @@ export function TodayView({
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const pillRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const programmaticScrollUntilRef = useRef<number>(0);
+  const onFocusConsumedRef = useRef(onFocusConsumed);
+  onFocusConsumedRef.current = onFocusConsumed;
+  const prevResetKeyRef = useRef(
+    `${selectedDayOfWeek}|${selectedMeal}|${onlyFavorites}|${onlyOpenNow}`,
+  );
 
   const selectedIsoDate = useMemo(
     () => addDaysToIso(menuPayload.mondayDate, selectedDayOfWeek - 1),
@@ -194,12 +203,43 @@ export function TodayView({
 
   // Quando cambiano giorno, turno o filtri principali, torna alla prima mensa aperta
   useEffect(() => {
+    const nextKey = `${selectedDayOfWeek}|${selectedMeal}|${onlyFavorites}|${onlyOpenNow}`;
+    if (prevResetKeyRef.current === nextKey) return;
+    prevResetKeyRef.current = nextKey;
+    if (focusTarget) return;
     setActiveIndex(0);
     if (carouselRef.current) {
       programmaticScrollUntilRef.current = Date.now() + 250;
       carouselRef.current.scrollTo({ left: 0, behavior: 'auto' });
     }
-  }, [selectedDayOfWeek, selectedMeal, onlyFavorites, onlyOpenNow]);
+  }, [selectedDayOfWeek, selectedMeal, onlyFavorites, onlyOpenNow, focusTarget]);
+
+  // Porta il carosello sulla mensa richiesta da Mappa o Ricettario (rimuovendo eventuali filtri bloccanti)
+  useEffect(() => {
+    if (!focusTarget) return;
+    const idx = orderedCards.findIndex(
+      (c) => c.meta.id === focusTarget.canteenId,
+    );
+    if (idx === -1) {
+      if (onlyFavorites || onlyOpenNow) {
+        setOnlyFavorites(false);
+        setOnlyOpenNow(false);
+      } else {
+        onFocusConsumedRef.current?.();
+      }
+      return;
+    }
+    setActiveIndex(idx);
+    const rafId = window.requestAnimationFrame(() => {
+      const el = carouselRef.current;
+      if (el && el.clientWidth > 0) {
+        programmaticScrollUntilRef.current = Date.now() + 300;
+        el.scrollTo({ left: idx * el.clientWidth, behavior: 'auto' });
+      }
+      onFocusConsumedRef.current?.();
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [focusTarget, orderedCards, onlyFavorites, onlyOpenNow]);
 
   // Centra automaticamente la pill della mensa selezionata nella barra orizzontale
   useEffect(() => {
@@ -244,7 +284,7 @@ export function TodayView({
           <figcaption className="mt-1 flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>— Irving B.</span>
             <span className="rounded-md bg-blue-100/80 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
-              Severance
+              Severance · S01E08
             </span>
           </figcaption>
         </div>
