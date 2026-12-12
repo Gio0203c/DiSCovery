@@ -163,9 +163,7 @@ export function TodayView({
   const programmaticScrollUntilRef = useRef<number>(0);
   const onFocusConsumedRef = useRef(onFocusConsumed);
   onFocusConsumedRef.current = onFocusConsumed;
-  const prevResetKeyRef = useRef(
-    `${selectedDayOfWeek}|${selectedMeal}|${onlyFavorites}|${onlyOpenNow}`,
-  );
+  const selectedCanteenIdRef = useRef<CanteenId | null>(null);
 
   const selectedIsoDate = useMemo(
     () => addDaysToIso(menuPayload.mondayDate, selectedDayOfWeek - 1),
@@ -256,22 +254,38 @@ export function TodayView({
 
   const safeIndex = Math.min(activeIndex, Math.max(0, orderedCards.length - 1));
 
-  // Quando cambiano giorno, turno o filtri principali, torna alla prima mensa aperta
+  // Mantiene ancorato il carosello sulla mensa selezionata anche quando cambia giorno, turno o ordine
   useEffect(() => {
-    const nextKey = `${selectedDayOfWeek}|${selectedMeal}|${onlyFavorites}|${onlyOpenNow}`;
-    if (prevResetKeyRef.current === nextKey) return;
-    prevResetKeyRef.current = nextKey;
-    if (focusTarget) return;
-    setActiveIndex(0);
-    if (carouselRef.current) {
-      programmaticScrollUntilRef.current = Date.now() + 250;
-      carouselRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    if (focusTarget || orderedCards.length === 0) return;
+
+    const currentId = selectedCanteenIdRef.current;
+    if (!currentId) {
+      selectedCanteenIdRef.current = orderedCards[0].meta.id;
+      return;
     }
-  }, [selectedDayOfWeek, selectedMeal, onlyFavorites, onlyOpenNow, focusTarget]);
+
+    const nextIdx = orderedCards.findIndex((c) => c.meta.id === currentId);
+    const resolvedIdx = nextIdx === -1 ? 0 : nextIdx;
+    selectedCanteenIdRef.current = orderedCards[resolvedIdx].meta.id;
+    setActiveIndex(resolvedIdx);
+
+    const rafId = window.requestAnimationFrame(() => {
+      const el = carouselRef.current;
+      if (el && el.clientWidth > 0) {
+        const targetLeft = resolvedIdx * el.clientWidth;
+        if (Math.abs(el.scrollLeft - targetLeft) > 2) {
+          programmaticScrollUntilRef.current = Date.now() + 250;
+          el.scrollLeft = targetLeft;
+        }
+      }
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [orderedCards, focusTarget]);
 
   // Porta il carosello sulla mensa richiesta da Mappa o Ricettario (rimuovendo eventuali filtri bloccanti)
   useEffect(() => {
     if (!focusTarget) return;
+    selectedCanteenIdRef.current = focusTarget.canteenId;
     const idx = orderedCards.findIndex(
       (c) => c.meta.id === focusTarget.canteenId,
     );
@@ -306,10 +320,11 @@ export function TodayView({
 
   const scrollToSlide = (idx: number) => {
     const clamped = Math.max(0, Math.min(idx, orderedCards.length - 1));
+    selectedCanteenIdRef.current = orderedCards[clamped]?.meta.id ?? null;
     setActiveIndex(clamped);
     const el = carouselRef.current;
     if (!el) return;
-    programmaticScrollUntilRef.current = Date.now() + 400;
+    programmaticScrollUntilRef.current = Date.now() + 800;
     el.scrollTo({ left: clamped * el.clientWidth, behavior: 'smooth' });
   };
 
@@ -319,6 +334,7 @@ export function TodayView({
     if (!el || el.clientWidth === 0) return;
     const nearest = Math.round(el.scrollLeft / el.clientWidth);
     if (nearest !== activeIndex && nearest >= 0 && nearest < orderedCards.length) {
+      selectedCanteenIdRef.current = orderedCards[nearest]?.meta.id ?? null;
       setActiveIndex(nearest);
     }
   };
@@ -735,6 +751,12 @@ export function TodayView({
               <div
                 ref={carouselRef}
                 onScroll={handleCarouselScroll}
+                onPointerDown={() => {
+                  programmaticScrollUntilRef.current = 0;
+                }}
+                onTouchStart={() => {
+                  programmaticScrollUntilRef.current = 0;
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'ArrowLeft') scrollToSlide(safeIndex - 1);
                   if (e.key === 'ArrowRight') scrollToSlide(safeIndex + 1);
