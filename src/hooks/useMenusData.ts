@@ -6,7 +6,7 @@
  * - ciclo completo a 4 settimane Vivenda (`vivenda-cycle.json`)
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type {
   CurrentMenusPayload,
   DishDatabase,
@@ -30,11 +30,15 @@ export interface MenusDataState {
   refresh: () => Promise<void>;
 }
 
-/** Esegue il fetch di un file JSON statico, forzando il bypass cache quando richiesto dall'utente. */
-async function fetchJson<T>(url: string, cacheBust = false): Promise<T> {
-  const target = cacheBust ? `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}` : url;
-  const response = await fetch(target, {
-    cache: cacheBust ? 'no-store' : 'default',
+const REFRESH_COOLDOWN_MS = 10_000;
+
+/**
+ * Esegue il fetch di un file JSON statico dalla cache locale/CDN.
+ * Con `revalidate=true` usa `no-cache` (validazione ETag/304) senza mai contattare CIMAS/DiSCo.
+ */
+async function fetchJson<T>(url: string, revalidate = false): Promise<T> {
+  const response = await fetch(url, {
+    cache: revalidate ? 'no-cache' : 'default',
   });
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} caricando ${url}`);
@@ -131,7 +135,15 @@ export function useMenusData(): MenusDataState {
     };
   })();
 
+  const lastRefreshAtRef = useRef<number>(0);
+
+  /** Aggiorna i JSON dalla cache statica con cooldown anti-spam di 10 secondi. */
   const refresh = useCallback(async () => {
+    const now = Date.now();
+    if (now - lastRefreshAtRef.current < REFRESH_COOLDOWN_MS) {
+      return;
+    }
+    lastRefreshAtRef.current = now;
     await loadAll(true);
   }, [loadAll]);
 

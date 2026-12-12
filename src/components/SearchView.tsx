@@ -135,7 +135,7 @@ export function SearchView({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-[#111827]">
+      <div className="glass-card rounded-3xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-[#111827]">
         {/* Campo ricerca (text-base 16px evita lo zoom automatico di Safari iOS) */}
         <div className="relative">
           <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
@@ -159,13 +159,13 @@ export function SearchView({
         </div>
 
         {/* Switch ambito */}
-        <div className="mt-3 grid grid-cols-2 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
+        <div className="glass-control mt-3 grid grid-cols-2 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
           <button
             type="button"
             onClick={() => setScope('week')}
             className={`rounded-xl py-2 text-[13px] font-bold transition ${
               scope === 'week'
-                ? 'bg-blue-600 text-white shadow-2xs'
+                ? 'glass-active-blue bg-blue-600 text-white shadow-2xs'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -176,7 +176,7 @@ export function SearchView({
             onClick={() => setScope('db')}
             className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2 text-[13px] font-bold transition ${
               scope === 'db'
-                ? 'bg-blue-600 text-white shadow-2xs'
+                ? 'glass-active-blue bg-blue-600 text-white shadow-2xs'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -279,7 +279,7 @@ export function SearchView({
                         onOpenDish(m.dish);
                       }
                     }}
-                    className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 transition hover:border-blue-400 dark:border-slate-800 dark:bg-[#111827]"
+                    className="glass-card flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 transition hover:border-blue-400 dark:border-slate-800 dark:bg-[#111827]"
                   >
                     <div className="min-w-0 flex-1">
                       <p className="text-[15px] font-semibold leading-snug text-slate-900 dark:text-slate-50">
@@ -329,7 +329,7 @@ export function SearchView({
               key={record.id}
               type="button"
               onClick={() => onOpenRecord(record)}
-              className="flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left transition hover:border-blue-400 dark:border-slate-800 dark:bg-[#111827]"
+              className="glass-card flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left transition hover:border-blue-400 dark:border-slate-800 dark:bg-[#111827]"
             >
               <div className="min-w-0 flex-1">
                 <p className="text-[15px] font-semibold leading-snug text-slate-900 dark:text-slate-50">

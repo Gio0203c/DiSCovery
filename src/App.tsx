@@ -82,6 +82,21 @@ export function App() {
     setThemePref(resolvedDark ? 'light' : 'dark');
   };
 
+  // Preferenza stile visivo: 'glass' (Liquid Glass iOS 26, default) oppure 'classic'
+  const [visualStyle, setVisualStyle] = useLocalStorage<'glass' | 'classic'>(
+    'discovery:style',
+    'glass',
+  );
+  const isLiquidGlass = visualStyle === 'glass';
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('liquid-glass', isLiquidGlass);
+  }, [isLiquidGlass]);
+
+  const toggleVisualStyle = () => {
+    setVisualStyle((prev) => (prev === 'glass' ? 'classic' : 'glass'));
+  };
+
   const [favorites, setFavorites] = useLocalStorage<CanteenId[]>(
     'discovery:favorites',
     [],
@@ -174,20 +189,32 @@ export function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F8FAFC] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100">
-      <Header
-        generatedAt={activeWeekMenu?.generatedAt}
-        isOffline={isOffline}
-        loading={loading || weekLoading}
-        theme={themePref}
-        resolvedDark={resolvedDark}
-        onToggleTheme={toggleTheme}
-        onRefresh={() => void refresh()}
-      />
+    <div className="relative min-h-dvh bg-[#F8FAFC] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100">
+      {/* Sfumature ambientali fisse per la rifrazione del tema Liquid Glass */}
+      <div className="glass-ambient-bg" aria-hidden="true" />
 
-      <BottomNav activeTab={activeTab} onChangeTab={setActiveTab} />
+      <div className="relative z-10">
+        <Header
+          generatedAt={activeWeekMenu?.generatedAt}
+          isOffline={isOffline}
+          loading={loading || weekLoading}
+          theme={themePref}
+          resolvedDark={resolvedDark}
+          isLiquidGlass={isLiquidGlass}
+          onToggleTheme={toggleTheme}
+          onToggleVisualStyle={toggleVisualStyle}
+          onRefresh={() => void refresh()}
+        />
 
-      <main className="mx-auto max-w-5xl px-4 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-3 md:pb-8">
+        <BottomNav activeTab={activeTab} onChangeTab={setActiveTab} />
+
+        <main
+          className={`mx-auto max-w-5xl px-4 pt-3 md:pb-8 ${
+            isLiquidGlass
+              ? 'pb-[calc(5.75rem+env(safe-area-inset-bottom))]'
+              : 'pb-[calc(5rem+env(safe-area-inset-bottom))]'
+          }`}
+        >
         {error && (
           <div className="mb-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200">
             {error}
@@ -270,7 +297,8 @@ export function App() {
           </a>{' '}
           · Non affiliato a DiSCo Lazio, CIMAS o Vivenda
         </footer>
-      </main>
+        </main>
+      </div>
 
       <AllergenSheet
         open={allergenSheetOpen}

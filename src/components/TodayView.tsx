@@ -242,7 +242,7 @@ export function TodayView({
               aria-label="Seleziona settimana"
               value={selectedWeekId ?? menuPayload.weekId}
               onChange={(e) => onSelectWeek(e.target.value)}
-              className="appearance-none rounded-xl border border-slate-200 bg-white py-1 pl-2.5 pr-7 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="glass-control appearance-none rounded-xl border border-slate-200 bg-white py-1 pl-2.5 pr-7 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               {weeksIndex.weeks.map((w) => (
                 <option key={w.weekId} value={w.weekId}>
@@ -278,8 +278,8 @@ export function TodayView({
               onClick={() => onSelectDay(tab.dayOfWeek)}
               className={`relative flex flex-col items-center justify-center rounded-2xl border py-1.5 transition active:scale-95 ${
                 active
-                  ? 'border-blue-600 bg-blue-600 text-white shadow-xs shadow-blue-600/20'
-                  : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200'
+                  ? 'glass-active-blue border-blue-600 bg-blue-600 text-white shadow-xs shadow-blue-600/20'
+                  : 'glass-control border-slate-200 bg-white text-slate-700 hover:border-blue-300 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200'
               }`}
             >
               <span className="text-[11px] font-bold uppercase leading-tight">
@@ -307,13 +307,13 @@ export function TodayView({
 
       {/* Riga 2: Switch Pranzo/Cena + chip filtri leggibili */}
       <div className="flex items-center gap-2">
-        <div className="grid shrink-0 grid-cols-2 rounded-2xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="glass-control grid shrink-0 grid-cols-2 rounded-2xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900">
           <button
             type="button"
             onClick={() => onSelectMeal('pranzo')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition ${
               selectedMeal === 'pranzo'
-                ? 'bg-white text-slate-900 shadow-2xs dark:bg-slate-800 dark:text-white'
+                ? 'bg-white/95 text-slate-900 shadow-xs dark:bg-slate-800/95 dark:text-white'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -327,7 +327,7 @@ export function TodayView({
             onClick={() => onSelectMeal('cena')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition ${
               selectedMeal === 'cena'
-                ? 'bg-white text-slate-900 shadow-2xs dark:bg-slate-800 dark:text-white'
+                ? 'bg-white/95 text-slate-900 shadow-xs dark:bg-slate-800/95 dark:text-white'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
@@ -344,8 +344,8 @@ export function TodayView({
             title="Solo mense preferite"
             className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
               onlyFavorites
-                ? 'border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200'
-                : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+                ? 'border-amber-400 bg-amber-100/90 text-amber-900 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200'
+                : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
             }`}
           >
             <Star className={`h-3.5 w-3.5 text-amber-500 ${onlyFavorites ? 'fill-current' : ''}`} />
@@ -356,8 +356,8 @@ export function TodayView({
             onClick={() => setOnlyOpenNow((p) => !p)}
             className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
               onlyOpenNow
-                ? 'border-emerald-500 bg-emerald-100 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
-                : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+                ? 'border-emerald-500 bg-emerald-100/90 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
+                : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
             }`}
           >
             <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -369,8 +369,8 @@ export function TodayView({
             onClick={() => toggleDiet('vegetariano')}
             className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
               dietFilter === 'vegetariano'
-                ? 'border-green-500 bg-green-100 text-green-900 dark:border-green-700 dark:bg-green-950/60 dark:text-green-200'
-                : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+                ? 'border-green-500 bg-green-100/90 text-green-900 dark:border-green-700 dark:bg-green-950/60 dark:text-green-200'
+                : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
             }`}
           >
             <Sprout className="h-3.5 w-3.5 text-green-600 dark:text-green-400" />
@@ -382,8 +382,8 @@ export function TodayView({
             onClick={() => toggleDiet('vegano')}
             className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
               dietFilter === 'vegano'
-                ? 'border-emerald-600 bg-emerald-100 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
-                : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+                ? 'border-emerald-600 bg-emerald-100/90 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
+                : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
             }`}
           >
             <Sprout className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -396,8 +396,8 @@ export function TodayView({
             title="Filtra allergeni"
             className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
               excludedAllergens.length > 0
-                ? 'border-red-400 bg-red-100 text-red-900 dark:border-red-700 dark:bg-red-950/60 dark:text-red-200'
-                : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+                ? 'border-red-400 bg-red-100/90 text-red-900 dark:border-red-700 dark:bg-red-950/60 dark:text-red-200'
+                : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
             }`}
           >
             <ShieldAlert className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
@@ -408,7 +408,7 @@ export function TodayView({
 
       {/* Contenuto: Carosello Swipe centrato su 1 mensa alla volta */}
       {orderedCards.length === 0 ? (
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-[#111827]">
+        <div className="glass-card rounded-3xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-[#111827]">
           <p className="text-base font-bold text-slate-800 dark:text-slate-100">
             {onlyFavorites && favorites.length === 0
               ? 'Nessuna mensa preferita salvata.'
@@ -422,7 +422,7 @@ export function TodayView({
               setOnlyFavorites(false);
               setOnlyOpenNow(false);
             }}
-            className="mt-3 rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white"
+            className="glass-active-blue mt-3 rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white"
           >
             Mostra tutte le mense
           </button>
@@ -448,8 +448,8 @@ export function TodayView({
                     }}
                     className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-bold transition active:scale-95 ${
                       selected
-                        ? 'border-blue-600 bg-blue-600 text-white shadow-xs shadow-blue-600/20'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200'
+                        ? 'glass-active-blue border-blue-600 bg-blue-600 text-white shadow-xs shadow-blue-600/20'
+                        : 'glass-control border-slate-200 bg-white text-slate-700 hover:border-blue-300 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200'
                     }`}
                   >
                     <span
@@ -478,7 +478,7 @@ export function TodayView({
                   ? 'Mostra tutte le mense in griglia'
                   : 'Torna alla vista swipe (1 mensa)'
               }
-              className="hidden shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:border-blue-300 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300 sm:inline-flex"
+              className="glass-control hidden shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:border-blue-300 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300 sm:inline-flex"
             >
               {viewMode === 'swipe' ? (
                 <>
@@ -538,7 +538,7 @@ export function TodayView({
                   onClick={() => scrollToSlide(safeIndex - 1)}
                   disabled={safeIndex === 0}
                   aria-label="Mensa precedente"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-blue-400 disabled:opacity-30 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300"
+                  className="glass-control flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-blue-400 disabled:opacity-30 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -569,7 +569,7 @@ export function TodayView({
                   onClick={() => scrollToSlide(safeIndex + 1)}
                   disabled={safeIndex >= orderedCards.length - 1}
                   aria-label="Mensa successiva"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-blue-400 disabled:opacity-30 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300"
+                  className="glass-control flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-blue-400 disabled:opacity-30 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>

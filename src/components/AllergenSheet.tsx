@@ -50,7 +50,7 @@ export function AllergenSheet({
       aria-labelledby="allergen-sheet-title"
     >
       <div
-        className="flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-3xl bg-[#F8FAFC] shadow-2xl dark:bg-[#0F172A] md:rounded-3xl"
+        className="glass-sheet flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-3xl bg-[#F8FAFC] shadow-2xl dark:bg-[#0F172A] md:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
@@ -75,7 +75,7 @@ export function AllergenSheet({
           </button>
         </div>
 
-        <div className="border-b border-slate-200 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-[#111827]">
+        <div className="border-b border-slate-200/70 bg-white/60 px-4 py-2.5 dark:border-slate-800/70 dark:bg-[#111827]/60">
           <div className="flex items-center justify-between gap-3">
             <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
               <input

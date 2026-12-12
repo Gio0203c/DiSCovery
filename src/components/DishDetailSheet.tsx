@@ -56,7 +56,7 @@ export function DishDetailSheet({
       aria-labelledby="dish-detail-title"
     >
       <div
-        className="flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-3xl bg-[#F8FAFC] shadow-2xl dark:bg-[#0F172A] md:rounded-3xl"
+        className="glass-sheet flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-3xl bg-[#F8FAFC] shadow-2xl dark:bg-[#0F172A] md:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
@@ -137,7 +137,7 @@ export function DishDetailSheet({
           )}
 
           {/* Allergeni */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="glass-card rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-[#111827]">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Allergeni rilevati
             </h3>
@@ -169,7 +169,7 @@ export function DishDetailSheet({
 
           {/* Statistiche DB storico */}
           {record && (
-            <div className="space-y-2.5 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-[#111827]">
+            <div className="glass-card space-y-2.5 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-[#111827]">
               <div className="flex items-center justify-between">
                 <h3 className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   <History className="h-3.5 w-3.5 text-blue-600" /> Storico nel Database

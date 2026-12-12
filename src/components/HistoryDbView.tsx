@@ -112,7 +112,7 @@ export function HistoryDbView({
     <div className="space-y-3">
       {/* KPI compatti (4 colonne su desktop, 2x2 compatti su smartphone) */}
       <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
-        <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
+        <div className="glass-card rounded-2xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
           <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-400">
             <Utensils className="h-3 w-3 text-blue-600" /> Piatti
           </div>
@@ -121,7 +121,7 @@ export function HistoryDbView({
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
+        <div className="glass-card rounded-2xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
           <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-400">
             <Database className="h-3 w-3 text-emerald-600" /> Uscite
           </div>
@@ -130,7 +130,7 @@ export function HistoryDbView({
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
+        <div className="glass-card rounded-2xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
           <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-400">
             <Calendar className="h-3 w-3 text-amber-500" /> Sett.
           </div>
@@ -139,7 +139,7 @@ export function HistoryDbView({
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
+        <div className="glass-card rounded-2xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
           <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-400">
             <HardDrive className="h-3 w-3 text-red-500" /> Peso
           </div>
@@ -150,13 +150,13 @@ export function HistoryDbView({
       </div>
 
       {/* Sub-tabs */}
-      <div className="grid grid-cols-2 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
+      <div className="glass-control grid grid-cols-2 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
         <button
           type="button"
           onClick={() => setSubTab('dishes')}
           className={`rounded-xl py-2 text-[13px] font-bold transition ${
             subTab === 'dishes'
-              ? 'bg-blue-600 text-white shadow-2xs'
+              ? 'glass-active-blue bg-blue-600 text-white shadow-2xs'
               : 'text-slate-500 dark:text-slate-400'
           }`}
         >
@@ -167,7 +167,7 @@ export function HistoryDbView({
           onClick={() => setSubTab('weeks')}
           className={`rounded-xl py-2 text-[13px] font-bold transition ${
             subTab === 'weeks'
-              ? 'bg-blue-600 text-white shadow-2xs'
+              ? 'glass-active-blue bg-blue-600 text-white shadow-2xs'
               : 'text-slate-500 dark:text-slate-400'
           }`}
         >
@@ -177,7 +177,7 @@ export function HistoryDbView({
 
       {subTab === 'dishes' ? (
         <>
-          <div className="space-y-2.5 rounded-3xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="glass-card space-y-2.5 rounded-3xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
               <input
@@ -269,7 +269,7 @@ export function HistoryDbView({
                   key={record.id}
                   type="button"
                   onClick={() => onOpenRecord(record)}
-                  className="flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left transition hover:border-blue-400 dark:border-slate-800 dark:bg-[#111827]"
+                  className="glass-card flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left transition hover:border-blue-400 dark:border-slate-800 dark:bg-[#111827]"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -337,7 +337,7 @@ export function HistoryDbView({
           {weeksIndex?.weeks.map((week) => (
             <div
               key={week.weekId}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
+              className="glass-card flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]"
             >
               <div>
                 <div className="flex items-center gap-2">

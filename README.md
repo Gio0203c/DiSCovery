@@ -73,7 +73,7 @@ pnpm build          # crea il bundle statico in dist/
 
 ## Hosting (GitHub Pages vs Alternative gratuite per repo privata)
 
-Il workflow [`.github/workflows/update-and-deploy.yml`](.github/workflows/update-and-deploy.yml) aggiorna automaticamente i menù e il database storico tramite GitHub Actions (3 volte al giorno dal lunedì al sabato) e costruisce il bundle statico:
+Il workflow [`.github/workflows/update-and-deploy.yml`](.github/workflows/update-and-deploy.yml) aggiorna automaticamente i menù e il database storico tramite GitHub Actions (**ogni 3 ore nella fascia diurna**, dal lunedì al sabato) e costruisce il bundle statico. I browser degli utenti scaricano sempre e solo i file JSON statici dalla cache/CDN (mai i siti CIMAS/DiSCo direttamente), proteggendo così i server originali da qualsiasi traffico ripetuto:
 
 - **GitHub Pages su repository privata**: è supportato sui piani **GitHub Pro / Team / Enterprise**. Se sei studente universitario puoi attivare gratuitamente **GitHub Pro** tramite il **GitHub Student Developer Pack** (oppure rendere pubblica la repo).
 - **Alternativa 100% gratuita su repository privata**: collegare questa repository privata a **Cloudflare Pages** o **Vercel** (`Build command: pnpm build`, `Output directory: dist`). Ogni aggiornamento committato dalla GitHub Action su `main` pubblicherà automaticamente la nuova versione dell'app in ~20 secondi.
