@@ -6,7 +6,7 @@
  * - Strategia cache-first sui bundle immutabili `/assets/` e `/icons/`.
  */
 
-const CACHE_NAME = 'discovery-v12';
+const CACHE_NAME = 'discovery-v13';
 const PRECACHE_URLS = [
   './',
   './index.html',

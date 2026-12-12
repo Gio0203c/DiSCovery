@@ -14,8 +14,8 @@ Web App & PWA mobile-first per consultare i menù, gli orari di apertura, le sch
 | **Roma Tre** (Vasca Navale) | Vivenda | Lun–Ven 12:00–15:00 (solo pranzo) | Ciclo 4 settimane + Tabelle PDF |
 | **Sette Sale** | CIMAS | Lun–Ven 12:00–15:00 (solo pranzo) | Live da cimasristorazione.com |
 | **Foro Italico** | CIMAS | Lun–Ven 12:00–15:00 (solo pranzo) | Live da cimasristorazione.com |
-| **Città Metropolitana** *(secondaria)* | CIMAS | Lun–Gio 12:30–15:30 (solo pranzo) | Live da cimasristorazione.com |
-| **CONI · Acqua Acetosa** *(secondaria)* | CIMAS | Lun–Dom Pranzo e Cena (orari federali) | Live da cimasristorazione.com |
+| **Ribotta** *(Città Metropolitana, secondaria)* | CIMAS | Lun–Gio 12:30–15:30 (solo pranzo) | Live da cimasristorazione.com |
+| **Centro Olimpico** *(CONI, secondaria)* | CIMAS | Lun–Dom Pranzo e Cena (orari federali) | Live da cimasristorazione.com |
 
 *(Per le mense CIMAS, orari e turni effettivi vengono aggiornati dinamicamente dalle rispettive pagine web.)*
 
