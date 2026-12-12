@@ -14,6 +14,7 @@ import {
 } from '../lib/offline-cache';
 import type {
   CurrentMenusPayload,
+  DieteticDataset,
   DishDatabase,
   VivendaCyclePayload,
   WeekSnapshot,
@@ -26,6 +27,7 @@ export interface MenusDataState {
   dishesDb: DishDatabase | null;
   weeksIndex: WeeksIndex | null;
   vivendaCycle: VivendaCyclePayload | null;
+  dietetics: DieteticDataset | null;
   selectedWeekId: string | null;
   loading: boolean;
   weekLoading: boolean;
@@ -69,6 +71,9 @@ export function useMenusData(): MenusDataState {
   const [vivendaCycle, setVivendaCycle] = useState<VivendaCyclePayload | null>(
     () => initialBundle?.vivendaCycle ?? null,
   );
+  const [dietetics, setDietetics] = useState<DieteticDataset | null>(
+    () => initialBundle?.dietetics ?? null,
+  );
   const [weekSnapshots, setWeekSnapshots] = useState<Record<string, WeekSnapshot>>({});
   const [selectedWeekId, setSelectedWeekId] = useState<string | null>(
     () => initialBundle?.currentMenus.weekId ?? null,
@@ -97,17 +102,21 @@ export function useMenusData(): MenusDataState {
     setLoading(true);
     setError(null);
     try {
-      const [menus, db, index, vivenda] = await Promise.all([
+      const [menus, db, index, vivenda, dieteticsData] = await Promise.all([
         fetchJson<CurrentMenusPayload>('./data/menus-current.json', cacheBust),
         fetchJson<DishDatabase>('./data/dishes-db.json', cacheBust),
         fetchJson<WeeksIndex>('./data/weeks-index.json', cacheBust),
         fetchJson<VivendaCyclePayload>('./data/vivenda-cycle.json', cacheBust),
+        fetchJson<DieteticDataset>('./data/castro-dietetics.json', cacheBust).catch(() => null),
       ]);
 
       setCurrentMenus(menus);
       setDishesDb(db);
       setWeeksIndex(index);
       setVivendaCycle(vivenda);
+      if (dieteticsData) {
+        setDietetics(dieteticsData);
+      }
       setSelectedWeekId((prev) => prev ?? menus.weekId);
       hasDataRef.current = true;
       setUsingCachedFallback(false);
@@ -117,6 +126,7 @@ export function useMenusData(): MenusDataState {
         dishesDb: db,
         weeksIndex: index,
         vivendaCycle: vivenda,
+        dietetics: dieteticsData ?? initialBundle?.dietetics ?? null,
       });
       if (savedAt) {
         setCachedSavedAt(savedAt);
@@ -219,6 +229,7 @@ export function useMenusData(): MenusDataState {
     dishesDb,
     weeksIndex,
     vivendaCycle,
+    dietetics,
     selectedWeekId,
     loading,
     weekLoading,

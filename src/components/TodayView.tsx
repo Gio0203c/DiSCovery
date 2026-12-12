@@ -12,6 +12,7 @@ import {
   ChevronRight,
   Clock,
   LayoutGrid,
+  Leaf,
   Moon,
   Quote,
   ShieldAlert,
@@ -322,105 +323,127 @@ export function TodayView({
         })}
       </div>
 
-      {/* Riga 2: Switch Pranzo/Cena + chip filtri leggibili */}
-      <div className="flex items-center gap-2">
-        <div className="glass-control grid shrink-0 grid-cols-2 rounded-2xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900">
-          <button
-            type="button"
-            onClick={() => onSelectMeal('pranzo')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition ${
+      {/* Riga 2: Switch Pranzo/Cena a larghezza piena */}
+      <div className="glass-control grid w-full grid-cols-2 gap-1 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
+        <button
+          type="button"
+          onClick={() => onSelectMeal('pranzo')}
+          className={`inline-flex items-center justify-center gap-2 rounded-xl py-2 text-sm font-extrabold transition ${
+            selectedMeal === 'pranzo'
+              ? 'bg-white/95 text-slate-900 shadow-xs dark:bg-slate-800/95 dark:text-white'
+              : 'text-slate-500 dark:text-slate-400'
+          }`}
+        >
+          <Sun className="h-4 w-4 text-amber-500" />
+          <span>Pranzo</span>
+          <span
+            className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
               selectedMeal === 'pranzo'
-                ? 'bg-white/95 text-slate-900 shadow-xs dark:bg-slate-800/95 dark:text-white'
-                : 'text-slate-500 dark:text-slate-400'
+                ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300'
+                : 'bg-slate-200/70 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
             }`}
           >
-            <Sun className="h-4 w-4 text-amber-500" />
-            <span>Pranzo</span>
-            <span className="text-[11px] text-slate-400">{mealCounts.pranzo}</span>
-          </button>
+            {mealCounts.pranzo}
+          </span>
+        </button>
 
-          <button
-            type="button"
-            onClick={() => onSelectMeal('cena')}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition ${
+        <button
+          type="button"
+          onClick={() => onSelectMeal('cena')}
+          className={`inline-flex items-center justify-center gap-2 rounded-xl py-2 text-sm font-extrabold transition ${
+            selectedMeal === 'cena'
+              ? 'bg-white/95 text-slate-900 shadow-xs dark:bg-slate-800/95 dark:text-white'
+              : 'text-slate-500 dark:text-slate-400'
+          }`}
+        >
+          <Moon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+          <span>Cena</span>
+          <span
+            className={`rounded-full px-1.5 py-0.5 text-[11px] font-bold ${
               selectedMeal === 'cena'
-                ? 'bg-white/95 text-slate-900 shadow-xs dark:bg-slate-800/95 dark:text-white'
-                : 'text-slate-500 dark:text-slate-400'
+                ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300'
+                : 'bg-slate-200/70 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
             }`}
           >
-            <Moon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-            <span>Cena</span>
-            <span className="text-[11px] text-slate-400">{mealCounts.cena}</span>
-          </button>
-        </div>
+            {mealCounts.cena}
+          </span>
+        </button>
+      </div>
 
-        <div className="no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto py-0.5">
-          <button
-            type="button"
-            onClick={() => setOnlyFavorites((p) => !p)}
-            title="Solo mense preferite"
-            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
-              onlyFavorites
-                ? 'border-amber-400 bg-amber-100/90 text-amber-900 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200'
-                : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
-            }`}
-          >
-            <Star className={`h-3.5 w-3.5 text-amber-500 ${onlyFavorites ? 'fill-current' : ''}`} />
-          </button>
+      {/* Riga 3: Chip filtri rapidi con distinzione netta tra Vegetariano e Vegano */}
+      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-0.5">
+        <button
+          type="button"
+          onClick={() => setOnlyFavorites((p) => !p)}
+          title="Solo mense preferite"
+          className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
+            onlyFavorites
+              ? 'border-amber-400 bg-amber-100/90 text-amber-900 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200'
+              : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+          }`}
+        >
+          <Star className={`h-3.5 w-3.5 text-amber-500 ${onlyFavorites ? 'fill-current' : ''}`} />
+          <span>Preferiti</span>
+        </button>
 
-          <button
-            type="button"
-            onClick={() => setOnlyOpenNow((p) => !p)}
-            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
-              onlyOpenNow
-                ? 'border-emerald-500 bg-emerald-100/90 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
-                : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
-            }`}
-          >
-            <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            Aperte
-          </button>
+        <button
+          type="button"
+          onClick={() => setOnlyOpenNow((p) => !p)}
+          className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
+            onlyOpenNow
+              ? 'border-emerald-500 bg-emerald-100/90 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
+              : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+          }`}
+        >
+          <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+          <span>Aperte</span>
+        </button>
 
-          <button
-            type="button"
-            onClick={() => toggleDiet('vegetariano')}
-            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
-              dietFilter === 'vegetariano'
-                ? 'border-green-500 bg-green-100/90 text-green-900 dark:border-green-700 dark:bg-green-950/60 dark:text-green-200'
-                : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
-            }`}
-          >
-            <Sprout className="h-3.5 w-3.5 text-green-600 dark:text-green-400" />
-            Veg
-          </button>
+        <button
+          type="button"
+          onClick={() => toggleDiet('vegetariano')}
+          className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
+            dietFilter === 'vegetariano'
+              ? 'border-lime-500 bg-lime-100 text-lime-950 dark:border-lime-600 dark:bg-lime-950/70 dark:text-lime-200'
+              : 'glass-control border-lime-200/80 bg-white text-slate-700 dark:border-lime-900/50 dark:bg-[#111827] dark:text-slate-200'
+          }`}
+        >
+          <Leaf className="h-3.5 w-3.5 text-lime-600 dark:text-lime-400" />
+          <span>Vegetariano</span>
+        </button>
 
-          <button
-            type="button"
-            onClick={() => toggleDiet('vegano')}
-            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
+        <button
+          type="button"
+          onClick={() => toggleDiet('vegano')}
+          className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-extrabold transition ${
+            dietFilter === 'vegano'
+              ? 'border-teal-600 bg-teal-600 text-white shadow-2xs dark:border-teal-400 dark:bg-teal-500 dark:text-slate-950'
+              : 'glass-control border-teal-200/80 bg-white text-teal-800 dark:border-teal-900/50 dark:bg-[#111827] dark:text-teal-300'
+          }`}
+        >
+          <Sprout
+            className={`h-3.5 w-3.5 ${
               dietFilter === 'vegano'
-                ? 'border-emerald-600 bg-emerald-100/90 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
-                : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+                ? 'text-white dark:text-slate-950'
+                : 'text-teal-600 dark:text-teal-400'
             }`}
-          >
-            <Sprout className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            Vegano
-          </button>
+          />
+          <span>Vegano</span>
+        </button>
 
-          <button
-            type="button"
-            onClick={() => onOpenAllergenSheet()}
-            title="Filtra allergeni"
-            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
-              excludedAllergens.length > 0
-                ? 'border-red-400 bg-red-100/90 text-red-900 dark:border-red-700 dark:bg-red-950/60 dark:text-red-200'
-                : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
-            }`}
-          >
-            <ShieldAlert className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
-            {excludedAllergens.length > 0 ? excludedAllergens.length : ''}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => onOpenAllergenSheet()}
+          title="Filtra allergeni"
+          className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
+            excludedAllergens.length > 0
+              ? 'border-red-400 bg-red-100/90 text-red-900 dark:border-red-700 dark:bg-red-950/60 dark:text-red-200'
+              : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+          }`}
+        >
+          <ShieldAlert className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
+          <span>{excludedAllergens.length > 0 ? excludedAllergens.length : 'Allergeni'}</span>
+        </button>
       </div>
 
       {/* Contenuto: Carosello Swipe centrato su 1 mensa alla volta */}

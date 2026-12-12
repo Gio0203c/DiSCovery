@@ -6,7 +6,7 @@
  * - Strategia cache-first sui bundle immutabili `/assets/` e `/icons/`.
  */
 
-const CACHE_NAME = 'discovery-v2';
+const CACHE_NAME = 'discovery-v3';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const PRECACHE_URLS = [
   './data/dishes-db.json',
   './data/weeks-index.json',
   './data/vivenda-cycle.json',
+  './data/castro-dietetics.json',
 ];
 
 /** Esegue un fetch con timeout breve per evitare lunghe attese su connessioni mobili instabili. */

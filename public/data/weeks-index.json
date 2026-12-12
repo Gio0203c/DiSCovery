@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T01:57:02.002Z",
+  "generatedAt": "2026-12-12T03:08:06.010Z",
   "weeks": [
     {
       "weekId": "2026-W50",
       "mondayDate": "2026-12-07",
       "sundayDate": "2026-12-13",
       "vivendaWeekNumber": 2,
-      "scrapedAt": "2026-12-12T01:57:02.002Z",
+      "scrapedAt": "2026-12-12T03:08:06.010Z",
       "canteenCount": 6
     }
   ]

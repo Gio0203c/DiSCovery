@@ -13,15 +13,18 @@ import {
   ChevronUp,
   ExternalLink,
   Flame,
+  Leaf,
   Search,
   Sprout,
 } from 'lucide-react';
 import { CANTEENS, CANTEEN_BY_ID, COURSE_LABELS } from '../lib/canteens';
+import { findDieteticSheet } from '../lib/dietetics';
 import { buildGoogleRecipeUrl } from '../lib/recipes';
 import { formatDayMonth } from '../lib/time';
 import type {
   CanteenId,
   CourseCategory,
+  DieteticSheet,
   DishDatabase,
   DishRecord,
   WeeksIndex,
@@ -32,6 +35,7 @@ type SortOption = 'frequency' | 'recent' | 'alpha' | 'kcal';
 interface HistoryDbViewProps {
   dishesDb: DishDatabase | null;
   weeksIndex: WeeksIndex | null;
+  dieteticsIndex?: Map<string, DieteticSheet>;
   onOpenRecord: (record: DishRecord) => void;
   onOpenArchivedWeek: (weekId: string) => void;
 }
@@ -39,6 +43,7 @@ interface HistoryDbViewProps {
 export function HistoryDbView({
   dishesDb,
   weeksIndex,
+  dieteticsIndex,
   onOpenRecord,
   onOpenArchivedWeek,
 }: HistoryDbViewProps) {
@@ -223,6 +228,9 @@ export function HistoryDbView({
               canteenFilter === 'all'
                 ? record.totalCount
                 : (record.countByCanteen[canteenFilter] ?? 0);
+            const hasDieteticSheet = Boolean(
+              dieteticsIndex && findDieteticSheet(record.name, dieteticsIndex),
+            );
 
             return (
               <div
@@ -239,16 +247,21 @@ export function HistoryDbView({
                       {record.name}
                     </span>
                     {record.tags.includes('vegano') && (
-                      <span className="inline-flex items-center gap-0.5 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-teal-600 px-2 py-0.5 text-[10px] font-extrabold text-white dark:bg-teal-500 dark:text-slate-950">
                         <Sprout className="h-3 w-3" /> Vegano
                       </span>
                     )}
                     {record.tags.includes('vegetariano') &&
                       !record.tags.includes('vegano') && (
-                        <span className="rounded bg-green-100 px-1.5 py-0.5 text-[10px] font-bold text-green-800 dark:bg-green-950/60 dark:text-green-300">
-                          Veg
+                        <span className="inline-flex items-center gap-0.5 rounded-full border border-lime-400/90 bg-lime-100/90 px-2 py-0.5 text-[10px] font-extrabold text-lime-900 dark:border-lime-700 dark:bg-lime-950/60 dark:text-lime-200">
+                          <Leaf className="h-3 w-3" /> Veg
                         </span>
                       )}
+                    {hasDieteticSheet && (
+                      <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                        Scheda
+                      </span>
+                    )}
                     {record.tags.includes('bio') && (
                       <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
                         BIO

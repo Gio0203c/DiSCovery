@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CANTEENS, CIMAS_CANTEENS, VIVENDA_CANTEENS } from '../src/lib/canteens';
 import { parseCimasHtml } from '../src/lib/cimas-parser';
+import { buildDieteticsIndex } from '../src/lib/dietetics';
 import { buildDishDatabase } from '../src/lib/dish-db';
 import { computeWeekContentHash } from '../src/lib/hash';
 import {
@@ -23,6 +24,7 @@ import type {
   CanteenMetadata,
   CanteenWeekMenu,
   CurrentMenusPayload,
+  DieteticDataset,
   DishDatabase,
   VivendaConfig,
   VivendaCyclePayload,
@@ -190,6 +192,10 @@ async function main(): Promise<void> {
   const vivendaDataset = await readJson<VivendaDataset>(
     path.join(DATA_DIR, 'vivenda-winter-2026.json'),
   );
+  const dieteticsDataset = await readJsonIfExists<DieteticDataset>(
+    path.join(DATA_DIR, 'castro-dietetics.json'),
+  );
+  const dieteticsIndex = buildDieteticsIndex(dieteticsDataset);
 
   const archivedSnapshots = await loadArchivedSnapshots();
   const warnings: Partial<Record<CanteenId, string>> = {};
@@ -246,6 +252,7 @@ async function main(): Promise<void> {
       mondayDate,
       vivendaDataset,
       vivendaConfig,
+      dieteticsIndex,
     );
   }
 
@@ -279,7 +286,12 @@ async function main(): Promise<void> {
   const allSnapshots = await loadArchivedSnapshots();
   const prevDb = await readJsonIfExists<DishDatabase>(path.join(DATA_DIR, 'dishes-db.json'));
 
-  const candidateDb = buildDishDatabase(allSnapshots, vivendaDataset.weeks, nowIso);
+  const candidateDb = buildDishDatabase(
+    allSnapshots,
+    vivendaDataset.weeks,
+    nowIso,
+    dieteticsIndex,
+  );
   const dbContentSame =
     prevDb !== null &&
     JSON.stringify({ stats: { ...prevDb.stats, dbSizeBytes: undefined }, dishes: prevDb.dishes }) ===
@@ -358,6 +370,13 @@ async function main(): Promise<void> {
     path.join(PUBLIC_DATA_DIR, 'vivenda-cycle.json'),
     vivendaCycle,
   );
+
+  if (dieteticsDataset) {
+    await writeJsonCompactIfChanged(
+      path.join(PUBLIC_DATA_DIR, 'castro-dietetics.json'),
+      dieteticsDataset,
+    );
+  }
 
   console.log(
     `[OK] Week ${weekId} (${mondayDate}..${sundayDate}) | Vivenda Settimana ${vivendaWeekNumber} | ` +

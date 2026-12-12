@@ -6,6 +6,7 @@
 
 import type {
   CurrentMenusPayload,
+  DieteticDataset,
   DishDatabase,
   VivendaCyclePayload,
   WeekSnapshot,
@@ -27,6 +28,7 @@ export interface OfflineDataBundle {
   dishesDb: DishDatabase;
   weeksIndex: WeeksIndex;
   vivendaCycle: VivendaCyclePayload;
+  dietetics?: DieteticDataset | null;
 }
 
 interface CachedWeekEntry {

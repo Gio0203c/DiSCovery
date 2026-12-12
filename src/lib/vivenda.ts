@@ -4,6 +4,7 @@
  */
 
 import { COURSE_LABELS } from './canteens';
+import { findDieteticSheet } from './dietetics';
 import { isGenericDishName, normalizeDishKey } from './dish-db';
 import {
   addDaysToIso,
@@ -17,6 +18,7 @@ import type {
   CourseCategory,
   CourseGroup,
   DayMenu,
+  DieteticSheet,
   Dish,
   DishTag,
   VivendaConfig,
@@ -47,6 +49,7 @@ export function getVivendaWeekNumber(
 function mapVivendaSeedToDish(
   seed: VivendaDishSeed,
   vegetarianDay: boolean,
+  dieteticsIndex?: Map<string, DieteticSheet>,
 ): Dish {
   const tagSet = new Set<DishTag>(seed.tags ?? []);
   if (vegetarianDay) {
@@ -56,11 +59,14 @@ function mapVivendaSeedToDish(
     tagSet.add('surgelato');
   }
 
+  const sheet = dieteticsIndex ? findDieteticSheet(seed.name, dieteticsIndex) : null;
+
   return {
     name: seed.name,
     normalizedKey: normalizeDishKey(seed.name),
     tags: Array.from(tagSet).sort(),
-    allergens: [],
+    allergens: sheet ? [...sheet.allergens] : [],
+    ...(sheet ? { kcal: sheet.nutrition.kcal } : {}),
     ...(seed.code ? { vivendaCode: seed.code } : {}),
     isGeneric: isGenericDishName(seed.name),
   };
@@ -68,13 +74,15 @@ function mapVivendaSeedToDish(
 
 /**
  * Genera il menù settimanale Lun–Ven di una mensa Vivenda per il lunedì indicato,
- * applicando le chiusure festive da `vivenda-config.json` e i tag vegetariani/surgelati.
+ * applicando le chiusure festive da `vivenda-config.json` e arricchendolo con kcal/allergeni
+ * dalle tabelle dietetiche ufficiali di Castro Laurenziano quando disponibili.
  */
 export function buildVivendaCanteenWeekMenu(
   canteen: CanteenMetadata,
   mondayIso: string,
   dataset: VivendaDataset,
   config: VivendaConfig,
+  dieteticsIndex?: Map<string, DieteticSheet>,
 ): CanteenWeekMenu {
   const weekNumber = getVivendaWeekNumber(mondayIso, config);
   const weekSeed: VivendaWeek | undefined = dataset.weeks.find(
@@ -117,7 +125,9 @@ export function buildVivendaCanteenWeekMenu(
     const courses: CourseGroup[] = groups.map(([category, seeds]) => ({
       category,
       label: COURSE_LABELS[category],
-      dishes: seeds.map((seed) => mapVivendaSeedToDish(seed, daySeed.vegetarianDay)),
+      dishes: seeds.map((seed) =>
+        mapVivendaSeedToDish(seed, daySeed.vegetarianDay, dieteticsIndex),
+      ),
     }));
 
     return {

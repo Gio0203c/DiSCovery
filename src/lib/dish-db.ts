@@ -4,9 +4,11 @@
  * normalizzando i nomi per unire lo stesso piatto servito in mense diverse.
  */
 
+import { findDieteticSheet } from './dietetics';
 import type {
   CanteenId,
   CourseCategory,
+  DieteticSheet,
   DishDatabase,
   DishOccurrence,
   DishRecord,
@@ -103,6 +105,7 @@ export function buildDishDatabase(
   snapshots: WeekSnapshot[],
   vivendaWeeks: VivendaWeek[],
   generatedAt: string = new Date().toISOString(),
+  dieteticsIndex?: Map<string, DieteticSheet>,
 ): DishDatabase {
   const map = new Map<string, MutableDishAcc>();
   let totalAppearances = 0;
@@ -200,6 +203,16 @@ export function buildDishDatabase(
           }
           for (const t of seed.tags ?? []) {
             acc.tags.add(t);
+          }
+
+          const sheet = dieteticsIndex ? findDieteticSheet(seed.name, dieteticsIndex) : null;
+          if (sheet) {
+            const kcal = sheet.nutrition.kcal;
+            acc.kcalMin = acc.kcalMin === undefined ? kcal : Math.min(acc.kcalMin, kcal);
+            acc.kcalMax = acc.kcalMax === undefined ? kcal : Math.max(acc.kcalMax, kcal);
+            for (const code of sheet.allergens) {
+              acc.allergens.add(code);
+            }
           }
         }
       }

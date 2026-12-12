@@ -5,7 +5,7 @@
  */
 
 import { useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, MapPin, Search, Sprout, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Leaf, MapPin, Search, Sprout, X } from 'lucide-react';
 import { CANTEENS, CANTEEN_BY_ID, COURSE_LABELS } from '../lib/canteens';
 import { formatShortItalianDate } from '../lib/time';
 import type {
@@ -220,25 +220,32 @@ export function SearchView({
             onClick={() =>
               setDietFilter((p) => (p === 'vegetariano' ? 'all' : 'vegetariano'))
             }
-            className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-bold ${
+            className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
               dietFilter === 'vegetariano'
-                ? 'border-green-500 bg-green-100 text-green-900 dark:border-green-700 dark:bg-green-950/60 dark:text-green-200'
-                : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                ? 'border-lime-500 bg-lime-100 text-lime-950 dark:border-lime-600 dark:bg-lime-950/70 dark:text-lime-200'
+                : 'border-lime-200/80 bg-slate-50 text-slate-700 dark:border-lime-900/50 dark:bg-slate-900 dark:text-slate-200'
             }`}
           >
-            <Sprout className="h-3.5 w-3.5 text-green-600" /> Veg
+            <Leaf className="h-3.5 w-3.5 text-lime-600 dark:text-lime-400" /> Vegetariano
           </button>
 
           <button
             type="button"
             onClick={() => setDietFilter((p) => (p === 'vegano' ? 'all' : 'vegano'))}
-            className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-bold ${
+            className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition ${
               dietFilter === 'vegano'
-                ? 'border-emerald-600 bg-emerald-100 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
-                : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                ? 'border-teal-600 bg-teal-600 text-white shadow-2xs dark:border-teal-400 dark:bg-teal-500 dark:text-slate-950'
+                : 'border-teal-200/80 bg-slate-50 text-teal-800 dark:border-teal-900/50 dark:bg-slate-900 dark:text-teal-300'
             }`}
           >
-            <Sprout className="h-3.5 w-3.5 text-emerald-600" /> Vegano
+            <Sprout
+              className={`h-3.5 w-3.5 ${
+                dietFilter === 'vegano'
+                  ? 'text-white dark:text-slate-950'
+                  : 'text-teal-600 dark:text-teal-400'
+              }`}
+            />{' '}
+            Vegano
           </button>
         </div>
       </div>

@@ -246,3 +246,48 @@ export interface WeeksIndex {
   generatedAt: string;
   weeks: WeekIndexEntry[];
 }
+
+/** Ingrediente singolo presente nella tabella dietetica ufficiale con grammatura netta. */
+export interface DieteticIngredient {
+  name: string;
+  grams: number;
+}
+
+/** Valori nutrizionali completi estratti dalla scheda dietetica ufficiale (per porzione a cotto). */
+export interface DieteticNutrition {
+  kcal: number;
+  proteinG: number;
+  fatG: number;
+  saturatedFatG: number;
+  carbsG: number;
+  starchG: number;
+  sugarsG: number;
+  fiberG: number;
+  cholesterolMg: number;
+  sodiumMg: number;
+  potassiumMg: number;
+  calciumMg: number;
+  ironMg: number;
+  proteinPct: number;
+  fatPct: number;
+  carbsPct: number;
+}
+
+/** Scheda dietetica ufficiale di un piatto servito a Castro Laurenziano (Economia Sapienza). */
+export interface DieteticSheet {
+  code: string;
+  name: string;
+  normalizedKey: string;
+  cookedWeightG: number;
+  ingredients: DieteticIngredient[];
+  nutrition: DieteticNutrition;
+  allergens: number[];
+}
+
+/** Dataset completo estratto dal PDF delle tabelle dietetiche Vivenda. */
+export interface DieteticDataset {
+  source: string;
+  updatedLabel: string;
+  canteenId: CanteenId;
+  recipes: DieteticSheet[];
+}

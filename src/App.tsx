@@ -17,6 +17,7 @@ import { TodayView } from './components/TodayView';
 import { VivendaCycleView } from './components/VivendaCycleView';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useMenusData } from './hooks/useMenusData';
+import { buildDieteticsIndex, findDieteticSheet } from './lib/dietetics';
 import {
   formatRelativeSyncTime,
   getDefaultMealForRomeTime,
@@ -39,6 +40,7 @@ export function App() {
     dishesDb,
     weeksIndex,
     vivendaCycle,
+    dietetics,
     selectedWeekId,
     loading,
     weekLoading,
@@ -146,6 +148,13 @@ export function App() {
     }
     return map;
   }, [dishesDb]);
+
+  const dieteticsIndex = useMemo(() => buildDieteticsIndex(dietetics), [dietetics]);
+
+  const inspectedDieteticSheet = useMemo(() => {
+    const queryName = inspectedDish?.name ?? inspectedRecord?.name ?? '';
+    return queryName ? findDieteticSheet(queryName, dieteticsIndex) : null;
+  }, [inspectedDish, inspectedRecord, dieteticsIndex]);
 
   const handleToggleFavorite = (id: CanteenId) => {
     setFavorites((prev) =>
@@ -290,6 +299,7 @@ export function App() {
               <HistoryDbView
                 dishesDb={dishesDb}
                 weeksIndex={weeksIndex}
+                dieteticsIndex={dieteticsIndex}
                 onOpenRecord={handleOpenRecord}
                 onOpenArchivedWeek={(weekId) => void handleOpenArchivedWeek(weekId)}
               />
@@ -344,6 +354,7 @@ export function App() {
       <DishDetailSheet
         dish={inspectedDish}
         record={inspectedRecord}
+        dieteticSheet={inspectedDieteticSheet}
         onClose={() => {
           setInspectedDish(null);
           setInspectedRecord(null);

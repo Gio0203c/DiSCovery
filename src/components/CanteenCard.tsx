@@ -13,6 +13,7 @@ import {
   ChevronUp,
   Coffee,
   Info,
+  Leaf,
   MapPin,
   Pizza,
   Salad,
@@ -329,8 +330,8 @@ export function CanteenCard({
                       const hasExcluded = dish.allergens.some((code) =>
                         excludedAllergens.includes(code),
                       );
-                      const isVeg =
-                        dish.tags.includes('vegano') || dish.tags.includes('vegetariano');
+                      const isVegan = dish.tags.includes('vegano');
+                      const isVegetarianOnly = !isVegan && dish.tags.includes('vegetariano');
 
                       return (
                         <li key={`${group.category}-${dish.normalizedKey}-${idx}`}>
@@ -370,17 +371,17 @@ export function CanteenCard({
                                   className="h-4 w-4 text-red-600 dark:text-red-400"
                                 />
                               )}
-                              {isVeg && (
-                                <Sprout
-                                  aria-label={
-                                    dish.tags.includes('vegano') ? 'Vegano' : 'Vegetariano'
-                                  }
-                                  className={`h-4 w-4 ${
-                                    dish.tags.includes('vegano')
-                                      ? 'text-emerald-600 dark:text-emerald-400'
-                                      : 'text-green-600 dark:text-green-400'
-                                  }`}
-                                />
+                              {isVegan && (
+                                <span className="inline-flex items-center gap-0.5 rounded-full bg-teal-600 px-2 py-0.5 text-[10px] font-extrabold text-white dark:bg-teal-500 dark:text-slate-950">
+                                  <Sprout className="h-3 w-3" aria-hidden="true" />
+                                  Vegano
+                                </span>
+                              )}
+                              {isVegetarianOnly && (
+                                <span className="inline-flex items-center gap-0.5 rounded-full border border-lime-400/90 bg-lime-100/90 px-2 py-0.5 text-[10px] font-extrabold text-lime-900 dark:border-lime-700 dark:bg-lime-950/60 dark:text-lime-200">
+                                  <Leaf className="h-3 w-3" aria-hidden="true" />
+                                  Veg
+                                </span>
                               )}
                               <Info
                                 aria-hidden="true"
