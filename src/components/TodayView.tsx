@@ -238,7 +238,7 @@ export function TodayView({
         <Quote className="mt-0.5 h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" aria-hidden="true" />
         <div className="min-w-0 flex-1">
           <blockquote className="text-[15px] font-medium italic leading-snug text-slate-800 dark:text-slate-100">
-            &ldquo;Hey, kids! What&apos;s for dinner?&rdquo;
+            &ldquo;Okay, kids. Let&apos;s find out what&apos;s for dinner&rdquo;
           </blockquote>
           <figcaption className="mt-1 flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
             <span>— Irving B.</span>
