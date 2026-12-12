@@ -13,6 +13,7 @@ import {
   ChevronUp,
   Coffee,
   Footprints,
+  Heart,
   Info,
   Leaf,
   MapPin,
@@ -29,6 +30,7 @@ import {
   formatWalkDuration,
   type CanteenDistanceInfo,
 } from '../lib/geo';
+import { isFavoriteDish, type FavoriteDishItem } from '../lib/favorites';
 import type { CanteenLiveStatus } from '../lib/time';
 import type {
   CanteenMetadata,
@@ -109,6 +111,7 @@ interface CanteenCardProps {
   excludedAllergens: number[];
   hideIncompatible: boolean;
   distanceInfo?: CanteenDistanceInfo | null;
+  favoriteDishes?: FavoriteDishItem[];
   onToggleFavorite: (id: CanteenMetadata['id']) => void;
   onOpenDish: (dish: Dish) => void;
   onOpenCanteenInfo: (
@@ -151,6 +154,7 @@ export function CanteenCard({
   excludedAllergens,
   hideIncompatible,
   distanceInfo,
+  favoriteDishes,
   onToggleFavorite,
   onOpenDish,
   onOpenCanteenInfo,
@@ -354,15 +358,20 @@ export function CanteenCard({
                       );
                       const isVegan = dish.tags.includes('vegano');
                       const isVegetarianOnly = !isVegan && dish.tags.includes('vegetariano');
+                      const isFavDish = favoriteDishes
+                        ? isFavoriteDish(dish.name, favoriteDishes)
+                        : false;
 
                       return (
                         <li key={`${group.category}-${dish.normalizedKey}-${idx}`}>
                           <button
                             type="button"
                             onClick={() => onOpenDish(dish)}
-                            className={`flex w-full items-center justify-between gap-3 rounded-lg px-2 py-2 text-left transition hover:bg-slate-100/70 active:bg-slate-200/70 dark:hover:bg-slate-800/60 ${
-                              hasExcluded ? 'opacity-65' : ''
-                            }`}
+                            className={`flex w-full items-center justify-between gap-3 rounded-lg px-2 py-2 text-left transition active:bg-slate-200/70 ${
+                              isFavDish
+                                ? 'bg-rose-50/85 hover:bg-rose-100/70 dark:bg-rose-950/35 dark:hover:bg-rose-950/55'
+                                : 'hover:bg-slate-100/70 dark:hover:bg-slate-800/60'
+                            } ${hasExcluded ? 'opacity-65' : ''}`}
                           >
                             <span className="flex min-w-0 flex-1 items-center gap-2">
                               {dish.vivendaCode && (
@@ -374,6 +383,12 @@ export function CanteenCard({
                                 >
                                   {dish.vivendaCode}
                                 </span>
+                              )}
+                              {isFavDish && (
+                                <Heart
+                                  aria-label="Piatto del cuore"
+                                  className="h-3.5 w-3.5 shrink-0 fill-rose-500 text-rose-500"
+                                />
                               )}
                               <span
                                 className={`text-[15px] font-medium leading-snug ${

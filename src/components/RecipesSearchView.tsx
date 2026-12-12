@@ -14,16 +14,24 @@ import {
   ExternalLink,
   FileText,
   Flame,
+  Heart,
   History,
   Leaf,
   MapPin,
+  Plus,
   Search,
   Sprout,
+  Trash2,
   Utensils,
   X,
 } from 'lucide-react';
 import { CANTEENS, CANTEEN_BY_ID, COURSE_LABELS } from '../lib/canteens';
 import { findDieteticSheet } from '../lib/dietetics';
+import {
+  findFavoriteMatchesInWeek,
+  isFavoriteDish,
+  type FavoriteDishItem,
+} from '../lib/favorites';
 import { buildGoogleRecipeUrl } from '../lib/recipes';
 import {
   formatShortItalianDate,
@@ -52,7 +60,17 @@ const QUICK_SUGGESTIONS = [
   'Pollo',
 ];
 
-type SearchScope = 'week' | 'db';
+const HEART_SUGGESTIONS = [
+  'Carbonara',
+  'Pesto',
+  'Lasagna',
+  'Frittata',
+  'Merluzzo',
+  'Tofu',
+  'Polpette',
+];
+
+type SearchScope = 'week' | 'db' | 'favorites';
 type SortMode = 'frequency' | 'recent' | 'alpha' | 'kcal';
 
 interface RecipesSearchViewProps {
@@ -60,6 +78,10 @@ interface RecipesSearchViewProps {
   dishesDb: DishDatabase | null;
   weeksIndex: WeeksIndex | null;
   dieteticsIndex: Map<string, DieteticSheet>;
+  favoriteDishes: FavoriteDishItem[];
+  onToggleFavoriteDish: (label: string) => void;
+  onAddFavoriteDish: (label: string) => void;
+  onRemoveFavoriteDish: (key: string) => void;
   onJumpToMenu: (dayOfWeek: number, meal: MealType, canteenId?: CanteenId) => void;
   onOpenDish: (dish: Dish) => void;
   onOpenRecord: (record: DishRecord) => void;
@@ -83,12 +105,17 @@ export function RecipesSearchView({
   dishesDb,
   weeksIndex,
   dieteticsIndex,
+  favoriteDishes,
+  onToggleFavoriteDish,
+  onAddFavoriteDish,
+  onRemoveFavoriteDish,
   onJumpToMenu,
   onOpenDish,
   onOpenRecord,
   onOpenArchivedWeek,
 }: RecipesSearchViewProps) {
   const [query, setQuery] = useState('');
+  const [favoriteInput, setFavoriteInput] = useState('');
   const [scope, setScope] = useState<SearchScope>('week');
   const [canteenFilter, setCanteenFilter] = useState<CanteenId | 'all'>('all');
   const [dietFilter, setDietFilter] = useState<DietFilter>('all');
@@ -204,6 +231,30 @@ export function RecipesSearchView({
     [dbMatches, dbLimit],
   );
 
+  // Calcoliamo sempre le occorrenze settimanali dei piatti del cuore per la scheda "Cuore"
+  const favoriteWeekMatches = useMemo(
+    () => findFavoriteMatchesInWeek(menuPayload, favoriteDishes),
+    [menuPayload, favoriteDishes],
+  );
+
+  const favoriteCountByKey = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const m of favoriteWeekMatches) {
+      counts.set(
+        m.matchedFavorite.key,
+        (counts.get(m.matchedFavorite.key) ?? 0) + 1,
+      );
+    }
+    return counts;
+  }, [favoriteWeekMatches]);
+
+  const handleAddFavoriteSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!favoriteInput.trim()) return;
+    onAddFavoriteDish(favoriteInput);
+    setFavoriteInput('');
+  };
+
   const handleResetFilters = () => {
     setQuery('');
     setCanteenFilter('all');
@@ -214,173 +265,199 @@ export function RecipesSearchView({
 
   return (
     <div className="space-y-3">
-      {/* Pannello ricerca, switch ambito e filtri rapidi */}
+      {/* Pannello switch ambito + barra di ricerca e filtri */}
       <section className="glass-card space-y-3 rounded-3xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-[#111827]">
-        {/* Campo ricerca (text-base = 16px evita lo zoom automatico di Safari iOS) */}
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setDbLimit(DB_PAGE_STEP);
-            }}
-            placeholder="Cerca piatto o ricetta (es. carbonara, ceci...)"
-            aria-label="Cerca piatto o ricetta"
-            className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-10 text-base font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              aria-label="Svuota ricerca"
-              className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-200"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
-        </div>
-
-        {/* Suggerimenti rapidi cliccabili */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
-          {QUICK_SUGGESTIONS.map((item) => {
-            const active = normalizedQuery === item.toLowerCase();
-            return (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setQuery(active ? '' : item)}
-                className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold transition ${
-                  active
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'bg-blue-50 text-blue-800 hover:bg-blue-100 dark:bg-blue-950/50 dark:text-blue-300'
-                }`}
-              >
-                {item}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Selettore unificato: Questa settimana vs Tutti i piatti (Ricettario) */}
+        {/* Selettore unificato: Settimana vs Ricettario vs Piatti del cuore */}
         <div
           role="tablist"
-          aria-label="Ambito di ricerca"
-          className="grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200 bg-slate-100/90 p-1 dark:border-slate-800 dark:bg-slate-900/90"
+          aria-label="Sezioni ricettario"
+          className="grid grid-cols-3 gap-1 rounded-2xl border border-slate-200 bg-slate-100/90 p-1 dark:border-slate-800 dark:bg-slate-900/90"
         >
           <button
             type="button"
             role="tab"
             aria-selected={scope === 'week'}
             onClick={() => setScope('week')}
-            className={`flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-[13px] font-bold transition ${
+            className={`flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[12px] font-bold transition sm:text-[13px] ${
               scope === 'week'
                 ? 'bg-blue-600 text-white shadow-xs'
                 : 'text-slate-700 hover:bg-white/70 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
             <Calendar className="h-3.5 w-3.5 shrink-0" />
-            <span>Settimana ({weeklyMatches.length})</span>
+            <span className="truncate">Sett. ({weeklyMatches.length})</span>
           </button>
           <button
             type="button"
             role="tab"
             aria-selected={scope === 'db'}
             onClick={() => setScope('db')}
-            className={`flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-[13px] font-bold transition ${
+            className={`flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[12px] font-bold transition sm:text-[13px] ${
               scope === 'db'
                 ? 'bg-blue-600 text-white shadow-xs'
                 : 'text-slate-700 hover:bg-white/70 dark:text-slate-300 dark:hover:bg-slate-800'
             }`}
           >
             <BookOpen className="h-3.5 w-3.5 shrink-0" />
-            <span>Ricettario ({dbMatches.length})</span>
+            <span className="truncate">Piatti ({dbMatches.length})</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={scope === 'favorites'}
+            onClick={() => setScope('favorites')}
+            className={`flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[12px] font-bold transition sm:text-[13px] ${
+              scope === 'favorites'
+                ? 'bg-rose-600 text-white shadow-xs'
+                : 'text-rose-700 hover:bg-white/70 dark:text-rose-300 dark:hover:bg-slate-800'
+            }`}
+          >
+            <Heart
+              className={`h-3.5 w-3.5 shrink-0 ${
+                scope === 'favorites' || favoriteDishes.length > 0
+                  ? 'fill-current'
+                  : ''
+              }`}
+            />
+            <span className="truncate">Cuore ({favoriteDishes.length})</span>
           </button>
         </div>
 
-        {/* Filtri dieta + selettore mensa/portata/ordinamento */}
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() =>
-                setDietFilter((d) => (d === 'vegetariano' ? 'all' : 'vegetariano'))
-              }
-              className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
-                dietFilter === 'vegetariano'
-                  ? 'border-emerald-600 bg-emerald-600 text-white'
-                  : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
-              }`}
-            >
-              <Leaf className="h-3.5 w-3.5" />
-              Vegetariano
-            </button>
+        {scope !== 'favorites' && (
+          <>
+            {/* Campo ricerca (text-base = 16px evita lo zoom automatico di Safari iOS) */}
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setDbLimit(DB_PAGE_STEP);
+                }}
+                placeholder="Cerca piatto o ricetta (es. carbonara, ceci...)"
+                aria-label="Cerca piatto o ricetta"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-10 text-base font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery('')}
+                  aria-label="Svuota ricerca"
+                  className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
 
-            <button
-              type="button"
-              onClick={() =>
-                setDietFilter((d) => (d === 'vegano' ? 'all' : 'vegano'))
-              }
-              className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
-                dietFilter === 'vegano'
-                  ? 'border-lime-600 bg-lime-600 text-white'
-                  : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
-              }`}
-            >
-              <Sprout className="h-3.5 w-3.5" />
-              Vegano
-            </button>
+            {/* Suggerimenti rapidi cliccabili */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+              {QUICK_SUGGESTIONS.map((item) => {
+                const active = normalizedQuery === item.toLowerCase();
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => setQuery(active ? '' : item)}
+                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold transition ${
+                      active
+                        ? 'bg-blue-600 text-white shadow-xs'
+                        : 'bg-blue-50 text-blue-800 hover:bg-blue-100 dark:bg-blue-950/50 dark:text-blue-300'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
 
-            <select
-              aria-label="Filtra per mensa"
-              value={canteenFilter}
-              onChange={(e) => {
-                setCanteenFilter(e.target.value as CanteenId | 'all');
-                setDbLimit(DB_PAGE_STEP);
-              }}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-            >
-              <option value="all">Tutte le mense</option>
-              {CANTEENS.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.shortName}
-                </option>
-              ))}
-            </select>
+            {/* Filtri dieta + selettore mensa/portata/ordinamento */}
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDietFilter((d) =>
+                      d === 'vegetariano' ? 'all' : 'vegetariano',
+                    )
+                  }
+                  className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
+                    dietFilter === 'vegetariano'
+                      ? 'border-emerald-600 bg-emerald-600 text-white'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                  }`}
+                >
+                  <Leaf className="h-3.5 w-3.5" />
+                  Vegetariano
+                </button>
 
-            <select
-              aria-label="Filtra per portata"
-              value={courseFilter}
-              onChange={(e) => {
-                setCourseFilter(e.target.value as CourseCategory | 'all');
-                setDbLimit(DB_PAGE_STEP);
-              }}
-              className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-            >
-              <option value="all">Tutte le portate</option>
-              {(Object.keys(COURSE_LABELS) as CourseCategory[]).map((course) => (
-                <option key={course} value={course}>
-                  {COURSE_LABELS[course]}
-                </option>
-              ))}
-            </select>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDietFilter((d) => (d === 'vegano' ? 'all' : 'vegano'))
+                  }
+                  className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
+                    dietFilter === 'vegano'
+                      ? 'border-lime-600 bg-lime-600 text-white'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+                  }`}
+                >
+                  <Sprout className="h-3.5 w-3.5" />
+                  Vegano
+                </button>
 
-            {scope === 'db' && (
-              <select
-                aria-label="Ordina risultati del ricettario"
-                value={sortMode}
-                onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-              >
-                <option value="frequency">Ordine: più frequenti</option>
-                <option value="recent">Ordine: più recenti</option>
-                <option value="alpha">Ordine: A–Z</option>
-                <option value="kcal">Ordine: kcal minori</option>
-              </select>
-            )}
-          </div>
-        </div>
+                <select
+                  aria-label="Filtra per mensa"
+                  value={canteenFilter}
+                  onChange={(e) => {
+                    setCanteenFilter(e.target.value as CanteenId | 'all');
+                    setDbLimit(DB_PAGE_STEP);
+                  }}
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                >
+                  <option value="all">Tutte le mense</option>
+                  {CANTEENS.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.shortName}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  aria-label="Filtra per portata"
+                  value={courseFilter}
+                  onChange={(e) => {
+                    setCourseFilter(e.target.value as CourseCategory | 'all');
+                    setDbLimit(DB_PAGE_STEP);
+                  }}
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                >
+                  <option value="all">Tutte le portate</option>
+                  {(Object.keys(COURSE_LABELS) as CourseCategory[]).map((course) => (
+                    <option key={course} value={course}>
+                      {COURSE_LABELS[course]}
+                    </option>
+                  ))}
+                </select>
+
+                {scope === 'db' && (
+                  <select
+                    aria-label="Ordina risultati del ricettario"
+                    value={sortMode}
+                    onChange={(e) => setSortMode(e.target.value as SortMode)}
+                    className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                  >
+                    <option value="frequency">Ordine: più frequenti</option>
+                    <option value="recent">Ordine: più recenti</option>
+                    <option value="alpha">Ordine: A–Z</option>
+                    <option value="kcal">Ordine: kcal minori</option>
+                  </select>
+                )}
+              </div>
+            </div>
+          </>
+        )}
       </section>
 
       {/* Risultati della settimana corrente */}
@@ -487,17 +564,44 @@ export function RecipesSearchView({
                   </div>
 
                   <div className="flex shrink-0 flex-col items-end gap-1.5">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onJumpToMenu(match.dayOfWeek, match.meal, match.canteenId);
-                      }}
-                      className="inline-flex items-center gap-1 rounded-xl bg-blue-600 px-2.5 py-1.5 text-xs font-bold text-white shadow-2xs"
-                    >
-                      Apri
-                      <ArrowRight className="h-3 w-3" />
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleFavoriteDish(match.dish.name);
+                        }}
+                        aria-label={
+                          isFavoriteDish(match.dish.name, favoriteDishes)
+                            ? `Rimuovi ${match.dish.name} dai piatti del cuore`
+                            : `Salva ${match.dish.name} tra i piatti del cuore`
+                        }
+                        className={`flex h-7 w-7 items-center justify-center rounded-xl border transition ${
+                          isFavoriteDish(match.dish.name, favoriteDishes)
+                            ? 'border-rose-300 bg-rose-50 text-rose-600 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+                            : 'border-slate-200 bg-slate-50 text-slate-400 hover:text-rose-500 dark:border-slate-700 dark:bg-slate-900'
+                        }`}
+                      >
+                        <Heart
+                          className={`h-3.5 w-3.5 ${
+                            isFavoriteDish(match.dish.name, favoriteDishes)
+                              ? 'fill-current'
+                              : ''
+                          }`}
+                        />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onJumpToMenu(match.dayOfWeek, match.meal, match.canteenId);
+                        }}
+                        className="inline-flex items-center gap-1 rounded-xl bg-blue-600 px-2.5 py-1.5 text-xs font-bold text-white shadow-2xs"
+                      >
+                        Apri
+                        <ArrowRight className="h-3 w-3" />
+                      </button>
+                    </div>
                     <a
                       href={buildGoogleRecipeUrl(match.dish.name)}
                       target="_blank"
@@ -621,16 +725,43 @@ export function RecipesSearchView({
                       </div>
                     </div>
 
-                    <a
-                      href={buildGoogleRecipeUrl(record.name)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-800 hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300"
-                    >
-                      Ricetta
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleFavoriteDish(record.name);
+                        }}
+                        aria-label={
+                          isFavoriteDish(record.name, favoriteDishes)
+                            ? `Rimuovi ${record.name} dai piatti del cuore`
+                            : `Salva ${record.name} tra i piatti del cuore`
+                        }
+                        className={`flex h-8 w-8 items-center justify-center rounded-xl border transition ${
+                          isFavoriteDish(record.name, favoriteDishes)
+                            ? 'border-rose-300 bg-rose-50 text-rose-600 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+                            : 'border-slate-200 bg-slate-50 text-slate-400 hover:text-rose-500 dark:border-slate-700 dark:bg-slate-900'
+                        }`}
+                      >
+                        <Heart
+                          className={`h-4 w-4 ${
+                            isFavoriteDish(record.name, favoriteDishes)
+                              ? 'fill-current'
+                              : ''
+                          }`}
+                        />
+                      </button>
+                      <a
+                        href={buildGoogleRecipeUrl(record.name)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-800 hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300"
+                      >
+                        Ricetta
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
                   </div>
                 );
               })}
@@ -709,6 +840,195 @@ export function RecipesSearchView({
                 </div>
               )}
             </div>
+          )}
+        </section>
+      )}
+
+      {/* Sezione "Piatti del cuore": lista salvata + occorrenze nei menù di questa settimana */}
+      {scope === 'favorites' && (
+        <section className="space-y-3">
+          {/* Form aggiunta manuale piatto o ingrediente preferito */}
+          <div className="glass-card space-y-2.5 rounded-3xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-[#111827]">
+            <div>
+              <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
+                Piatti del cuore
+              </h2>
+              <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                Salva un piatto o ingrediente: ti avvisiamo in <strong>Menù</strong> appena torna disponibile.
+              </p>
+            </div>
+
+            <form onSubmit={handleAddFavoriteSubmit} className="flex gap-2">
+              <input
+                type="text"
+                value={favoriteInput}
+                onChange={(e) => setFavoriteInput(e.target.value)}
+                placeholder="Es. carbonara, pesto, seppie..."
+                aria-label="Aggiungi piatto del cuore"
+                className="min-w-0 flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-base font-medium text-slate-900 placeholder:text-slate-400 focus:border-rose-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              />
+              <button
+                type="submit"
+                disabled={favoriteInput.trim().length < 2}
+                className="inline-flex shrink-0 items-center gap-1 rounded-2xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition active:scale-[0.98] disabled:opacity-45"
+              >
+                <Plus className="h-4 w-4" />
+                Aggiungi
+              </button>
+            </form>
+
+            {HEART_SUGGESTIONS.some(
+              (s) => !isFavoriteDish(s, favoriteDishes),
+            ) && (
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+                {HEART_SUGGESTIONS.filter(
+                  (s) => !isFavoriteDish(s, favoriteDishes),
+                ).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => onAddFavoriteDish(s)}
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-300"
+                  >
+                    <Plus className="h-3 w-3" />
+                    {s}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {favoriteDishes.length === 0 ? (
+            <div className="glass-card rounded-3xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-[#111827]">
+              <Heart className="mx-auto mb-2 h-8 w-8 text-rose-400" />
+              <p className="text-base font-bold text-slate-900 dark:text-slate-100">
+                Nessun piatto del cuore salvato
+              </p>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                Aggiungine uno qui sopra oppure tocca il cuore accanto a qualsiasi piatto nei menù o nel ricettario.
+              </p>
+            </div>
+          ) : (
+            <>
+              {/* Blocco 1: Occorrenze dei tuoi piatti del cuore questa settimana */}
+              <div className="space-y-2">
+                <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  In menù questa settimana ({favoriteWeekMatches.length})
+                </h3>
+
+                {favoriteWeekMatches.length === 0 ? (
+                  <div className="glass-card rounded-2xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-400">
+                    Nessuno dei tuoi piatti del cuore compare nei menù di questa settimana.
+                  </div>
+                ) : (
+                  favoriteWeekMatches.map((match, idx) => {
+                    const canteen = CANTEEN_BY_ID[match.canteenId];
+                    return (
+                      <div
+                        key={`fav-week-${match.canteenId}-${match.date}-${match.meal}-${match.dish.normalizedKey}-${idx}`}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => onOpenDish(match.dish)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            onOpenDish(match.dish);
+                          }
+                        }}
+                        className="glass-card flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-rose-200/80 bg-rose-50/40 p-3.5 shadow-2xs transition active:scale-[0.99] dark:border-rose-900/50 dark:bg-rose-950/20"
+                      >
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <Heart className="h-3.5 w-3.5 shrink-0 fill-rose-500 text-rose-500" />
+                            <span className="text-[15px] font-bold leading-snug text-slate-900 dark:text-slate-100">
+                              {match.dish.name}
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-600 dark:text-slate-400">
+                            <span className="inline-flex items-center gap-1 font-bold text-blue-700 dark:text-blue-300">
+                              <MapPin className="h-3 w-3" />
+                              {canteen.shortName}
+                            </span>
+                            <span>
+                              {match.dayName.slice(0, 3)}{' '}
+                              {formatShortItalianDate(match.date)} ·{' '}
+                              {match.meal === 'pranzo' ? 'Pranzo' : 'Cena'}
+                            </span>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onJumpToMenu(
+                              match.dayOfWeek,
+                              match.meal,
+                              match.canteenId,
+                            );
+                          }}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-rose-600 px-2.5 py-1.5 text-xs font-bold text-white shadow-2xs"
+                        >
+                          Apri
+                          <ArrowRight className="h-3 w-3" />
+                        </button>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+
+              {/* Blocco 2: Elenco completo dei piatti del cuore salvati sul dispositivo */}
+              <div className="space-y-2">
+                <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Salvati ({favoriteDishes.length})
+                </h3>
+                {favoriteDishes.map((fav) => {
+                  const weekCount = favoriteCountByKey.get(fav.key) ?? 0;
+                  return (
+                    <div
+                      key={fav.key}
+                      className="glass-card flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs dark:border-slate-800 dark:bg-[#111827]"
+                    >
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <p className="truncate text-[15px] font-bold text-slate-900 dark:text-slate-100">
+                          {fav.label}
+                        </p>
+                        {weekCount > 0 ? (
+                          <span className="inline-flex rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
+                            In menù ({weekCount}× questa settimana)
+                          </span>
+                        ) : (
+                          <span className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                            Non in menù questa settimana
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <a
+                          href={buildGoogleRecipeUrl(fav.label)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-xl border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-800 hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300"
+                        >
+                          Ricetta
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => onRemoveFavoriteDish(fav.key)}
+                          aria-label={`Elimina ${fav.label} dai piatti del cuore`}
+                          className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 hover:bg-red-50 hover:text-red-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
           )}
         </section>
       )}

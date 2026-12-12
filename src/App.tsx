@@ -20,6 +20,12 @@ import { useMenusData } from './hooks/useMenusData';
 import { useUserLocation } from './hooks/useUserLocation';
 import { buildDieteticsIndex, findDieteticSheet } from './lib/dietetics';
 import {
+  createFavoriteDish,
+  findMatchingFavorite,
+  isFavoriteDish,
+  type FavoriteDishItem,
+} from './lib/favorites';
+import {
   formatRelativeSyncTime,
   getDefaultMealForRomeTime,
   getMondayOfDate,
@@ -111,6 +117,9 @@ export function App() {
     'discovery:favorites',
     [],
   );
+  const [favoriteDishes, setFavoriteDishes] = useLocalStorage<
+    FavoriteDishItem[]
+  >('discovery:favorite-dishes', []);
   const [excludedAllergens, setExcludedAllergens] = useLocalStorage<number[]>(
     'discovery:allergens',
     [],
@@ -163,6 +172,33 @@ export function App() {
     setFavorites((prev) =>
       prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
     );
+  };
+
+  const handleAddFavoriteDish = (label: string) => {
+    const created = createFavoriteDish(label);
+    if (!created) return;
+    setFavoriteDishes((prev) =>
+      prev.some((f) => f.key === created.key) ? prev : [created, ...prev],
+    );
+  };
+
+  const handleRemoveFavoriteDish = (key: string) => {
+    setFavoriteDishes((prev) => prev.filter((f) => f.key !== key));
+  };
+
+  const handleToggleFavoriteDish = (label: string) => {
+    const created = createFavoriteDish(label);
+    if (!created) return;
+    setFavoriteDishes((prev) => {
+      if (prev.some((f) => f.key === created.key)) {
+        return prev.filter((f) => f.key !== created.key);
+      }
+      const matched = findMatchingFavorite(label, prev);
+      if (matched) {
+        return prev.filter((f) => f.key !== matched.key);
+      }
+      return [created, ...prev];
+    });
   };
 
   const handleToggleAllergen = (code: number) => {
@@ -291,6 +327,7 @@ export function App() {
                 selectedDayOfWeek={selectedDayOfWeek}
                 selectedMeal={selectedMeal}
                 favorites={favorites}
+                favoriteDishes={favoriteDishes}
                 excludedAllergens={excludedAllergens}
                 hideIncompatible={hideIncompatible}
                 focusTarget={focusTarget}
@@ -320,6 +357,10 @@ export function App() {
                 dishesDb={dishesDb}
                 weeksIndex={weeksIndex}
                 dieteticsIndex={dieteticsIndex}
+                favoriteDishes={favoriteDishes}
+                onToggleFavoriteDish={handleToggleFavoriteDish}
+                onAddFavoriteDish={handleAddFavoriteDish}
+                onRemoveFavoriteDish={handleRemoveFavoriteDish}
                 onJumpToMenu={handleJumpToMenu}
                 onOpenDish={handleOpenDish}
                 onOpenRecord={handleOpenRecord}
@@ -400,6 +441,14 @@ export function App() {
         dish={inspectedDish}
         record={inspectedRecord}
         dieteticSheet={inspectedDieteticSheet}
+        isFavoriteDish={Boolean(
+          (inspectedDish?.name ?? inspectedRecord?.name) &&
+            isFavoriteDish(
+              inspectedDish?.name ?? inspectedRecord?.name ?? '',
+              favoriteDishes,
+            ),
+        )}
+        onToggleFavoriteDish={handleToggleFavoriteDish}
         onClose={() => {
           setInspectedDish(null);
           setInspectedRecord(null);

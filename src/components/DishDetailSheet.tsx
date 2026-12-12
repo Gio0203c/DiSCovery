@@ -9,6 +9,7 @@ import {
   ChefHat,
   ExternalLink,
   Flame,
+  Heart,
   History,
   Leaf,
   MapPin,
@@ -29,6 +30,8 @@ interface DishDetailSheetProps {
   dish: Dish | null;
   record: DishRecord | null;
   dieteticSheet?: DieteticSheet | null;
+  isFavoriteDish?: boolean;
+  onToggleFavoriteDish?: (label: string) => void;
   onClose: () => void;
   onSelectAllergen?: (code: number) => void;
 }
@@ -37,6 +40,8 @@ export function DishDetailSheet({
   dish,
   record,
   dieteticSheet,
+  isFavoriteDish = false,
+  onToggleFavoriteDish,
   onClose,
   onSelectAllergen,
 }: DishDetailSheetProps) {
@@ -105,14 +110,36 @@ export function DishDetailSheet({
               {title}
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Chiudi scheda piatto"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-200/80 text-slate-600 hover:bg-slate-300/80 dark:bg-slate-800 dark:text-slate-300"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="flex shrink-0 items-center gap-1.5">
+            {onToggleFavoriteDish && title && (
+              <button
+                type="button"
+                onClick={() => onToggleFavoriteDish(title)}
+                aria-label={
+                  isFavoriteDish
+                    ? `Rimuovi ${title} dai piatti del cuore`
+                    : `Salva ${title} tra i piatti del cuore`
+                }
+                className={`flex h-8 w-8 items-center justify-center rounded-full border transition ${
+                  isFavoriteDish
+                    ? 'border-rose-300 bg-rose-50 text-rose-600 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+                    : 'border-slate-200 bg-white text-slate-500 hover:text-rose-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                }`}
+              >
+                <Heart
+                  className={`h-4 w-4 ${isFavoriteDish ? 'fill-current' : ''}`}
+                />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Chiudi scheda piatto"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-200/80 text-slate-600 hover:bg-slate-300/80 dark:bg-slate-800 dark:text-slate-300"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3.5 pb-[calc(1rem+env(safe-area-inset-bottom))]">

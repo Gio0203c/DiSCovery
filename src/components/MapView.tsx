@@ -76,12 +76,9 @@ interface CanteenMapEntry {
 
 const ROME_CENTER: [number, number] = [41.896, 12.498];
 
-const LIGHT_TILES_URL =
-  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
-const DARK_BASE_TILES_URL =
-  'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
-const DARK_REF_TILES_URL =
-  'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
+// Mappa topografica pulita (bianco/grigio freddo e verde menta) con supporto CSS anche in modalità scura
+const TOPO_TILES_URL =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}';
 
 function getPinDotHex(liveStatus: CanteenLiveStatus): string {
   if (liveStatus.kind === 'open') return '#10b981';
@@ -356,46 +353,23 @@ export function MapView({
     }
   }, [userPos, mapReady]);
 
-  // Sincronizza il tema delle tile (Chiaro vs Scuro)
+  // Carica una sola volta le tile ad alta leggibilità (il passaggio Chiaro/Scuro è gestito via filtro CSS)
   useEffect(() => {
     const map = mapRef.current;
     const L = leafletRef.current;
-    if (!mapReady || !map || !L) return;
-
-    if (tileLayerRef.current) {
-      map.removeLayer(tileLayerRef.current);
-      tileLayerRef.current = null;
-    }
+    if (!mapReady || !map || !L || tileLayerRef.current) return;
 
     setTileError(false);
-    let nextLayer: LeafletNS.Layer;
-
-    if (resolvedDark) {
-      const darkBase = L.tileLayer(DARK_BASE_TILES_URL, {
-        maxZoom: 16,
-        attribution: '&copy; Esri, HERE, Garmin, OpenStreetMap',
-      });
-      const darkRef = L.tileLayer(DARK_REF_TILES_URL, {
-        maxZoom: 16,
-      });
-      darkBase.on('tileerror', () => {
-        setTileError(true);
-      });
-      nextLayer = L.layerGroup([darkBase, darkRef]);
-    } else {
-      const lightLayer = L.tileLayer(LIGHT_TILES_URL, {
-        maxZoom: 19,
-        attribution: '&copy; Esri, OpenStreetMap contributors',
-      });
-      lightLayer.on('tileerror', () => {
-        setTileError(true);
-      });
-      nextLayer = lightLayer;
-    }
-
-    nextLayer.addTo(map);
-    tileLayerRef.current = nextLayer;
-  }, [mapReady, resolvedDark]);
+    const layer = L.tileLayer(TOPO_TILES_URL, {
+      maxZoom: 19,
+      attribution: '&copy; Esri, OpenStreetMap contributors',
+    });
+    layer.on('tileerror', () => {
+      setTileError(true);
+    });
+    layer.addTo(map);
+    tileLayerRef.current = layer;
+  }, [mapReady]);
 
   // Centra la mappa su tutti i marker visibili (e sull'eventuale posizione utente)
   const fitAllMarkers = useCallback(() => {
@@ -535,7 +509,7 @@ export function MapView({
     <div className="space-y-3">
       {/* Barra controlli mappa + geolocalizzazione + punto manuale */}
       <section className="glass-card space-y-2.5 rounded-3xl border border-slate-200 bg-white p-3.5 shadow-2xs dark:border-slate-800 dark:bg-[#111827]">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => {
@@ -543,14 +517,14 @@ export function MapView({
               onRequestGpsLocation();
             }}
             disabled={gpsState === 'locating'}
-            className="inline-flex min-w-[165px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-3.5 py-2.5 text-sm font-bold text-white shadow-xs transition active:scale-[0.99] disabled:opacity-60"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl bg-blue-600 px-3 py-2.5 text-[13px] font-bold text-white shadow-xs transition active:scale-[0.99] disabled:opacity-60"
           >
             <LocateFixed
-              className={`h-4 w-4 ${gpsState === 'locating' ? 'animate-spin' : ''}`}
+              className={`h-4 w-4 shrink-0 ${gpsState === 'locating' ? 'animate-spin' : ''}`}
             />
             <span>
               {gpsState === 'locating'
-                ? 'Rilevamento GPS...'
+                ? 'Rilevamento...'
                 : userPos && !userPos.isManual
                   ? 'Aggiorna GPS'
                   : 'Usa la mia posizione'}
@@ -560,49 +534,22 @@ export function MapView({
           <button
             type="button"
             onClick={() => setPickOnMapMode((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-2xl border px-3 py-2.5 text-xs font-bold transition ${
+            className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-2xl border px-3 py-2.5 text-[13px] font-bold transition ${
               pickOnMapMode
                 ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
                 : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
             }`}
           >
-            <Crosshair className="h-3.5 w-3.5" />
-            {pickOnMapMode ? 'Tocca la mappa' : 'Scegli su mappa'}
+            <Crosshair className="h-3.5 w-3.5 shrink-0" />
+            <span>{pickOnMapMode ? 'Tocca la mappa' : 'Scegli su mappa'}</span>
           </button>
-
-          <button
-            type="button"
-            onClick={fitAllMarkers}
-            title="Mostra tutte le mense"
-            aria-label="Mostra tutte le mense"
-            className="inline-flex items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-          >
-            <Maximize2 className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Tutte</span>
-          </button>
-
-          {userPos && (
-            <button
-              type="button"
-              onClick={() => {
-                setPickOnMapMode(false);
-                setSortMode('status');
-                onClearLocation();
-              }}
-              aria-label="Rimuovi posizione"
-              title="Rimuovi posizione"
-              className="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-2.5 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setOnlyOpenNow((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
               onlyOpenNow
                 ? 'border-emerald-600 bg-emerald-600 text-white'
                 : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
@@ -613,32 +560,57 @@ export function MapView({
                 onlyOpenNow ? 'bg-white' : 'bg-emerald-500'
               }`}
             />
-            Solo aperte ora
+            Solo aperte
+          </button>
+
+          <button
+            type="button"
+            onClick={fitAllMarkers}
+            title="Mostra tutte le mense"
+            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+          >
+            <Maximize2 className="h-3.5 w-3.5" />
+            <span>Tutte</span>
           </button>
 
           {userPos && (
-            <div className="ml-auto inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold dark:border-slate-700 dark:bg-slate-900">
+            <div className="ml-auto flex items-center gap-1.5">
+              <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold dark:border-slate-700 dark:bg-slate-900">
+                <button
+                  type="button"
+                  onClick={() => setSortMode('nearest')}
+                  className={`rounded-lg px-2 py-1 transition ${
+                    sortMode === 'nearest'
+                      ? 'bg-blue-600 text-white'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  Più vicine
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSortMode('status')}
+                  className={`rounded-lg px-2 py-1 transition ${
+                    sortMode === 'status'
+                      ? 'bg-blue-600 text-white'
+                      : 'text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  Aperte
+                </button>
+              </div>
               <button
                 type="button"
-                onClick={() => setSortMode('nearest')}
-                className={`rounded-lg px-2.5 py-1 transition ${
-                  sortMode === 'nearest'
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-600 dark:text-slate-300'
-                }`}
+                onClick={() => {
+                  setPickOnMapMode(false);
+                  setSortMode('status');
+                  onClearLocation();
+                }}
+                aria-label="Rimuovi posizione"
+                title="Rimuovi posizione"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
               >
-                Più vicine
-              </button>
-              <button
-                type="button"
-                onClick={() => setSortMode('status')}
-                className={`rounded-lg px-2.5 py-1 transition ${
-                  sortMode === 'status'
-                    ? 'bg-blue-600 text-white'
-                    : 'text-slate-600 dark:text-slate-300'
-                }`}
-              >
-                Aperte prima
+                <X className="h-3.5 w-3.5" />
               </button>
             </div>
           )}
@@ -692,7 +664,7 @@ export function MapView({
       <div
         className={`glass-card relative z-0 isolate overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-2xs dark:border-slate-800 dark:bg-slate-900 ${
           pickOnMapMode ? 'cursor-crosshair' : ''
-        }`}
+        } ${resolvedDark ? 'discovery-map-dark-tiles' : ''}`}
       >
         <div
           ref={mapContainerRef}

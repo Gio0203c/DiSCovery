@@ -363,12 +363,17 @@ html.dark.liquid-glass .glass-dock-thumb-dragging {
 
 /* Stili dei marker personalizzati per la mappa interattiva Leaflet */
 .leaflet-container {
-  background: #e2e8f0;
+  background: #f1f5f9;
   font-family: inherit;
 }
 
 .dark .leaflet-container {
   background: #0f172a;
+}
+
+/* Modalità notte moderna (blu/ardesia) applicata solo al livello delle tessere */
+.dark .discovery-map-dark-tiles .leaflet-tile-pane {
+  filter: invert(96%) hue-rotate(195deg) brightness(92%) contrast(94%) saturate(85%);
 }
 
 .discovery-pin-host {

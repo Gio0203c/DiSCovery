@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Heart,
   LayoutGrid,
   Leaf,
   LocateFixed,
@@ -25,7 +26,11 @@ import {
   X,
 } from 'lucide-react';
 import type { GpsState, UserLocation } from '../hooks/useUserLocation';
-import { CANTEENS } from '../lib/canteens';
+import { CANTEEN_BY_ID, CANTEENS } from '../lib/canteens';
+import {
+  findFavoriteMatchesInWeek,
+  type FavoriteDishItem,
+} from '../lib/favorites';
 import { formatDistance, type CanteenDistanceInfo } from '../lib/geo';
 import {
   addDaysToIso,
@@ -63,6 +68,7 @@ interface TodayViewProps {
   selectedDayOfWeek: number;
   selectedMeal: MealType;
   favorites: CanteenId[];
+  favoriteDishes: FavoriteDishItem[];
   excludedAllergens: number[];
   hideIncompatible: boolean;
   focusTarget?: { canteenId: CanteenId; seq: number } | null;
@@ -105,6 +111,7 @@ export function TodayView({
   selectedDayOfWeek,
   selectedMeal,
   favorites,
+  favoriteDishes,
   excludedAllergens,
   hideIncompatible,
   focusTarget,
@@ -139,6 +146,15 @@ export function TodayView({
     }
     prevHasPosRef.current = hasPos;
   }, [userPos]);
+
+  const dayFavoriteMatches = useMemo(
+    () =>
+      findFavoriteMatchesInWeek(menuPayload, favoriteDishes, {
+        dayOfWeek: selectedDayOfWeek,
+        meal: selectedMeal,
+      }),
+    [menuPayload, favoriteDishes, selectedDayOfWeek, selectedMeal],
+  );
   const [viewMode, setViewMode] = useState<'swipe' | 'grid'>('swipe');
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -600,6 +616,44 @@ export function TodayView({
         </div>
       ) : (
         <>
+          {/* Avviso rapido quando almeno un piatto del cuore compare nel turno selezionato */}
+          {dayFavoriteMatches.length > 0 && (
+            <div className="rounded-2xl border border-rose-200/90 bg-rose-50/90 px-3 py-2 dark:border-rose-900/60 dark:bg-rose-950/35">
+              <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-rose-800 dark:text-rose-200">
+                <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
+                <span>
+                  Piatti del cuore a{' '}
+                  {selectedMeal === 'pranzo' ? 'pranzo' : 'cena'}:
+                </span>
+              </div>
+              <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                {dayFavoriteMatches.map((m, idx) => {
+                  const targetIdx = orderedCards.findIndex(
+                    (c) => c.meta.id === m.canteenId,
+                  );
+                  const shortName =
+                    CANTEEN_BY_ID[m.canteenId]?.shortName ?? m.canteenId;
+                  return (
+                    <button
+                      key={`today-fav-${m.canteenId}-${m.dish.normalizedKey}-${idx}`}
+                      type="button"
+                      onClick={() => {
+                        if (viewMode === 'grid') setViewMode('swipe');
+                        if (targetIdx !== -1) scrollToSlide(targetIdx);
+                      }}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-rose-300/80 bg-white/95 px-2.5 py-1 text-xs font-bold text-rose-900 shadow-2xs transition active:scale-95 dark:border-rose-800 dark:bg-slate-900/90 dark:text-rose-200"
+                    >
+                      <span>{m.dish.name}</span>
+                      <span className="text-[11px] font-extrabold text-blue-600 dark:text-blue-400">
+                        · {shortName}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Barra pill mense sincronizzata con lo swipe */}
           <div className="flex items-center gap-2">
             <div className="no-scrollbar flex flex-1 items-center gap-2 overflow-x-auto py-0.5">
@@ -706,6 +760,7 @@ export function TodayView({
                       excludedAllergens={excludedAllergens}
                       hideIncompatible={hideIncompatible}
                       distanceInfo={distances[meta.id] ?? null}
+                      favoriteDishes={favoriteDishes}
                       onToggleFavorite={onToggleFavorite}
                       onOpenDish={onOpenDish}
                       onOpenCanteenInfo={onOpenCanteenInfo}
@@ -774,6 +829,7 @@ export function TodayView({
                   excludedAllergens={excludedAllergens}
                   hideIncompatible={hideIncompatible}
                   distanceInfo={distances[meta.id] ?? null}
+                  favoriteDishes={favoriteDishes}
                   onToggleFavorite={onToggleFavorite}
                   onOpenDish={onOpenDish}
                   onOpenCanteenInfo={onOpenCanteenInfo}
