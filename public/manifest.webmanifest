@@ -1,12 +1,12 @@
 {
   "name": "DiSCovery — Mense DiSCo Roma",
   "short_name": "DiSCovery",
-  "description": "Menù del giorno, orari live e database storico delle mense universitarie DiSCo Lazio a Roma",
+  "description": "Menù del giorno, orari live, schede nutrizionali e ricettario delle mense universitarie DiSCo Lazio a Roma",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F8FAFC",
+  "background_color": "#00223B",
   "theme_color": "#2563EB",
   "lang": "it-IT",
   "icons": [
