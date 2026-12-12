@@ -1,3 +1,9 @@
+/**
+ * Card di una singola mensa per il giorno e il turno selezionati:
+ * visualizza stato di apertura live, portate, badge dietetici, codici Vivenda/allergeni,
+ * avvisi per allergeni esclusi dall'utente, link a Google Maps e note di servizio.
+ */
+
 import { useState } from 'react';
 import {
   AlertTriangle,
@@ -56,6 +62,7 @@ function matchesDietFilter(dish: Dish, filter: DietFilter): boolean {
   return dish.tags.includes('vegetariano') || dish.tags.includes('vegano');
 }
 
+/** Restituisce le classi colore del badge di stato live (`Aperta ora`, `Apre tra...`, `Chiusa`). */
 function statusPillClasses(kind: CanteenLiveStatus['kind']): string {
   switch (kind) {
     case 'open':

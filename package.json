@@ -2,6 +2,7 @@
   "name": "discovery",
   "private": true,
   "version": "1.0.0",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "packageManager": "pnpm@12.29.0",
   "description": "DiSCovery - Web App & PWA per consultare i menù e lo storico delle mense DiSCo Lazio a Roma",

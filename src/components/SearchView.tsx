@@ -1,3 +1,9 @@
+/**
+ * Vista "Cerca": ricerca istantanea per parola chiave su tutti i menù della settimana
+ * corrente oppure sull'intero database storico deduplicato (`dishes-db.json`), con filtri
+ * per mensa e dieta e salto diretto al giorno/turno corrispondente.
+ */
+
 import { useMemo, useState } from 'react';
 import { ArrowRight, Database, MapPin, Search, Sprout, X } from 'lucide-react';
 import { CANTEENS, CANTEEN_BY_ID, COURSE_LABELS } from '../lib/canteens';

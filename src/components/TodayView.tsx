@@ -1,3 +1,9 @@
+/**
+ * Vista principale "Menù": permette di scegliere settimana (se archiviate più settimane),
+ * giorno (Lun–Sab), turno (Pranzo/Cena) e filtri rapidi (Preferite, Aperte ora, Vegetariano,
+ * Vegano, Allergeni), separando in fondo le mense chiuse nel turno selezionato.
+ */
+
 import { useMemo, useState } from 'react';
 import {
   Calendar,
@@ -150,6 +156,7 @@ export function TodayView({
     onlyOpenNow,
   ]);
 
+  // Ordina mettendo prima le mense preferite dell'utente mantenendo per il resto l'ordine di `CANTEENS`
   const sortedOpenCards = useMemo(() => {
     return cardsData
       .filter((c) => c.mealAvailable)

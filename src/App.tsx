@@ -1,3 +1,9 @@
+/**
+ * Componente radice di DiSCovery: coordina stato globale (orario corrente a Roma,
+ * tema chiaro/scuro, mense preferite, allergeni esclusi, tab attiva e modali di dettaglio)
+ * e collega i dati JSON caricati da `useMenusData` alle quattro viste principali.
+ */
+
 import { useEffect, useMemo, useState } from 'react';
 import { AllergenSheet } from './components/AllergenSheet';
 import { BottomNav, type AppTab } from './components/BottomNav';
@@ -27,6 +33,7 @@ export function App() {
     refresh,
   } = useMenusData();
 
+  // Aggiorna l'orario di riferimento di Roma ogni minuto così i badge "Aperta ora" restano sempre precisi
   const [romeNow, setRomeNow] = useState(() => getRomeNowParts());
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -237,6 +244,27 @@ export function App() {
             )}
           </>
         )}
+
+        {/* Footer informativo e disclaimer di non-affiliazione */}
+        <footer className="mt-8 border-t border-stone-200/80 pt-4 text-center text-[11px] leading-relaxed text-stone-500 dark:border-stone-800/80 dark:text-stone-400">
+          <p>
+            <strong>DiSCovery</strong> è un progetto studentesco indipendente e open source
+            rilasciato sotto licenza{' '}
+            <a
+              href="https://www.gnu.org/licenses/agpl-3.0.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline decoration-stone-400 hover:text-[#D94E28]"
+            >
+              GNU AGPLv3
+            </a>
+            , non affiliato né approvato da DiSCo Lazio, CIMAS Ristorazione o Vivenda.
+          </p>
+          <p className="mt-1">
+            Menù e orari possono subire variazioni improvvise: per allergie, intolleranze o
+            conferme ufficiali fai sempre riferimento al personale di mensa e ai canali ufficiali.
+          </p>
+        </footer>
       </main>
 
       <AllergenSheet

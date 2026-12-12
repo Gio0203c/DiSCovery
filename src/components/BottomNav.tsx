@@ -1,3 +1,9 @@
+/**
+ * Barra di navigazione principale adattiva:
+ * - su desktop/tablet appare come tab orizzontale sotto l'header;
+ * - su smartphone resta ancorata in basso con supporto alla `safe-area-inset-bottom` iOS/Android.
+ */
+
 import { CalendarRange, Database, Search, UtensilsCrossed } from 'lucide-react';
 
 export type AppTab = 'today' | 'search' | 'history' | 'vivenda';

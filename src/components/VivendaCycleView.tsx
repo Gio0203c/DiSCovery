@@ -1,3 +1,9 @@
+/**
+ * Vista "Vivenda": riepiloga la rotazione ciclica a 4 settimane delle mense Vivenda
+ * (Castro Laurenziano 11:45–15:00 e Roma Tre 12:00–15:00), indicando automaticamente
+ * la settimana attiva e quella in partenza il lunedì successivo nel fuso `Europe/Rome`.
+ */
+
 import { useMemo, useState } from 'react';
 import { CalendarRange, Clock, Info, MapPin, Snowflake, Sprout } from 'lucide-react';
 import { VIVENDA_CANTEENS } from '../lib/canteens';

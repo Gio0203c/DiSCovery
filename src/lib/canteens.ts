@@ -1,5 +1,11 @@
+/**
+ * Anagrafica delle 6 mense DiSCo Lazio a Roma e legenda ufficiale dei 14 allergeni UE.
+ * Per le mense CIMAS gli orari di default fungono da fallback se la pagina sorgente non è raggiungibile.
+ */
+
 import type { CanteenId, CanteenMetadata, CourseCategory } from './types';
 
+/** Elenco ordinato delle mense esposto nell'interfaccia utente. */
 export const CANTEENS: CanteenMetadata[] = [
   {
     id: 'de-lollis',
@@ -130,6 +136,7 @@ export const CANTEENS: CanteenMetadata[] = [
   },
 ];
 
+/** Accesso rapido ai metadati di una mensa dato il suo `CanteenId`. */
 export const CANTEEN_BY_ID: Record<CanteenId, CanteenMetadata> = CANTEENS.reduce(
   (acc, canteen) => {
     acc[canteen.id] = canteen;
@@ -138,9 +145,13 @@ export const CANTEEN_BY_ID: Record<CanteenId, CanteenMetadata> = CANTEENS.reduce
   {} as Record<CanteenId, CanteenMetadata>,
 );
 
+/** Sottoinsieme delle mense gestite da CIMAS (menù scaricati live). */
 export const CIMAS_CANTEENS = CANTEENS.filter((c) => c.provider === 'cimas');
+
+/** Sottoinsieme delle mense gestite da Vivenda (rotazione ciclica 4 settimane). */
 export const VIVENDA_CANTEENS = CANTEENS.filter((c) => c.provider === 'vivenda');
 
+/** Descrizione di un singolo allergene secondo il Regolamento UE 1169/2011. */
 export interface AllergenInfo {
   code: number;
   short: string;
@@ -148,6 +159,7 @@ export interface AllergenInfo {
   description: string;
 }
 
+/** Tabella completa dei 14 allergeni numerati usati nei menù CIMAS. */
 export const ALLERGENS: Record<number, AllergenInfo> = {
   1: {
     code: 1,
@@ -235,6 +247,7 @@ export const ALLERGENS: Record<number, AllergenInfo> = {
   },
 };
 
+/** Etichette leggibili per ciascuna categoria di portata. */
 export const COURSE_LABELS: Record<CourseCategory, string> = {
   primi: 'Primi',
   secondi: 'Secondi',
@@ -244,6 +257,7 @@ export const COURSE_LABELS: Record<CourseCategory, string> = {
   a_scelta: 'A scelta',
 };
 
+/** Ordine canonico di visualizzazione delle portate nelle card. */
 export const COURSE_ORDER: CourseCategory[] = [
   'primi',
   'secondi',

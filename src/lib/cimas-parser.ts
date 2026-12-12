@@ -1,3 +1,10 @@
+/**
+ * Parser HTML per le 4 pagine settimanali di CIMAS Ristorazione (De Lollis, Casal Bertone,
+ * Sette Sale, Foro Italico). Gestisce le variazioni reali tra sedi: tag `<strong>`,
+ * calorie con formati diversi (`kcal`/`ckal`), allergeni con `/` o `-`, refusi come `59`
+ * al posto di `5/9`, giorni festivi chiusi e turni effettivi del sabato.
+ */
+
 import * as cheerio from 'cheerio';
 import { COURSE_LABELS } from './canteens';
 import { isGenericDishName, normalizeDishKey } from './dish-db';
@@ -49,6 +56,7 @@ function cleanSpaces(value: string): string {
   return value.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+/** Converte una data testuale italiana (es. `"09 Dicembre 2026"`) in formato ISO `YYYY-MM-DD`. */
 export function parseItalianDateText(rawDate: string): string | null {
   const clean = cleanSpaces(rawDate);
   const match = clean.match(/^(\d{1,2})\s+([A-Za-zÀ-ÿ]+)\s+(\d{4})$/);
@@ -63,6 +71,7 @@ export function parseItalianDateText(rawDate: string): string | null {
   return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
+/** Mappa il titolo `<h5>` della portata nella categoria normalizzata interna. */
 function mapCourseHeading(rawHeading: string): CourseCategory | null {
   const normalized = stripAccents(cleanSpaces(rawHeading)).toLowerCase();
   if (!normalized) return null;
@@ -75,11 +84,16 @@ function mapCourseHeading(rawHeading: string): CourseCategory | null {
   return null;
 }
 
+/** Riconosce i pannelli festivi (es. `"Chiuso per Festività"` / `"CHIUSURA PER FESTIVITA'"`). */
 function isClosedHeading(rawHeading: string): boolean {
   const normalized = stripAccents(cleanSpaces(rawHeading)).toLowerCase();
   return /chius[oa]|chiusura|festivit/.test(normalized);
 }
 
+/**
+ * Estrae i tag dietetici dai nodi `<strong>` (es. `Vegano`, `Vegetariano`, `Regionale`, `R`).
+ * `isTagOnly` impedisce di rimuovere `<strong>` se un domani contenesse parte del nome del piatto.
+ */
 function parseStrongTags(strongText: string): { tags: DishTag[]; isTagOnly: boolean } {
   const clean = cleanSpaces(strongText);
   const tags: DishTag[] = [];
@@ -96,6 +110,10 @@ function parseStrongTags(strongText: string): { tags: DishTag[]; isTagOnly: bool
   return { tags, isTagOnly };
 }
 
+/**
+ * Estrae i codici allergeni SOLO dalla parte finale della riga (dopo eventuali `kcal`),
+ * così numeri dentro al nome del piatto (es. `"Pasta ai 4 Formaggi"`) non vengono toccati.
+ */
 function extractTrailingAllergens(text: string): { textWithoutAllergens: string; allergens: number[] } {
   const match = text.match(/\s+(\d+(?:\s*[/\-]\s*\d+)*\s*[/\-]?)\s*$/);
   if (!match || match.index === undefined) {
@@ -122,7 +140,7 @@ function extractTrailingAllergens(text: string): { textWithoutAllergens: string;
     if (num >= 1 && num <= 14) {
       parsed.push(num);
     } else if (hasSeparator && token.length === 2) {
-      // Handles occasional CIMAS typos like "59" instead of "5/9" inside an allergen list
+      // Gestisce refusi occasionali di CIMAS come "59" al posto di "5/9" dentro la lista allergeni
       const d1 = Number(token[0]);
       const d2 = Number(token[1]);
       if (d1 >= 1 && d2 >= 1) {
@@ -144,6 +162,7 @@ function extractTrailingAllergens(text: string): { textWithoutAllergens: string;
 
 type CheerioNode = Parameters<cheerio.CheerioAPI>[0];
 
+/** Analizza un singolo elemento `<li>` di CIMAS separando nome, tag, calorie e allergeni. */
 export function parseCimasDishElement($: cheerio.CheerioAPI, liEl: CheerioNode): Dish | null {
   const $clone = $(liEl).clone();
   const rawText = cleanSpaces($(liEl).text());
@@ -163,7 +182,7 @@ export function parseCimasDishElement($: cheerio.CheerioAPI, liEl: CheerioNode):
   let working = cleanSpaces($clone.text());
   if (!working) return null;
 
-  // Extract kcal (including occasional typos like "260ckal" or uppercase "340KCAL" or "(350kcal)")
+  // Estrae le calorie (gestisce anche refusi come "260ckal", maiuscole "340KCAL" o "(350kcal)")
   let kcal: number | undefined;
   const kcalRegex = /(?:\(\s*)?(\d{2,4})\s*(?:kcal|ckal)(?:\s*\))?/gi;
   working = working.replace(kcalRegex, (_, digits: string) => {
@@ -176,11 +195,11 @@ export function parseCimasDishElement($: cheerio.CheerioAPI, liEl: CheerioNode):
 
   working = cleanSpaces(working.replace(/\(\s*\)/g, ' '));
 
-  // Extract trailing allergen numbers (supports 1/3/6, 1-3-6, trailing "/", single code "12")
+  // Estrae gli allergeni finali (supporta 1/3/6, 1-3-6, slash finale "/", codice singolo "12")
   const { textWithoutAllergens, allergens } = extractTrailingAllergens(working);
   working = textWithoutAllergens;
 
-  // Clean dangling separators or spacing inside parentheses
+  // Ripulisce punteggiatura residua o spazi interni alle parentesi
   working = working
     .replace(/\(\s+/g, '(')
     .replace(/\s+\)/g, ')')
@@ -220,6 +239,10 @@ function parseTimeWindowMatch(
   return { open, close };
 }
 
+/**
+ * Ricostruisce gli orari giornalieri combinando il testo di `.orari-mense` con i tab realmente
+ * presenti in ogni giorno (es. il sabato di De Lollis e Casal Bertone ha solo Pranzo).
+ */
 function parseScheduleFromPage(
   hoursText: string,
   days: DayMenu[],
@@ -308,12 +331,13 @@ function parsePane($: cheerio.CheerioAPI, paneEl: CheerioNode): MealMenu {
   };
 }
 
+/** Estrae eventuali note operative dal box `.jumbotron` ignorando la legenda allergeni ripetitiva. */
 function extractNotes(jumbotronText: string, fallbackNotes?: string): string | undefined {
   if (!jumbotronText) return fallbackNotes;
   const parts = jumbotronText.split(/\b(?:LISTA\s+ALLERGENI|Legenda\s+Allergeni)\b/i);
   const beforeLegend = cleanSpaces(parts[0] ?? '');
   if (!beforeLegend) return fallbackNotes;
-  // Keep useful operational notes, ignore generic legal boilerplate
+  // Mantiene le note operative utili (es. take-away/gluten-free) e filtra l'informativa standard
   if (
     /^Le informazioni circa la presenza di sostanze o prodotti che provocano allergie/i.test(
       beforeLegend,
@@ -324,6 +348,7 @@ function extractNotes(jumbotronText: string, fallbackNotes?: string): string | u
   return beforeLegend;
 }
 
+/** Funzione principale: parsa l'intera pagina HTML CIMAS in un oggetto `CanteenWeekMenu`. */
 export function parseCimasHtml(
   html: string,
   canteen: CanteenMetadata,

@@ -1,3 +1,9 @@
+/**
+ * Vista "Storico DB": mostra le statistiche complessive dell'archivio (piatti unici,
+ * uscite totali, settimane salvate, peso in KB) e consente di esplorare il catalogo
+ * storico dei piatti o riaprire una delle settimane passate archiviate in `data/archive/`.
+ */
+
 import { useMemo, useState } from 'react';
 import { Calendar, Database, Flame, HardDrive, Search, Sprout, Utensils } from 'lucide-react';
 import { CANTEENS, CANTEEN_BY_ID, COURSE_LABELS } from '../lib/canteens';
@@ -19,6 +25,7 @@ interface HistoryDbViewProps {
   onOpenArchivedWeek: (weekId: string) => void;
 }
 
+/** Formatta la dimensione in byte del DB in una stringa leggibile (`B`, `KB`, `MB`). */
 function formatBytes(bytes?: number): string {
   if (!bytes) return '—';
   if (bytes < 1024) return `${bytes} B`;

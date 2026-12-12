@@ -1,7 +1,13 @@
+/**
+ * Utility pure per date, settimane ISO, formattazione italiana e calcolo dello stato live
+ * delle mense sempre nel fuso orario di Roma (`Europe/Rome`), indipendentemente dal browser.
+ */
+
 import type { CanteenWeekMenu, DayMenu, MealType, TimeWindow } from './types';
 
 export const ROME_TIMEZONE = 'Europe/Rome';
 
+/** Componenti di data e ora correnti scomposti nel fuso di Roma. */
 export interface RomeNowParts {
   isoDate: string;
   year: number;
@@ -10,7 +16,7 @@ export interface RomeNowParts {
   hours: number;
   minutes: number;
   totalMinutes: number;
-  dayOfWeek: number; // 1 = Monday .. 7 = Sunday
+  dayOfWeek: number; // 1 = Lunedì .. 7 = Domenica
 }
 
 const WEEKDAY_MAP: Record<string, number> = {
@@ -63,6 +69,10 @@ const ITALIAN_WEEKDAYS = [
   'Domenica',
 ];
 
+/**
+ * Estrae data e ora correnti nel fuso `Europe/Rome` usando `Intl.DateTimeFormat`.
+ * L'opzione `hourCycle: 'h23'` evita l'output "24" a mezzanotte in alcune versioni di ICU.
+ */
 export function getRomeNowParts(date: Date = new Date()): RomeNowParts {
   const formatter = new Intl.DateTimeFormat('en-US', {
     timeZone: ROME_TIMEZONE,
@@ -102,11 +112,13 @@ export function getRomeNowParts(date: Date = new Date()): RomeNowParts {
   };
 }
 
+/** Converte una stringa `YYYY-MM-DD` in un `Date` ancorato a UTC 00:00 (sicuro per DST). */
 export function parseIsoDateUtc(isoDate: string): Date {
   const [y, m, d] = isoDate.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d));
 }
 
+/** Formatta un `Date` UTC in stringa `YYYY-MM-DD`. */
 export function formatUtcIsoDate(date: Date): string {
   const y = date.getUTCFullYear();
   const m = String(date.getUTCMonth() + 1).padStart(2, '0');
@@ -114,22 +126,26 @@ export function formatUtcIsoDate(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
+/** Somma o sottrae giorni a una data `YYYY-MM-DD` operando in UTC puro. */
 export function addDaysToIso(isoDate: string, days: number): string {
   const dt = parseIsoDateUtc(isoDate);
   dt.setUTCDate(dt.getUTCDate() + days);
   return formatUtcIsoDate(dt);
 }
 
+/** Restituisce il numero ISO del giorno della settimana (1=Lunedì .. 7=Domenica). */
 export function getDayOfWeekFromIso(isoDate: string): number {
   const day = parseIsoDateUtc(isoDate).getUTCDay();
-  return day === 0 ? 7 : day; // 1=Mon .. 7=Sun
+  return day === 0 ? 7 : day; // 1=Lun .. 7=Dom
 }
 
+/** Restituisce la data del lunedì della settimana a cui appartiene `isoDate`. */
 export function getMondayOfDate(isoDate: string): string {
   const dow = getDayOfWeekFromIso(isoDate);
   return addDaysToIso(isoDate, -(dow - 1));
 }
 
+/** Calcola l'identificativo ISO 8601 della settimana (es. `2026-W50`) spostandosi sul giovedì di riferimento. */
 export function getIsoWeekId(isoDate: string): string {
   const d = parseIsoDateUtc(isoDate);
   const dayNum = d.getUTCDay() || 7;
@@ -139,11 +155,13 @@ export function getIsoWeekId(isoDate: string): string {
   return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
 }
 
+/** Formatta una data ISO in forma breve italiana (es. `12 dic`). */
 export function formatShortItalianDate(isoDate: string): string {
   const [, m, d] = isoDate.split('-').map(Number);
   return `${d} ${ITALIAN_MONTHS_SHORT[m - 1] ?? ''}`.trim();
 }
 
+/** Formatta una data ISO per esteso in italiano (es. `Sabato 12 Dicembre 2026`). */
 export function formatLongItalianDate(isoDate: string): string {
   const [y, m, d] = isoDate.split('-').map(Number);
   const dow = getDayOfWeekFromIso(isoDate);
@@ -152,11 +170,13 @@ export function formatLongItalianDate(isoDate: string): string {
   return `${weekday} ${d} ${monthName} ${y}`;
 }
 
+/** Formatta una data ISO come giorno/mese compatto (es. `12/12`). */
 export function formatDayMonth(isoDate: string): string {
   const [, m, d] = isoDate.split('-').map(Number);
   return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
 }
 
+/** Restituisce una stringa relativa leggibile rispetto all'ultimo aggiornamento (es. `5 min fa`). */
 export function formatRelativeSyncTime(isoTimestamp: string, now: Date = new Date()): string {
   const parsed = new Date(isoTimestamp);
   if (Number.isNaN(parsed.getTime())) return isoTimestamp;
@@ -172,11 +192,13 @@ export function formatRelativeSyncTime(isoTimestamp: string, now: Date = new Dat
   return `${formatShortItalianDate(parts.isoDate)} ${String(parts.hours).padStart(2, '0')}:${String(parts.minutes).padStart(2, '0')}`;
 }
 
+/** Converte un orario `HH:MM` in minuti trascorsi dalla mezzanotte. */
 export function parseTimeToMinutes(hhmm: string): number {
   const [h, m] = hhmm.split(':').map(Number);
   return h * 60 + m;
 }
 
+/** Seleziona il turno predefinito in base all'ora di Roma (dopo le 15:00 propone Cena, tranne il sabato). */
 export function getDefaultMealForRomeTime(
   nowParts: RomeNowParts,
   selectedDayOfWeek?: number,
@@ -200,6 +222,10 @@ export interface CanteenLiveStatus {
   window?: TimeWindow;
 }
 
+/**
+ * Calcola in tempo reale se la mensa è aperta, in apertura entro 45 minuti o chiusa
+ * (inclusi giorni festivi e chiusure domenicali), combinando menù reale e orari del giorno.
+ */
 export function getCanteenLiveStatus(
   canteenMenu: CanteenWeekMenu,
   nowParts: RomeNowParts,
@@ -231,7 +257,7 @@ export function getCanteenLiveStatus(
       }
     }
   } else {
-    // Fallback when viewing an archived week or outside published range
+    // Fallback usato quando si consulta una settimana archiviata diversa da quella odierna
     for (const meal of ['pranzo', 'cena'] as const) {
       const window = scheduleDay[meal];
       if (window) activeSlots.push({ meal, window });

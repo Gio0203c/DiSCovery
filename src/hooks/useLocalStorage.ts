@@ -1,5 +1,11 @@
+/**
+ * Hook React per persistere preferenze utente in `localStorage` (mense preferite,
+ * allergeni esclusi, tema scelto), con gestione sicura della modalità privata.
+ */
+
 import { useCallback, useEffect, useState } from 'react';
 
+/** Restituisce `[valore, setter]` sincronizzato automaticamente con `window.localStorage`. */
 export function useLocalStorage<T>(key: string, initialValue: T) {
   const [value, setValue] = useState<T>(() => {
     try {
@@ -8,7 +14,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
         return JSON.parse(raw) as T;
       }
     } catch {
-      // Ignore storage access errors in private browsing or restricted contexts
+      // Ignora errori di accesso allo storage in navigazione privata o contesti ristretti
     }
     return initialValue;
   });
@@ -17,7 +23,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
     try {
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // Ignore quota/storage errors
+      // Ignora eventuali errori di quota piena
     }
   }, [key, value]);
 

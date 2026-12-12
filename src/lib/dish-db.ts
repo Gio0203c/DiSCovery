@@ -1,3 +1,9 @@
+/**
+ * Costruttore del database storico deduplicato (`data/dishes-db.json`).
+ * Aggrega tutti gli snapshot settimanali archiviati e il catalogo del ciclo Vivenda,
+ * normalizzando i nomi per unire lo stesso piatto servito in mense diverse.
+ */
+
 import type {
   CanteenId,
   CourseCategory,
@@ -10,6 +16,10 @@ import type {
   WeekSnapshot,
 } from './types';
 
+/**
+ * Normalizza il nome di un piatto in una chiave canonica (minuscolo, senza accenti,
+ * apostrofi uniformati, senza suffissi "BIO" o "*") per aggregare varianti dello stesso piatto.
+ */
 export function normalizeDishKey(rawName: string): string {
   return rawName
     .toLowerCase()
@@ -25,6 +35,7 @@ export function normalizeDishKey(rawName: string): string {
     .trim();
 }
 
+/** Segnala voci generiche che cambiano ogni giorno e falserebbero le classifiche storiche. */
 export function isGenericDishName(name: string): boolean {
   const key = normalizeDishKey(name);
   return key === 'piatto dello chef' || key === 'pizza del giorno';
@@ -84,6 +95,10 @@ function updateSeenDates(acc: MutableDishAcc, date: string): void {
   }
 }
 
+/**
+ * Ricostruisce l'intero database storico a partire da tutti gli snapshot settimanali salvati
+ * e garantisce la presenza di tutti i piatti del ciclo Vivenda a 4 settimane.
+ */
 export function buildDishDatabase(
   snapshots: WeekSnapshot[],
   vivendaWeeks: VivendaWeek[],
@@ -92,7 +107,7 @@ export function buildDishDatabase(
   const map = new Map<string, MutableDishAcc>();
   let totalAppearances = 0;
 
-  // Deduplicate exact date+canteen+meal+course+dishId in case overlapping snapshots exist
+  // Deduplica per (data, mensa, turno, portata, id) nel caso esistessero snapshot sovrapposti
   const seenOccurrenceKeys = new Set<string>();
 
   for (const snapshot of snapshots) {
@@ -156,7 +171,7 @@ export function buildDishDatabase(
     }
   }
 
-  // Ensure every dish from the 4-week Vivenda catalog exists in the DB even before its week occurs live
+  // Assicura che ogni piatto del catalogo Vivenda sia presente nel DB anche prima della sua settimana
   for (const week of vivendaWeeks) {
     for (const day of week.days) {
       const sections: Array<[CourseCategory, typeof day.primi]> = [
@@ -193,7 +208,7 @@ export function buildDishDatabase(
 
   const dishes: DishRecord[] = [];
   for (const acc of map.values()) {
-    // Pick most frequent display name (tie-break by shorter cleaner name or alphabetical)
+    // Sceglie il nome visualizzato più frequente tra le varianti incontrate
     const sortedNames = Array.from(acc.nameCounts.entries()).sort((a, b) => {
       if (b[1] !== a[1]) return b[1] - a[1];
       return a[0].localeCompare(b[0], 'it');

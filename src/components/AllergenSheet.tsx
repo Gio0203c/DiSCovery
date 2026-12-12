@@ -1,3 +1,8 @@
+/**
+ * Bottom sheet / modale per consultare la legenda dei 14 allergeni UE e configurare
+ * l'evidenziazione o l'esclusione automatica dei piatti incompatibili nei menù CIMAS.
+ */
+
 import { useEffect } from 'react';
 import { AlertTriangle, Check, X } from 'lucide-react';
 import { ALLERGENS } from '../lib/canteens';

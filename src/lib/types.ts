@@ -1,3 +1,10 @@
+/**
+ * Tipi condivisi dell'applicazione DiSCovery.
+ * Definiscono il modello unificato per le mense CIMAS (live) e Vivenda (ciclo 4 settimane),
+ * lo stato di apertura, gli snapshot settimanali archiviati e il database storico dei piatti.
+ */
+
+/** Identificativi univoci delle 6 mense universitarie DiSCo Lazio coperte dall'app. */
 export type CanteenId =
   | 'de-lollis'
   | 'casal-bertone'
@@ -6,10 +13,13 @@ export type CanteenId =
   | 'roma-tre'
   | 'castro-laurenziano';
 
+/** Gestore della mensa: CIMAS pubblica i menù settimanali online; Vivenda usa un ciclo PDF di 4 settimane. */
 export type Provider = 'cimas' | 'vivenda';
 
+/** Turno del pasto giornaliero. */
 export type MealType = 'pranzo' | 'cena';
 
+/** Categorie di portata normalizzate tra tutti i gestori. */
 export type CourseCategory =
   | 'primi'
   | 'secondi'
@@ -18,6 +28,7 @@ export type CourseCategory =
   | 'extra'
   | 'a_scelta';
 
+/** Etichette dietetiche o informative associate al singolo piatto. */
 export type DishTag =
   | 'vegano'
   | 'vegetariano'
@@ -25,31 +36,39 @@ export type DishTag =
   | 'bio'
   | 'surgelato';
 
+/** Codici dei primi usati nei menù PDF Vivenda (C=Condito, V=Vegetariano, M=Minestra, NML=Normale). */
 export type VivendaDishCode = 'C' | 'V' | 'M' | 'NML';
 
+/** Singola pietanza servita in un turno di mensa. */
 export interface Dish {
   name: string;
+  /** Chiave normalizzata senza accenti né suffix "BIO" per aggregare piatti identici nel DB storico. */
   normalizedKey: string;
   tags: DishTag[];
+  /** Codici numerici allergeni UE (1..14). */
   allergens: number[];
   kcal?: number;
   vivendaCode?: VivendaDishCode;
+  /** True per voci generiche non utili nelle classifiche (es. "Piatto dello chef", "Pizza del giorno"). */
   isGeneric?: boolean;
   raw?: string;
 }
 
+/** Gruppo di piatti appartenenti alla stessa portata (es. Primi, Secondi). */
 export interface CourseGroup {
   category: CourseCategory;
   label: string;
   dishes: Dish[];
 }
 
+/** Stato e portate di un singolo turno (Pranzo o Cena) in una data giornata. */
 export interface MealMenu {
   available: boolean;
   closedReason?: string;
   courses: CourseGroup[];
 }
 
+/** Menù completo di una singola giornata in una mensa. */
 export interface DayMenu {
   date: string; // YYYY-MM-DD
   dayOfWeek: number; // 1 = Lunedì .. 6 = Sabato
@@ -61,18 +80,22 @@ export interface DayMenu {
   };
 }
 
+/** Finestra oraria di apertura (formato HH:MM 24h). */
 export interface TimeWindow {
   open: string; // HH:MM
   close: string; // HH:MM
 }
 
+/** Orari previsti per una singola giornata. */
 export interface DaySchedule {
   pranzo?: TimeWindow;
   cena?: TimeWindow;
 }
 
+/** Mappa oraria settimanale indicizzata per giorno ISO (1=Lunedì .. 7=Domenica). */
 export type WeekSchedule = Record<number, DaySchedule>; // 1..7 (1=Mon .. 7=Sun)
 
+/** Metadati statici di anagrafica, indirizzi e orari di fallback di una mensa. */
 export interface CanteenMetadata {
   id: CanteenId;
   name: string;
@@ -88,6 +111,7 @@ export interface CanteenMetadata {
   defaultNotes?: string;
 }
 
+/** Menù settimanale completo estratto o generato per una singola mensa. */
 export interface CanteenWeekMenu {
   canteenId: CanteenId;
   provider: Provider;
@@ -97,20 +121,24 @@ export interface CanteenWeekMenu {
   notes?: string;
   vivendaWeekNumber?: 1 | 2 | 3 | 4;
   days: DayMenu[];
+  /** Indica se i dati arrivano dal sito live, da cache di fallback o dal ciclo statico Vivenda. */
   sourceStatus: 'live' | 'cached_fallback' | 'static_cycle';
   warning?: string;
 }
 
+/** Snapshot settimanale salvato nell'archivio storico (`data/archive/YYYY-Www.json`). */
 export interface WeekSnapshot {
-  weekId: string; // e.g. 2026-W50
+  weekId: string; // es. 2026-W50
   mondayDate: string; // YYYY-MM-DD
   sundayDate: string; // YYYY-MM-DD
   vivendaWeekNumber: 1 | 2 | 3 | 4;
   scrapedAt: string; // ISO UTC
+  /** Hash SHA-256 deterministico del contenuto per evitare commit Git superflui se nulla è cambiato. */
   contentHash: string; // SHA-256
   canteens: Partial<Record<CanteenId, CanteenWeekMenu>>;
 }
 
+/** Singola apparizione storica di un piatto registrata nel database. */
 export interface DishOccurrence {
   date: string;
   canteenId: CanteenId;
@@ -118,6 +146,7 @@ export interface DishOccurrence {
   course: CourseCategory;
 }
 
+/** Record aggregato di un piatto unico nel catalogo storico (`data/dishes-db.json`). */
 export interface DishRecord {
   id: string;
   name: string;
@@ -126,15 +155,16 @@ export interface DishRecord {
   canteens: CanteenId[];
   totalCount: number;
   countByCanteen: Partial<Record<CanteenId, number>>;
-  firstSeen: string; // YYYY-MM-DD or 'vivenda-cycle'
+  firstSeen: string; // YYYY-MM-DD oppure 'ciclo-vivenda'
   lastSeen: string;
-  recentDates: DishOccurrence[]; // max 20 most recent
+  recentDates: DishOccurrence[]; // fino alle 20 uscite più recenti
   kcalRange?: { min: number; max: number };
   allergens: number[];
   tags: DishTag[];
   isGeneric: boolean;
 }
 
+/** Struttura completa del database storico dei piatti esportato verso il frontend. */
 export interface DishDatabase {
   version: number;
   generatedAt: string;

@@ -1,3 +1,8 @@
+/**
+ * Intestazione persistente dell'app: mostra il brand DiSCovery, l'orario dell'ultimo
+ * aggiornamento dati, il badge offline quando manca la connessione e i pulsanti di refresh/tema.
+ */
+
 import { Compass, Moon, RefreshCw, Sun, WifiOff } from 'lucide-react';
 import { formatRelativeSyncTime } from '../lib/time';
 
@@ -13,6 +18,7 @@ interface HeaderProps {
   onRefresh: () => void;
 }
 
+/** Barra superiore sticky con gestione safe-area per dispositivi con notch (iOS). */
 export function Header({
   generatedAt,
   isOffline,

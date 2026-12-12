@@ -1,3 +1,11 @@
+/**
+ * Hook centrale per il caricamento dei file statici JSON generati in `public/data/`:
+ * - menù della settimana corrente (`menus-current.json`)
+ * - catalogo storico dei piatti (`dishes-db.json`)
+ * - indice e snapshot lazy delle settimane archiviate (`weeks-index.json`, `weeks/*.json`)
+ * - ciclo completo a 4 settimane Vivenda (`vivenda-cycle.json`)
+ */
+
 import { useCallback, useEffect, useState } from 'react';
 import type {
   CurrentMenusPayload,
@@ -22,6 +30,7 @@ export interface MenusDataState {
   refresh: () => Promise<void>;
 }
 
+/** Esegue il fetch di un file JSON statico, forzando il bypass cache quando richiesto dall'utente. */
 async function fetchJson<T>(url: string, cacheBust = false): Promise<T> {
   const target = cacheBust ? `${url}${url.includes('?') ? '&' : '?'}t=${Date.now()}` : url;
   const response = await fetch(target, {
@@ -33,6 +42,7 @@ async function fetchJson<T>(url: string, cacheBust = false): Promise<T> {
   return (await response.json()) as T;
 }
 
+/** Gestisce caricamento iniziale, stato offline/online e cambio settimana dall'archivio. */
 export function useMenusData(): MenusDataState {
   const [currentMenus, setCurrentMenus] = useState<CurrentMenusPayload | null>(null);
   const [dishesDb, setDishesDb] = useState<DishDatabase | null>(null);
@@ -85,6 +95,7 @@ export function useMenusData(): MenusDataState {
     void loadAll(false);
   }, [loadAll]);
 
+  /** Carica su richiesta lo snapshot di una settimana passata solo la prima volta che viene scelta. */
   const selectWeek = useCallback(
     async (weekId: string) => {
       setSelectedWeekId(weekId);

@@ -1,3 +1,9 @@
+/**
+ * Scheda di dettaglio del singolo piatto: mostra tag dietetici, calorie, allergeni cliccabili
+ * e le statistiche ricavate dal database storico (`dishes-db.json`), tra cui frequenza per mensa
+ * ed elenco delle ultime apparizioni.
+ */
+
 import { useEffect } from 'react';
 import { Calendar, Flame, History, MapPin, Snowflake, Sprout, Tag, X } from 'lucide-react';
 import { ALLERGENS, CANTEEN_BY_ID, COURSE_LABELS } from '../lib/canteens';

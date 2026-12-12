@@ -1,6 +1,13 @@
+/**
+ * Calcolo dell'impronta SHA-256 deterministica per gli snapshot settimanali.
+ * Usato dallo scraper per verificare se i menù sono davvero cambiati prima di creare commit in CI.
+ * Nota: usa `node:crypto`, quindi va importato solo da script Node e test (non nel bundle browser).
+ */
+
 import { createHash } from 'node:crypto';
 import type { CanteenId, WeekSnapshot } from './types';
 
+/** Serializza in modo canonico le mense ordinate per ID (escludendo `scrapedAt`) e restituisce l'hash SHA-256. */
 export function computeWeekContentHash(
   snapshot: Omit<WeekSnapshot, 'contentHash' | 'scrapedAt'>,
 ): string {

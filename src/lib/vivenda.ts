@@ -1,3 +1,8 @@
+/**
+ * Motore di rotazione ciclica a 4 settimane per le mense Vivenda (Roma Tre e Castro Laurenziano).
+ * Usa aritmetica UTC pura per evitare slittamenti nei cambi dell'ora legale (CET/CEST).
+ */
+
 import { COURSE_LABELS } from './canteens';
 import { isGenericDishName, normalizeDishKey } from './dish-db';
 import {
@@ -20,6 +25,10 @@ import type {
   VivendaWeek,
 } from './types';
 
+/**
+ * Restituisce il numero di settimana Vivenda (`1..4`) attiva per la data indicata,
+ * calcolando la distanza in settimane intere rispetto al lunedì di ancoraggio configurato.
+ */
 export function getVivendaWeekNumber(
   isoDate: string,
   config: VivendaConfig,
@@ -57,6 +66,10 @@ function mapVivendaSeedToDish(
   };
 }
 
+/**
+ * Genera il menù settimanale Lun–Ven di una mensa Vivenda per il lunedì indicato,
+ * applicando le chiusure festive da `vivenda-config.json` e i tag vegetariani/surgelati.
+ */
 export function buildVivendaCanteenWeekMenu(
   canteen: CanteenMetadata,
   mondayIso: string,

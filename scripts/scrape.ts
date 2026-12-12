@@ -1,3 +1,10 @@
+/**
+ * Script di sincronizzazione e archiviazione eseguito sia in locale (`pnpm scrape`)
+ * sia automaticamente da GitHub Actions. Scarica le 4 pagine CIMAS in parallelo
+ * (o legge le fixture con `--fixtures`), genera i menù Vivenda, aggiorna l'archivio
+ * settimanale e rigenera `data/dishes-db.json` + i file compatti in `public/data/`.
+ */
+
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,25 +60,27 @@ async function readJsonIfExists<T>(filePath: string): Promise<T | null> {
   }
 }
 
+/** Scrive JSON indentato solo se il contenuto differisce dal file esistente, evitando diff inutili in Git. */
 async function writeJsonPrettyIfChanged(filePath: string, data: unknown): Promise<boolean> {
   const next = JSON.stringify(data, null, 2) + '\n';
   try {
     const prev = await readFile(filePath, 'utf8');
     if (prev === next) return false;
   } catch {
-    // file does not exist yet
+    // Il file non esiste ancora
   }
   await writeFile(filePath, next, 'utf8');
   return true;
 }
 
+/** Scrive JSON compatto (senza spazi superflui) in `public/data/` per ridurre il peso su mobile. */
 async function writeJsonCompactIfChanged(filePath: string, data: unknown): Promise<boolean> {
   const next = JSON.stringify(data);
   try {
     const prev = await readFile(filePath, 'utf8');
     if (prev === next) return false;
   } catch {
-    // file does not exist yet
+    // Il file non esiste ancora
   }
   await writeFile(filePath, next, 'utf8');
   return true;
@@ -88,6 +97,7 @@ async function loadArchivedSnapshots(): Promise<WeekSnapshot[]> {
   return snapshots;
 }
 
+/** Scarica l'HTML live della mensa CIMAS (o carica la fixture HTML locale se `--fixtures`). */
 async function fetchCimasHtml(
   canteen: CanteenMetadata,
   useFixtures: boolean,
@@ -120,6 +130,10 @@ async function fetchCimasHtml(
   return response.text();
 }
 
+/**
+ * Fallback resiliente: se una pagina CIMAS fallisce o va in timeout, recupera i dati
+ * dall'ultimo snapshot archiviato così il sito resta comunque consultabile.
+ */
 function findFallbackCanteenMenu(
   canteen: CanteenMetadata,
   targetWeekId: string,
@@ -195,7 +209,7 @@ async function main(): Promise<void> {
     }),
   );
 
-  // Determine target Monday from live CIMAS dates (if available), otherwise Rome's current Monday
+  // Determina il lunedì della settimana target dalle date pubblicate da CIMAS (fallback: lunedì corrente a Roma)
   let mondayDate = getMondayOfDate(romeNow.isoDate);
   for (const menu of cimasResults.values()) {
     const firstValidDay = menu.days.find((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date));
@@ -261,7 +275,7 @@ async function main(): Promise<void> {
 
   const archiveChanged = await writeJsonPrettyIfChanged(archivePath, currentSnapshot);
 
-  // Reload all snapshots so dishes-db includes the latest week
+  // Ricarica tutti gli snapshot archiviati così il DB storico include la settimana appena salvata
   const allSnapshots = await loadArchivedSnapshots();
   const prevDb = await readJsonIfExists<DishDatabase>(path.join(DATA_DIR, 'dishes-db.json'));
 
@@ -281,7 +295,7 @@ async function main(): Promise<void> {
         },
       };
 
-  // Recompute accurate final byte size including dbSizeBytes field itself
+  // Ricalcola la dimensione esatta in byte del JSON compatto includendo il campo `dbSizeBytes`
   if (!dbContentSame) {
     finalDb.stats.dbSizeBytes = Buffer.byteLength(JSON.stringify(finalDb), 'utf8');
   }
@@ -291,7 +305,7 @@ async function main(): Promise<void> {
     finalDb,
   );
 
-  // Export public/data files
+  // Esporta i file statici letti dal frontend in `public/data/`
   const currentPayload: CurrentMenusPayload = {
     generatedAt: currentSnapshot.scrapedAt,
     weekId,

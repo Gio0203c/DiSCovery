@@ -1,3 +1,10 @@
+/**
+ * Service Worker della PWA DiSCovery.
+ * Mantiene l'app installabile su iOS/Android e consultabile anche offline:
+ * - Strategia network-first sui file JSON dei menù per ricevere subito gli aggiornamenti.
+ * - Strategia stale-while-revalidate su shell HTML, icone e bundle JS/CSS.
+ */
+
 const CACHE_NAME = 'discovery-v1';
 const APP_SHELL = [
   './',
@@ -32,7 +39,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for JSON data so updated menus arrive immediately while still working offline
+  // Strategia network-first per i dati JSON: prova la rete e usa la cache solo se offline
   if (url.pathname.includes('/data/') || url.pathname.endsWith('.json')) {
     event.respondWith(
       fetch(request)
@@ -48,7 +55,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for static assets & navigation
+  // Strategia stale-while-revalidate per asset statici e navigazione dell'app shell
   event.respondWith(
     caches.match(request).then((cached) => {
       const fetchPromise = fetch(request)

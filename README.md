@@ -32,6 +32,33 @@ Web App & PWA mobile-first per consultare in tempo reale i menù, gli orari di a
 - `public/data/`: file statici compatti serviti direttamente dal frontend (`menus-current.json`, `dishes-db.json`, `weeks-index.json`, `weeks/*.json`, `vivenda-cycle.json`).
 - Grazie al controllo su `contentHash` (SHA-256), la GitHub Action committa su `main` solo quando i menù o il DB storico cambiano realmente.
 
+## Architettura del progetto
+
+```text
+DiSCovery/
+├── .github/workflows/
+│   └── update-and-deploy.yml   # Pipeline CI/CD: scraping schedulato + build statica + deploy Pages
+├── data/
+│   ├── archive/YYYY-Www.json   # Snapshot settimanali storici (CIMAS + Vivenda)
+│   ├── dishes-db.json          # Catalogo storico deduplicato di tutti i piatti serviti
+│   ├── vivenda-config.json     # Data di ancoraggio rotazione Vivenda e festività
+│   └── vivenda-winter-2026.json# Dataset strutturato delle 4 settimane invernali Vivenda
+├── public/
+│   ├── data/                   # JSON compatti serviti al frontend (menus-current, dishes-db, weeks)
+│   ├── icons/                  # Icone PWA (192x192, 512x512, apple-touch-icon 180x180)
+│   ├── manifest.webmanifest    # Configurazione installazione PWA su iOS e Android
+│   └── sw.js                   # Service Worker (network-first sui JSON, cache offline su asset)
+├── scripts/
+│   ├── generate-icons.mjs      # Generatore pure-Node delle icone PNG della PWA
+│   └── scrape.ts               # Scraper parallelo CIMAS + generatore Vivenda + rebuild DB storico
+├── src/
+│   ├── components/             # Viste UI e modali mobile-first (Today, Search, HistoryDb, Vivenda)
+│   ├── hooks/                  # Hook per fetch dati JSON e persistenza preferenze in localStorage
+│   └── lib/                    # Parser HTML CIMAS, rotazione Vivenda, calcolo fuso Europe/Rome e DB
+├── tests/                      # Test unitari Vitest su parser, rotazione, orari e DB storico
+└── LICENSE                     # Licenza GNU Affero General Public License v3.0 (AGPLv3)
+```
+
 ## Sviluppo locale
 
 ```bash
@@ -55,3 +82,11 @@ Il workflow [`.github/workflows/update-and-deploy.yml`](.github/workflows/update
 
 - Per spostare la rotazione (es. dopo chiusure straordinarie) o aggiungere festività, modifica `data/vivenda-config.json` (`anchorMonday`, `anchorWeekNumber`, `holidays`).
 - Al cambio di stagione (es. menù estivo), aggiorna `data/vivenda-winter-2026.json` (o sostituiscilo aggiornando il riferimento in `scripts/scrape.ts`) e riesegui `pnpm scrape`.
+
+## Licenza
+
+Questo progetto è distribuito sotto licenza **GNU Affero General Public License v3.0 (AGPL-3.0-or-later)** — vedi il file [LICENSE](LICENSE). Chiunque modifichi e metta in rete una versione derivata dell'applicazione o dello scraper è tenuto a rilasciare il codice sorgente con la stessa licenza.
+
+## Disclaimer
+
+**DiSCovery** è un progetto studentesco indipendente, gratuito e non commerciale, non affiliato né approvato da **DiSCo Lazio**, **CIMAS Ristorazione** o **Vivenda**. Le informazioni su piatti, calorie, allergeni e orari sono estratte automaticamente dalle pagine pubbliche e dal menù ciclico invernale a scopo informativo: in caso di allergie, intolleranze o variazioni di servizio dell'ultimo minuto, verifica sempre direttamente con il personale della mensa e sui canali ufficiali.
