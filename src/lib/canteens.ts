@@ -1,0 +1,254 @@
+import type { CanteenId, CanteenMetadata, CourseCategory } from './types';
+
+export const CANTEENS: CanteenMetadata[] = [
+  {
+    id: 'de-lollis',
+    name: 'De Lollis',
+    shortName: 'De Lollis',
+    subtitle: 'Sapienza · Città Universitaria',
+    address: 'Via Cesare De Lollis 24/b, Roma',
+    area: 'San Lorenzo / Sapienza',
+    provider: 'cimas',
+    sourceUrl: 'https://www.cimasristorazione.com/menu-mense/universita-roma-1/',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Mensa+Universitaria+Via+Cesare+De+Lollis+24b+Roma',
+    defaultHoursSummary: 'Lun–Ven 11:45–15:00 · 18:45–21:00 · Sab 11:45–15:00',
+    defaultSchedule: {
+      1: { pranzo: { open: '11:45', close: '15:00' }, cena: { open: '18:45', close: '21:00' } },
+      2: { pranzo: { open: '11:45', close: '15:00' }, cena: { open: '18:45', close: '21:00' } },
+      3: { pranzo: { open: '11:45', close: '15:00' }, cena: { open: '18:45', close: '21:00' } },
+      4: { pranzo: { open: '11:45', close: '15:00' }, cena: { open: '18:45', close: '21:00' } },
+      5: { pranzo: { open: '11:45', close: '15:00' }, cena: { open: '18:45', close: '21:00' } },
+      6: { pranzo: { open: '11:45', close: '15:00' } },
+    },
+    defaultNotes: 'Possibilità di servizio take away erogato nel rispetto dei due turni.',
+  },
+  {
+    id: 'casal-bertone',
+    name: 'Casal Bertone',
+    shortName: 'Casal Bertone',
+    subtitle: 'Residenza Universitaria · DiSCo',
+    address: 'Via Cesare Ricotti 26, Roma',
+    area: 'Casal Bertone',
+    provider: 'cimas',
+    sourceUrl: 'https://www.cimasristorazione.com/menu-mense/casal-bertone/',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Residenza+Universitaria+Casal+Bertone+Via+Cesare+Ricotti+26+Roma',
+    defaultHoursSummary: 'Lun–Ven 12:00–15:00 · 19:00–21:00 · Sab 12:00–15:00',
+    defaultSchedule: {
+      1: { pranzo: { open: '12:00', close: '15:00' }, cena: { open: '19:00', close: '21:00' } },
+      2: { pranzo: { open: '12:00', close: '15:00' }, cena: { open: '19:00', close: '21:00' } },
+      3: { pranzo: { open: '12:00', close: '15:00' }, cena: { open: '19:00', close: '21:00' } },
+      4: { pranzo: { open: '12:00', close: '15:00' }, cena: { open: '19:00', close: '21:00' } },
+      5: { pranzo: { open: '12:00', close: '15:00' }, cena: { open: '19:00', close: '21:00' } },
+      6: { pranzo: { open: '12:00', close: '15:00' } },
+    },
+    defaultNotes:
+      'Disponibile tutti i giorni vegetariano e mozzarella in sostituzione del primo, pasto gluten free solo su prenotazione.',
+  },
+  {
+    id: 'castro-laurenziano',
+    name: 'Castro Laurenziano',
+    shortName: 'Castro Laur.',
+    subtitle: 'Sapienza · Economia / Via del Castro Laurenziano',
+    address: 'Via del Castro Laurenziano 9, Roma',
+    area: 'Policlinico / Sapienza',
+    provider: 'vivenda',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Mensa+Universitaria+Via+del+Castro+Laurenziano+9+Roma',
+    defaultHoursSummary: 'Lun–Ven 11:45–15:00 (solo pranzo)',
+    defaultSchedule: {
+      1: { pranzo: { open: '11:45', close: '15:00' } },
+      2: { pranzo: { open: '11:45', close: '15:00' } },
+      3: { pranzo: { open: '11:45', close: '15:00' } },
+      4: { pranzo: { open: '11:45', close: '15:00' } },
+      5: { pranzo: { open: '11:45', close: '15:00' } },
+    },
+    defaultNotes:
+      'Menù ciclico Vivenda su 4 settimane. Legenda primi: C=Condito, V=Vegetariano, M=Minestra/Legumi, NML=Normale/In bianco. *Può contenere prodotti surgelati.',
+  },
+  {
+    id: 'roma-tre',
+    name: 'Roma Tre',
+    shortName: 'Roma Tre',
+    subtitle: 'Vasca Navale · Ingegneria / Marconi',
+    address: 'Via della Vasca Navale 79, Roma',
+    area: 'Marconi / San Paolo',
+    provider: 'vivenda',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Mensa+Universitaria+Via+della+Vasca+Navale+79+Roma',
+    defaultHoursSummary: 'Lun–Ven 12:00–15:00 (solo pranzo)',
+    defaultSchedule: {
+      1: { pranzo: { open: '12:00', close: '15:00' } },
+      2: { pranzo: { open: '12:00', close: '15:00' } },
+      3: { pranzo: { open: '12:00', close: '15:00' } },
+      4: { pranzo: { open: '12:00', close: '15:00' } },
+      5: { pranzo: { open: '12:00', close: '15:00' } },
+    },
+    defaultNotes:
+      'Menù ciclico Vivenda su 4 settimane. Legenda primi: C=Condito, V=Vegetariano, M=Minestra/Legumi, NML=Normale/In bianco. *Può contenere prodotti surgelati.',
+  },
+  {
+    id: 'sette-sale',
+    name: 'Sette Sale',
+    shortName: 'Sette Sale',
+    subtitle: 'Sapienza · San Pietro in Vincoli / Ingegneria',
+    address: 'Via delle Sette Sale 29, Roma',
+    area: 'Colle Oppio / Monti',
+    provider: 'cimas',
+    sourceUrl: 'https://www.cimasristorazione.com/menu-mense/sette-sale/',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Mensa+Universitaria+Via+delle+Sette+Sale+29+Roma',
+    defaultHoursSummary: 'Lun–Ven 12:00–15:00 (solo pranzo)',
+    defaultSchedule: {
+      1: { pranzo: { open: '12:00', close: '15:00' } },
+      2: { pranzo: { open: '12:00', close: '15:00' } },
+      3: { pranzo: { open: '12:00', close: '15:00' } },
+      4: { pranzo: { open: '12:00', close: '15:00' } },
+      5: { pranzo: { open: '12:00', close: '15:00' } },
+    },
+  },
+  {
+    id: 'foro-italico',
+    name: 'Foro Italico',
+    shortName: 'Foro Italico',
+    subtitle: 'Università degli Studi di Roma "Foro Italico"',
+    address: 'Piazza Lauro de Bosis 6, Roma',
+    area: 'Foro Italico / Flaminio',
+    provider: 'cimas',
+    sourceUrl: 'https://www.cimasristorazione.com/menu-mense/foro-italico-roma/',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Mensa+Foro+Italico+Piazza+Lauro+de+Bosis+6+Roma',
+    defaultHoursSummary: 'Lun–Ven 12:00–15:00 (solo pranzo)',
+    defaultSchedule: {
+      1: { pranzo: { open: '12:00', close: '15:00' } },
+      2: { pranzo: { open: '12:00', close: '15:00' } },
+      3: { pranzo: { open: '12:00', close: '15:00' } },
+      4: { pranzo: { open: '12:00', close: '15:00' } },
+      5: { pranzo: { open: '12:00', close: '15:00' } },
+    },
+  },
+];
+
+export const CANTEEN_BY_ID: Record<CanteenId, CanteenMetadata> = CANTEENS.reduce(
+  (acc, canteen) => {
+    acc[canteen.id] = canteen;
+    return acc;
+  },
+  {} as Record<CanteenId, CanteenMetadata>,
+);
+
+export const CIMAS_CANTEENS = CANTEENS.filter((c) => c.provider === 'cimas');
+export const VIVENDA_CANTEENS = CANTEENS.filter((c) => c.provider === 'vivenda');
+
+export interface AllergenInfo {
+  code: number;
+  short: string;
+  name: string;
+  description: string;
+}
+
+export const ALLERGENS: Record<number, AllergenInfo> = {
+  1: {
+    code: 1,
+    short: 'Glutine',
+    name: 'Cereali contenenti glutine',
+    description: 'Grano, segale, orzo, avena, farro, kamut e derivati',
+  },
+  2: {
+    code: 2,
+    short: 'Crostacei',
+    name: 'Crostacei',
+    description: 'Crostacei e prodotti a base di crostacei',
+  },
+  3: {
+    code: 3,
+    short: 'Uova',
+    name: 'Uova',
+    description: 'Uova e prodotti a base di uova',
+  },
+  4: {
+    code: 4,
+    short: 'Pesce',
+    name: 'Pesce',
+    description: 'Pesce e prodotti a base di pesce',
+  },
+  5: {
+    code: 5,
+    short: 'Arachidi',
+    name: 'Arachidi',
+    description: 'Arachidi e prodotti a base di arachidi',
+  },
+  6: {
+    code: 6,
+    short: 'Soia',
+    name: 'Soia',
+    description: 'Soia e prodotti a base di soia',
+  },
+  7: {
+    code: 7,
+    short: 'Latte',
+    name: 'Latte e lattosio',
+    description: 'Latte e prodotti a base di latte (incluso lattosio)',
+  },
+  8: {
+    code: 8,
+    short: 'Frutta a guscio',
+    name: 'Frutta a guscio',
+    description: 'Mandorle, nocciole, noci, anacardi, pecan, pistacchi, macadamia',
+  },
+  9: {
+    code: 9,
+    short: 'Sedano',
+    name: 'Sedano',
+    description: 'Sedano e prodotti a base di sedano',
+  },
+  10: {
+    code: 10,
+    short: 'Senape',
+    name: 'Senape',
+    description: 'Senape e prodotti a base di senape',
+  },
+  11: {
+    code: 11,
+    short: 'Sesamo',
+    name: 'Semi di sesamo',
+    description: 'Semi di sesamo e prodotti a base di semi di sesamo',
+  },
+  12: {
+    code: 12,
+    short: 'Solfiti',
+    name: 'Anidride solforosa e solfiti',
+    description: 'Anidride solforosa e solfiti in concentrazioni > 10 mg/kg o mg/l',
+  },
+  13: {
+    code: 13,
+    short: 'Lupini',
+    name: 'Lupini',
+    description: 'Lupini e prodotti a base di lupini',
+  },
+  14: {
+    code: 14,
+    short: 'Molluschi',
+    name: 'Molluschi',
+    description: 'Molluschi e prodotti a base di molluschi',
+  },
+};
+
+export const COURSE_LABELS: Record<CourseCategory, string> = {
+  primi: 'Primi',
+  secondi: 'Secondi',
+  contorni: 'Contorni',
+  pizza: 'Pizza',
+  extra: 'Extra',
+  a_scelta: 'A scelta',
+};
+
+export const COURSE_ORDER: CourseCategory[] = [
+  'primi',
+  'secondi',
+  'contorni',
+  'pizza',
+  'extra',
+  'a_scelta',
+];

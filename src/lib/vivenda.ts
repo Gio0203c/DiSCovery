@@ -1,0 +1,135 @@
+import { COURSE_LABELS } from './canteens';
+import { isGenericDishName, normalizeDishKey } from './dish-db';
+import {
+  addDaysToIso,
+  formatShortItalianDate,
+  getMondayOfDate,
+  parseIsoDateUtc,
+} from './time';
+import type {
+  CanteenMetadata,
+  CanteenWeekMenu,
+  CourseCategory,
+  CourseGroup,
+  DayMenu,
+  Dish,
+  DishTag,
+  VivendaConfig,
+  VivendaDataset,
+  VivendaDishSeed,
+  VivendaWeek,
+} from './types';
+
+export function getVivendaWeekNumber(
+  isoDate: string,
+  config: VivendaConfig,
+): 1 | 2 | 3 | 4 {
+  const targetMonday = getMondayOfDate(isoDate);
+  const anchorMonday = getMondayOfDate(config.anchorMonday);
+
+  const diffMs =
+    parseIsoDateUtc(targetMonday).getTime() - parseIsoDateUtc(anchorMonday).getTime();
+  const diffWeeks = Math.round(diffMs / (7 * 86400000));
+  const len = config.cycleLength || 4;
+  const zeroBased = (((config.anchorWeekNumber - 1 + diffWeeks) % len) + len) % len;
+  return (zeroBased + 1) as 1 | 2 | 3 | 4;
+}
+
+function mapVivendaSeedToDish(
+  seed: VivendaDishSeed,
+  vegetarianDay: boolean,
+): Dish {
+  const tagSet = new Set<DishTag>(seed.tags ?? []);
+  if (vegetarianDay) {
+    tagSet.add('vegetariano');
+  }
+  if (seed.frozen) {
+    tagSet.add('surgelato');
+  }
+
+  return {
+    name: seed.name,
+    normalizedKey: normalizeDishKey(seed.name),
+    tags: Array.from(tagSet).sort(),
+    allergens: [],
+    ...(seed.code ? { vivendaCode: seed.code } : {}),
+    isGeneric: isGenericDishName(seed.name),
+  };
+}
+
+export function buildVivendaCanteenWeekMenu(
+  canteen: CanteenMetadata,
+  mondayIso: string,
+  dataset: VivendaDataset,
+  config: VivendaConfig,
+): CanteenWeekMenu {
+  const weekNumber = getVivendaWeekNumber(mondayIso, config);
+  const weekSeed: VivendaWeek | undefined = dataset.weeks.find(
+    (w) => w.weekNumber === weekNumber,
+  );
+
+  if (!weekSeed) {
+    throw new Error(`Settimana Vivenda ${weekNumber} non trovata nel dataset`);
+  }
+
+  const holidayMap = new Map(config.holidays.map((h) => [h.date, h.name]));
+  const fridayIso = addDaysToIso(mondayIso, 4);
+
+  const days: DayMenu[] = weekSeed.days.map((daySeed) => {
+    const date = addDaysToIso(mondayIso, daySeed.dayOfWeek - 1);
+    const holidayName = holidayMap.get(date);
+
+    if (holidayName) {
+      return {
+        date,
+        dayOfWeek: daySeed.dayOfWeek,
+        dayName: daySeed.dayName,
+        vegetarianDay: daySeed.vegetarianDay,
+        meals: {
+          pranzo: {
+            available: false,
+            closedReason: `Chiuso per festività (${holidayName})`,
+            courses: [],
+          },
+        },
+      };
+    }
+
+    const groups: Array<[CourseCategory, VivendaDishSeed[]]> = [
+      ['primi', daySeed.primi],
+      ['secondi', daySeed.secondi],
+      ['contorni', daySeed.contorni],
+    ];
+
+    const courses: CourseGroup[] = groups.map(([category, seeds]) => ({
+      category,
+      label: COURSE_LABELS[category],
+      dishes: seeds.map((seed) => mapVivendaSeedToDish(seed, daySeed.vegetarianDay)),
+    }));
+
+    return {
+      date,
+      dayOfWeek: daySeed.dayOfWeek,
+      dayName: daySeed.dayName,
+      vegetarianDay: daySeed.vegetarianDay,
+      meals: {
+        pranzo: {
+          available: true,
+          courses,
+        },
+      },
+    };
+  });
+
+  return {
+    canteenId: canteen.id,
+    provider: 'vivenda',
+    weekLabel: `${weekSeed.label} di 4 · dal ${formatShortItalianDate(mondayIso)} al ${formatShortItalianDate(fridayIso)}`,
+    hoursText: canteen.defaultHoursSummary,
+    schedule: canteen.defaultSchedule,
+    notes: canteen.defaultNotes,
+    vivendaWeekNumber: weekNumber,
+    days,
+    sourceStatus: 'static_cycle',
+  };
+}

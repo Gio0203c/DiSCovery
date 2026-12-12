@@ -1,0 +1,1495 @@
+{
+  "config": {
+    "season": "Invernale 2026/2027",
+    "anchorMonday": "2026-12-07",
+    "anchorWeekNumber": 2,
+    "cycleLength": 4,
+    "holidays": [
+      {
+        "date": "2026-12-08",
+        "name": "Immacolata Concezione"
+      },
+      {
+        "date": "2026-12-25",
+        "name": "Natale"
+      },
+      {
+        "date": "2026-12-26",
+        "name": "Santo Stefano"
+      },
+      {
+        "date": "2027-01-01",
+        "name": "Capodanno"
+      },
+      {
+        "date": "2027-01-06",
+        "name": "Epifania"
+      },
+      {
+        "date": "2027-04-05",
+        "name": "Lunedì dell'Angelo"
+      },
+      {
+        "date": "2027-04-25",
+        "name": "Festa della Liberazione"
+      },
+      {
+        "date": "2027-05-01",
+        "name": "Festa dei Lavoratori"
+      },
+      {
+        "date": "2027-06-02",
+        "name": "Festa della Repubblica"
+      },
+      {
+        "date": "2027-06-29",
+        "name": "SS. Pietro e Paolo (Roma)"
+      }
+    ]
+  },
+  "dataset": {
+    "season": "Invernale 2026/2027",
+    "note": "* Potrebbe contenere uno o più prodotti surgelati. Legenda primi: C = Condito, V = Vegetariano, M = Minestra/Legumi, NML = Normale (in bianco o pomodoro).",
+    "weeks": [
+      {
+        "weekNumber": 1,
+        "label": "Settimana I",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "dayName": "Lunedì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta in salsa aurora"
+              },
+              {
+                "code": "V",
+                "name": "Pasta e broccoli",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Minestrone",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Wurstel e patatine"
+              },
+              {
+                "name": "Frittata di verdure",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Bocconcini di maiale ai funghi"
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Purea di patate",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Fagiolini all'agro",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata mista",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 2,
+            "dayName": "Martedì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Spaghetti con vongole",
+                "frozen": true
+              },
+              {
+                "code": "V",
+                "name": "Pasta al pomodoro e basilico",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Pasta e patate",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Mozzarella in carrozza",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Filetto di merluzzo al forno",
+                "frozen": true
+              },
+              {
+                "name": "Straccetti di vitello"
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Patate al forno",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Melanzane a funghetto",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata verde",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 3,
+            "dayName": "Mercoledì",
+            "vegetarianDay": true,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta alle olive",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "V",
+                "name": "Pasta e zucchine",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Riso e lenticchie",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Polpette di melanzane alla parmigiana",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Scamorza alla piastra",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Torta rustica di verdure",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Fagiolini all'uccelletto",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Bieta ripassata",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata verde",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 4,
+            "dayName": "Giovedì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Gnocchetti al ragù",
+                "frozen": true
+              },
+              {
+                "code": "V",
+                "name": "Pasta in crema di carciofi",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Pasta e fagioli",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Riso in bianco o pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Pollo al forno"
+              },
+              {
+                "name": "Polpette vegetali",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Chili di manzo"
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Patate al forno",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Cicoria a vapore",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata mista",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 5,
+            "dayName": "Venerdì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta al tonno"
+              },
+              {
+                "code": "V",
+                "name": "Pasta ai funghi",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Pasta e ceci",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Filetti di merluzzo in crosta di patate",
+                "frozen": true
+              },
+              {
+                "name": "Gateau di patate",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Fettine di maiale ai ferri"
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Fagiolini e patate",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Piselli e pancetta",
+                "frozen": true
+              },
+              {
+                "name": "Insalata verde",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekNumber": 2,
+        "label": "Settimana II",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "dayName": "Lunedì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta alla norcina"
+              },
+              {
+                "code": "V",
+                "name": "Pasta alla norma",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Passato di verdure con crostini",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Straccetti di manzo"
+              },
+              {
+                "name": "Mozzarella alla pizzaiola",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Fuselli di pollo al forno"
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Bieta all'olio",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Patate",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata mista",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 2,
+            "dayName": "Martedì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta ai quattro formaggi",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "V",
+                "name": "Pasta al pesto genovese",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Minestrone con pasta",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Polpettine di pesce"
+              },
+              {
+                "name": "Arrosto di tacchino"
+              },
+              {
+                "name": "Sformato di verdure",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Patate al prezzemolo",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Spinaci al burro",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata verde",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 3,
+            "dayName": "Mercoledì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta cacio e pepe",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "V",
+                "name": "Pasta alla puttanesca",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Crema di carote con crostini",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Riso in bianco o pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Hamburger di verdure",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Bocconcini di manzo e patate"
+              },
+              {
+                "name": "Crostino vegetariano",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Patate sabbiate",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Fagiolini all'agro",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata verde",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 4,
+            "dayName": "Giovedì",
+            "vegetarianDay": true,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Fettuccine al ragù vegetale",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "V",
+                "name": "Pasta all'arrabbiata",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Pasta e fagioli",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Polpette di lenticchie",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Frittata di verdure",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Scamorza ai ferri",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Caponata",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Cicoria",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata mista",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 5,
+            "dayName": "Venerdì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta al ragù di mare"
+              },
+              {
+                "code": "V",
+                "name": "Pasta aglio, olio e peperoncino",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Pasta e ceci",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Frittura di anelli di totano",
+                "frozen": true
+              },
+              {
+                "name": "Arrosto di maiale"
+              },
+              {
+                "name": "Frittata con patate",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Spinaci",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Piselli al tegame",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata mista",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekNumber": 3,
+        "label": "Settimana III",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "dayName": "Lunedì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta alla gricia"
+              },
+              {
+                "code": "V",
+                "name": "Pasta aurora",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Minestrone",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Frittata al formaggio",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Spezzatino di tacchino"
+              },
+              {
+                "name": "Wurstel e patatine fritte"
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Fagiolini all'agro",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Lenticchie in umido",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata mista",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 2,
+            "dayName": "Martedì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Spaghetti tonno e olive"
+              },
+              {
+                "code": "V",
+                "name": "Pasta alla pizzaiola",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Riso e lenticchie",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Riso in bianco o pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Filetto di merluzzo gratinato",
+                "frozen": true
+              },
+              {
+                "name": "Hamburger di verdure",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Gateau di patate",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Patate al rosmarino",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Spinaci all'agro",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata mista",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 3,
+            "dayName": "Mercoledì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Penne alla vodka"
+              },
+              {
+                "code": "V",
+                "name": "Pasta funghi e piselli",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Quadrucci all'uovo in brodo"
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Pollo alla cacciatora"
+              },
+              {
+                "name": "Torta rustica",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Brasato di spalla al vino"
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Bieta ripassata",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Ceci al rosmarino",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata verde",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 4,
+            "dayName": "Giovedì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Tonnarelli al sugo di brasato"
+              },
+              {
+                "code": "V",
+                "name": "Pasta al pesto genovese",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Pasta e fagioli",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Spezzatino di tacchino al curry"
+              },
+              {
+                "name": "Hamburger di ceci",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Arrosto di vitellone alle verdure"
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Piselli brasati",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Patate al prezzemolo",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata verde",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 5,
+            "dayName": "Venerdì",
+            "vegetarianDay": true,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta al pesto",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "V",
+                "name": "Pasta in crema di peperoni",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Pasta e ceci",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Hamburger di carote",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Scamorza panata",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Quiche ricotta e spinaci",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Patate in umido",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Cicoria",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata verde",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "weekNumber": 4,
+        "label": "Settimana IV",
+        "days": [
+          {
+            "dayOfWeek": 1,
+            "dayName": "Lunedì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta alla sorrentina",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "V",
+                "name": "Pasta e melanzane",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Riso e piselli",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Pollo alla diavola"
+              },
+              {
+                "name": "Frittata vegetariana",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Spezzatino di manzo all'arancia"
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Purea di patate",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Spinaci al burro",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata mista",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 2,
+            "dayName": "Martedì",
+            "vegetarianDay": true,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta aglio, olio e peperoncino",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "V",
+                "name": "Pasta in crema di zucchine",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Pasta e patate",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Hamburger di legumi",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Quiche di verdure",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Scamorza ai ferri",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Verza ripassata",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Patate arrosto",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata verde",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 3,
+            "dayName": "Mercoledì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Pasta all'arrabbiata",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "V",
+                "name": "Pasta con melanzane",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Pasta e fagioli",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Riso in bianco o pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Arrosto di maiale porchettato"
+              },
+              {
+                "name": "Polpette di verdure",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Bocconcini di pollo burro e salvia"
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Patate all'origano",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata mista",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Bieta all'agro",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 4,
+            "dayName": "Giovedì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Gnocchetti al ragù"
+              },
+              {
+                "code": "V",
+                "name": "Pasta alla carbonara vegetariana",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Pasta e fagioli",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Pasta o riso al pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Fagioli in umido",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Spezzatino con patate"
+              },
+              {
+                "name": "Torta rustica vegetariana",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Tris di verdure",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Fagiolini all'agro",
+                "frozen": true,
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata verde",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          },
+          {
+            "dayOfWeek": 5,
+            "dayName": "Venerdì",
+            "vegetarianDay": false,
+            "primi": [
+              {
+                "code": "C",
+                "name": "Spaghetti cozze e pecorino",
+                "frozen": true
+              },
+              {
+                "code": "V",
+                "name": "Pasta ricotta e pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "M",
+                "name": "Vellutata di carote",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "code": "NML",
+                "name": "Riso in bianco o pomodoro",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ],
+            "secondi": [
+              {
+                "name": "Salsicce in umido con polenta"
+              },
+              {
+                "name": "Polpette di pesce",
+                "frozen": true
+              },
+              {
+                "name": "Arrosto di tacchino ai ferri"
+              }
+            ],
+            "contorni": [
+              {
+                "name": "Ceci al rosmarino",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Purè",
+                "tags": [
+                  "vegetariano"
+                ]
+              },
+              {
+                "name": "Insalata mista",
+                "tags": [
+                  "vegetariano"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

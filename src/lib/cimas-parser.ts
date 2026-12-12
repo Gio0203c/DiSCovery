@@ -1,0 +1,427 @@
+import * as cheerio from 'cheerio';
+import { COURSE_LABELS } from './canteens';
+import { isGenericDishName, normalizeDishKey } from './dish-db';
+import { addDaysToIso, formatUtcIsoDate, getMondayOfDate, parseIsoDateUtc } from './time';
+import type {
+  CanteenMetadata,
+  CanteenWeekMenu,
+  CourseCategory,
+  CourseGroup,
+  DayMenu,
+  Dish,
+  DishTag,
+  MealMenu,
+  MealType,
+  TimeWindow,
+  WeekSchedule,
+} from './types';
+
+const ITALIAN_MONTH_MAP: Record<string, number> = {
+  gennaio: 1,
+  febbraio: 2,
+  marzo: 3,
+  aprile: 4,
+  maggio: 5,
+  giugno: 6,
+  luglio: 7,
+  agosto: 8,
+  settembre: 9,
+  ottobre: 10,
+  novembre: 11,
+  dicembre: 12,
+};
+
+const DAY_NAME_MAP: Record<string, { num: number; canonical: string }> = {
+  lunedi: { num: 1, canonical: 'Lunedì' },
+  martedi: { num: 2, canonical: 'Martedì' },
+  mercoledi: { num: 3, canonical: 'Mercoledì' },
+  giovedi: { num: 4, canonical: 'Giovedì' },
+  venerdi: { num: 5, canonical: 'Venerdì' },
+  sabato: { num: 6, canonical: 'Sabato' },
+  domenica: { num: 7, canonical: 'Domenica' },
+};
+
+function stripAccents(value: string): string {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function cleanSpaces(value: string): string {
+  return value.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+export function parseItalianDateText(rawDate: string): string | null {
+  const clean = cleanSpaces(rawDate);
+  const match = clean.match(/^(\d{1,2})\s+([A-Za-zÀ-ÿ]+)\s+(\d{4})$/);
+  if (!match) return null;
+
+  const day = Number(match[1]);
+  const monthName = stripAccents(match[2]).toLowerCase();
+  const month = ITALIAN_MONTH_MAP[monthName];
+  const year = Number(match[3]);
+
+  if (!month || day < 1 || day > 31 || year < 2020) return null;
+  return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function mapCourseHeading(rawHeading: string): CourseCategory | null {
+  const normalized = stripAccents(cleanSpaces(rawHeading)).toLowerCase();
+  if (!normalized) return null;
+  if (normalized.includes('primi')) return 'primi';
+  if (normalized.includes('secondi')) return 'secondi';
+  if (normalized.includes('contorni')) return 'contorni';
+  if (normalized.includes('pizza')) return 'pizza';
+  if (normalized.includes('extra')) return 'extra';
+  if (normalized.includes('a scelta') || normalized === 'scelta') return 'a_scelta';
+  return null;
+}
+
+function isClosedHeading(rawHeading: string): boolean {
+  const normalized = stripAccents(cleanSpaces(rawHeading)).toLowerCase();
+  return /chius[oa]|chiusura|festivit/.test(normalized);
+}
+
+function parseStrongTags(strongText: string): { tags: DishTag[]; isTagOnly: boolean } {
+  const clean = cleanSpaces(strongText);
+  const tags: DishTag[] = [];
+
+  if (/\bvegan[oa]\b/i.test(clean)) tags.push('vegano');
+  if (/\bvegetarian[oa]\b/i.test(clean)) tags.push('vegetariano');
+  if (/\bregionale\b/i.test(clean) || /\bR\b/.test(clean)) tags.push('regionale');
+
+  const isTagOnly =
+    /^[\s:/,\-]*(?:vegan[oa]|vegetarian[oa]|regionale|r)(?:[\s/,\-:]+(?:vegan[oa]|vegetarian[oa]|regionale|r))*[\s:/,\-]*$/i.test(
+      clean,
+    );
+
+  return { tags, isTagOnly };
+}
+
+function extractTrailingAllergens(text: string): { textWithoutAllergens: string; allergens: number[] } {
+  const match = text.match(/\s+(\d+(?:\s*[/\-]\s*\d+)*\s*[/\-]?)\s*$/);
+  if (!match || match.index === undefined) {
+    return { textWithoutAllergens: text, allergens: [] };
+  }
+
+  const block = match[1].trim();
+  const hasSeparator = /[\/\-]/.test(block);
+  const tokens = block
+    .split(/[\/\-]/)
+    .map((t) => t.trim())
+    .filter(Boolean);
+
+  if (tokens.length === 0) {
+    return { textWithoutAllergens: text, allergens: [] };
+  }
+
+  const parsed: number[] = [];
+  for (const token of tokens) {
+    const num = Number(token);
+    if (!Number.isInteger(num)) {
+      return { textWithoutAllergens: text, allergens: [] };
+    }
+    if (num >= 1 && num <= 14) {
+      parsed.push(num);
+    } else if (hasSeparator && token.length === 2) {
+      // Handles occasional CIMAS typos like "59" instead of "5/9" inside an allergen list
+      const d1 = Number(token[0]);
+      const d2 = Number(token[1]);
+      if (d1 >= 1 && d2 >= 1) {
+        parsed.push(d1, d2);
+      } else {
+        return { textWithoutAllergens: text, allergens: [] };
+      }
+    } else {
+      return { textWithoutAllergens: text, allergens: [] };
+    }
+  }
+
+  const uniqueSorted = Array.from(new Set(parsed)).sort((a, b) => a - b);
+  return {
+    textWithoutAllergens: text.slice(0, match.index).trim(),
+    allergens: uniqueSorted,
+  };
+}
+
+type CheerioNode = Parameters<cheerio.CheerioAPI>[0];
+
+export function parseCimasDishElement($: cheerio.CheerioAPI, liEl: CheerioNode): Dish | null {
+  const $clone = $(liEl).clone();
+  const rawText = cleanSpaces($(liEl).text());
+  if (!rawText) return null;
+
+  const tagSet = new Set<DishTag>();
+
+  $clone.find('strong').each((_, strongEl) => {
+    const strongText = cleanSpaces($(strongEl).text());
+    const { tags, isTagOnly } = parseStrongTags(strongText);
+    for (const tag of tags) tagSet.add(tag);
+    if (isTagOnly) {
+      $(strongEl).remove();
+    }
+  });
+
+  let working = cleanSpaces($clone.text());
+  if (!working) return null;
+
+  // Extract kcal (including occasional typos like "260ckal" or uppercase "340KCAL" or "(350kcal)")
+  let kcal: number | undefined;
+  const kcalRegex = /(?:\(\s*)?(\d{2,4})\s*(?:kcal|ckal)(?:\s*\))?/gi;
+  working = working.replace(kcalRegex, (_, digits: string) => {
+    const parsed = Number(digits);
+    if (parsed >= 20 && parsed <= 3000) {
+      kcal = parsed;
+    }
+    return ' ';
+  });
+
+  working = cleanSpaces(working.replace(/\(\s*\)/g, ' '));
+
+  // Extract trailing allergen numbers (supports 1/3/6, 1-3-6, trailing "/", single code "12")
+  const { textWithoutAllergens, allergens } = extractTrailingAllergens(working);
+  working = textWithoutAllergens;
+
+  // Clean dangling separators or spacing inside parentheses
+  working = working
+    .replace(/\(\s+/g, '(')
+    .replace(/\s+\)/g, ')')
+    .replace(/^[\s:,\-]+|[\s:,\-/]+$/g, '');
+  working = cleanSpaces(working);
+
+  if (!working) return null;
+
+  if (/\bbio\b/i.test(working)) {
+    tagSet.add('bio');
+  }
+
+  return {
+    name: working,
+    normalizedKey: normalizeDishKey(working),
+    tags: Array.from(tagSet).sort(),
+    allergens,
+    ...(kcal !== undefined ? { kcal } : {}),
+    isGeneric: isGenericDishName(working),
+    raw: rawText,
+  };
+}
+
+function parseTimeWindowMatch(
+  text: string,
+  keyword: 'pranzo' | 'cena',
+): TimeWindow | undefined {
+  const re = new RegExp(
+    `${keyword}\\s+dalle\\s+(\\d{1,2})[:.](\\d{2})\\s+alle\\s+(\\d{1,2})[:.](\\d{2})`,
+    'i',
+  );
+  const m = text.match(re);
+  if (!m) return undefined;
+
+  const open = `${m[1].padStart(2, '0')}:${m[2]}`;
+  const close = `${m[3].padStart(2, '0')}:${m[4]}`;
+  return { open, close };
+}
+
+function parseScheduleFromPage(
+  hoursText: string,
+  days: DayMenu[],
+  fallbackSchedule: WeekSchedule,
+): WeekSchedule {
+  const pranzoWin = parseTimeWindowMatch(hoursText, 'pranzo');
+  const cenaWin = parseTimeWindowMatch(hoursText, 'cena');
+
+  if (days.length === 0) return fallbackSchedule;
+
+  const schedule: WeekSchedule = {};
+  for (const day of days) {
+    const fbDay = fallbackSchedule[day.dayOfWeek] ?? {};
+    const entry: { pranzo?: TimeWindow; cena?: TimeWindow } = {};
+
+    if (day.meals.pranzo !== undefined) {
+      entry.pranzo = pranzoWin ?? fbDay.pranzo;
+    }
+    if (day.meals.cena !== undefined) {
+      entry.cena = cenaWin ?? fbDay.cena;
+    }
+
+    if (entry.pranzo || entry.cena) {
+      schedule[day.dayOfWeek] = entry;
+    }
+  }
+
+  return schedule;
+}
+
+function parsePane($: cheerio.CheerioAPI, paneEl: CheerioNode): MealMenu {
+  const $pane = $(paneEl);
+  const coursesByCategory = new Map<CourseCategory, Dish[]>();
+  let closedReason: string | undefined;
+
+  let currentCategory: CourseCategory | null = null;
+  $pane.children().each((_, child) => {
+    const tagName = 'tagName' in child ? child.tagName?.toLowerCase() : undefined;
+    if (tagName === 'h5') {
+      const heading = cleanSpaces($(child).text());
+      if (!heading) {
+        currentCategory = null;
+        return;
+      }
+      if (isClosedHeading(heading)) {
+        closedReason = heading;
+        currentCategory = null;
+        return;
+      }
+      currentCategory = mapCourseHeading(heading);
+    } else if (tagName === 'ul' && currentCategory) {
+      const dishes: Dish[] = [];
+      $(child)
+        .find('li')
+        .each((__, liEl) => {
+          const dish = parseCimasDishElement($, liEl);
+          if (dish) dishes.push(dish);
+        });
+      if (dishes.length > 0) {
+        const existing = coursesByCategory.get(currentCategory) ?? [];
+        coursesByCategory.set(currentCategory, [...existing, ...dishes]);
+      }
+    }
+  });
+
+  const courses: CourseGroup[] = [];
+  for (const [category, dishes] of coursesByCategory.entries()) {
+    courses.push({
+      category,
+      label: COURSE_LABELS[category],
+      dishes,
+    });
+  }
+
+  if (courses.length === 0) {
+    return {
+      available: false,
+      closedReason: closedReason ?? 'Menù non disponibile',
+      courses: [],
+    };
+  }
+
+  return {
+    available: true,
+    courses,
+  };
+}
+
+function extractNotes(jumbotronText: string, fallbackNotes?: string): string | undefined {
+  if (!jumbotronText) return fallbackNotes;
+  const parts = jumbotronText.split(/\b(?:LISTA\s+ALLERGENI|Legenda\s+Allergeni)\b/i);
+  const beforeLegend = cleanSpaces(parts[0] ?? '');
+  if (!beforeLegend) return fallbackNotes;
+  // Keep useful operational notes, ignore generic legal boilerplate
+  if (
+    /^Le informazioni circa la presenza di sostanze o prodotti che provocano allergie/i.test(
+      beforeLegend,
+    )
+  ) {
+    return fallbackNotes;
+  }
+  return beforeLegend;
+}
+
+export function parseCimasHtml(
+  html: string,
+  canteen: CanteenMetadata,
+): CanteenWeekMenu {
+  const $ = cheerio.load(html);
+  const $page = $('.page-menu-mense').first();
+
+  if ($page.length === 0) {
+    throw new Error(`Struttura CIMAS non trovata per ${canteen.id}`);
+  }
+
+  let weekLabel = '';
+  $page.find('.hentry-header h5, h1, h2, h3, h4, h5, p').each((_, el) => {
+    const txt = cleanSpaces($(el).text());
+    if (!weekLabel && /^Settimana\s+dal\b/i.test(txt) && txt.length < 100) {
+      weekLabel = txt;
+    }
+  });
+
+  const rawHoursText = cleanSpaces($page.find('.orari-mense').first().text());
+  const hoursText = rawHoursText
+    .replace(/\s+Pranzo\s+dalle/i, ' · Pranzo dalle')
+    .replace(/\s+Cena\s+dalle/i, ' · Cena dalle');
+
+  const jumbotronText = cleanSpaces($page.find('.jumbotron').first().text());
+  const notes = extractNotes(jumbotronText, canteen.defaultNotes);
+
+  const days: DayMenu[] = [];
+  let inferredMonday: string | null = null;
+
+  $page.find('.day-menu').each((idx, dayEl) => {
+    const $day = $(dayEl);
+    const rawDayName = cleanSpaces($day.find('.day').first().text());
+    const rawDateText = cleanSpaces($day.find('.date').first().text());
+
+    const dayKey = stripAccents(rawDayName).toLowerCase();
+    const dayMeta = DAY_NAME_MAP[dayKey];
+    const dayOfWeek = dayMeta?.num ?? idx + 1;
+    const dayName = dayMeta?.canonical ?? rawDayName;
+
+    let isoDate = parseItalianDateText(rawDateText);
+    if (isoDate && !inferredMonday) {
+      inferredMonday = getMondayOfDate(isoDate);
+    }
+    if (!isoDate && inferredMonday) {
+      isoDate = addDaysToIso(inferredMonday, dayOfWeek - 1);
+    }
+    if (!isoDate) {
+      isoDate = formatUtcIsoDate(parseIsoDateUtc('2026-01-05'));
+    }
+
+    const meals: DayMenu['meals'] = {};
+
+    const $tabLinks = $day.find('.menu-nav-tabs a');
+    $tabLinks.each((_, linkEl) => {
+      const href = $(linkEl).attr('href') ?? '';
+      const tabText = stripAccents(cleanSpaces($(linkEl).text())).toLowerCase();
+      const targetId = href.replace(/^#/, '');
+
+      const mealType: MealType | null = tabText.includes('pranzo') || targetId.startsWith('pranzo')
+        ? 'pranzo'
+        : tabText.includes('cena') || targetId.startsWith('cena')
+          ? 'cena'
+          : null;
+
+      if (!mealType) return;
+
+      const $pane = targetId
+        ? $day.find(`.tab-pane#${targetId}`).first()
+        : $day.find('.tab-pane').eq(mealType === 'pranzo' ? 0 : 1);
+
+      if ($pane.length > 0) {
+        meals[mealType] = parsePane($, $pane.get(0)!);
+      }
+    });
+
+    days.push({
+      date: isoDate,
+      dayOfWeek,
+      dayName,
+      meals,
+    });
+  });
+
+  if (days.length === 0) {
+    throw new Error(`Nessun giorno trovato nel menù CIMAS per ${canteen.id}`);
+  }
+
+  const schedule = parseScheduleFromPage(rawHoursText, days, canteen.defaultSchedule);
+
+  return {
+    canteenId: canteen.id,
+    provider: 'cimas',
+    weekLabel: weekLabel || `Settimana dal ${days[0].date}`,
+    hoursText: hoursText || canteen.defaultHoursSummary,
+    schedule,
+    ...(notes ? { notes } : {}),
+    days,
+    sourceStatus: 'live',
+  };
+}

@@ -1,0 +1,4998 @@
+{
+  "generatedAt": "2026-12-12T01:57:02.002Z",
+  "weekId": "2026-W50",
+  "mondayDate": "2026-12-07",
+  "sundayDate": "2026-12-13",
+  "vivendaWeekNumber": 2,
+  "warnings": {},
+  "canteens": {
+    "de-lollis": {
+      "canteenId": "de-lollis",
+      "provider": "cimas",
+      "weekLabel": "Settimana dal 07 Dicembre 2026 al 12 Dicembre 2026",
+      "hoursText": "Siamo aperti dal lunedì al venerdì, sabato solo pranzo · Pranzo dalle 11:45 alle 15:00 · Cena dalle 18:45 alle 21:00",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "18:45",
+            "close": "21:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "18:45",
+            "close": "21:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "18:45",
+            "close": "21:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "18:45",
+            "close": "21:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "18:45",
+            "close": "21:00"
+          }
+        },
+        "6": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        }
+      },
+      "notes": "Possibilità di servizio take away erogato nel rispetto dei due turni",
+      "days": [
+        {
+          "date": "2026-12-07",
+          "dayOfWeek": 1,
+          "dayName": "Lunedì",
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "CHIUSURA PER FESTIVITA'",
+              "courses": []
+            },
+            "cena": {
+              "available": false,
+              "closedReason": "CHIUSURA PER FESTIVITA'",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "dayOfWeek": 2,
+          "dayName": "Martedì",
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "CHIUSURA PER FESTIVITA'",
+              "courses": []
+            },
+            "cena": {
+              "available": false,
+              "closedReason": "CHIUSURA PER FESTIVITA'",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Pasta all'arrabbiata",
+                      "normalizedKey": "pasta all'arrabbiata",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        10,
+                        13
+                      ],
+                      "kcal": 400,
+                      "isGeneric": false,
+                      "raw": "Vegetariano: Pasta all'arrabbiata 1/10/13/6 400kcal"
+                    },
+                    {
+                      "name": "Farfalle al pesto",
+                      "normalizedKey": "farfalle al pesto",
+                      "tags": [
+                        "regionale",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        13
+                      ],
+                      "kcal": 500,
+                      "isGeneric": false,
+                      "raw": "Vegetariano/Regionale: Farfalle al pesto 500kcal 1/6/10/13/7/3/8/59"
+                    },
+                    {
+                      "name": "Zuppa di farro",
+                      "normalizedKey": "zuppa di farro",
+                      "tags": [
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "kcal": 350,
+                      "isGeneric": false,
+                      "raw": "Vegano: Zuppa di farro 1/10/13/6/9/11 350kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Ali di pollo speziate",
+                      "normalizedKey": "ali di pollo speziate",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 360,
+                      "isGeneric": false,
+                      "raw": "Ali di pollo speziate 360kcal"
+                    },
+                    {
+                      "name": "Tofu e verdure all'insalata",
+                      "normalizedKey": "tofu e verdure all'insalata",
+                      "tags": [
+                        "vegano"
+                      ],
+                      "allergens": [
+                        6,
+                        9
+                      ],
+                      "kcal": 300,
+                      "isGeneric": false,
+                      "raw": "Vegano: Tofu e verdure all'insalata 6/9 300kcal"
+                    },
+                    {
+                      "name": "Mozzarella alla pizzaiola",
+                      "normalizedKey": "mozzarella alla pizzaiola",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        7
+                      ],
+                      "kcal": 250,
+                      "isGeneric": false,
+                      "raw": "Vegetariano: Mozzarella alla pizzaiola 7 250kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Zucca e patate al rosmarino",
+                      "normalizedKey": "zucca e patate al rosmarino",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 250,
+                      "isGeneric": false,
+                      "raw": "Zucca e patate al rosmarino 250kcal"
+                    },
+                    {
+                      "name": "Cavoli di bruxelles saltati",
+                      "normalizedKey": "cavoli di bruxelles saltati",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 150,
+                      "isGeneric": false,
+                      "raw": "Cavoli di bruxelles saltati 150kcal"
+                    },
+                    {
+                      "name": "Lenticchie BIO in umido",
+                      "normalizedKey": "lenticchie in umido",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Lenticchie BIO in umido 1/10/13/6/9/11"
+                    }
+                  ]
+                },
+                {
+                  "category": "pizza",
+                  "label": "Pizza",
+                  "dishes": [
+                    {
+                      "name": "Pizza del giorno",
+                      "normalizedKey": "pizza del giorno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Pizza del giorno"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Spaghetti aglio, olio e peperoncino",
+                      "normalizedKey": "spaghetti aglio olio e peperoncino",
+                      "tags": [
+                        "regionale",
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        10,
+                        13
+                      ],
+                      "kcal": 420,
+                      "isGeneric": false,
+                      "raw": "Vegano/ Regionale: Spaghetti aglio, olio e peperoncino 1/6/10/13 420kcal"
+                    },
+                    {
+                      "name": "Minestrone di verdure BIO con pasta",
+                      "normalizedKey": "minestrone di verdure con pasta",
+                      "tags": [
+                        "bio",
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "kcal": 240,
+                      "isGeneric": false,
+                      "raw": "Vegano: Minestrone di verdure BIO con pasta 1/6/10/13/9 240kcal"
+                    },
+                    {
+                      "name": "Pasta all'ortolana (verdure BIO)",
+                      "normalizedKey": "pasta all'ortolana verdure",
+                      "tags": [
+                        "bio",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Vegetariano: Pasta all'ortolana ( verdure BIO) 1/6/10/13/9/7/3"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Sformato di fagioli BIO",
+                      "normalizedKey": "sformato di fagioli",
+                      "tags": [
+                        "bio",
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        9,
+                        12
+                      ],
+                      "kcal": 230,
+                      "isGeneric": false,
+                      "raw": "Vegano: Sformato di fagioli BIO 1/9/12 230kcal"
+                    },
+                    {
+                      "name": "Tronchetto di frittata farcito",
+                      "normalizedKey": "tronchetto di frittata farcito",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        3,
+                        7
+                      ],
+                      "kcal": 350,
+                      "isGeneric": false,
+                      "raw": "Vegetariano: Tronchetto di frittata farcito 7/3 350kcal"
+                    },
+                    {
+                      "name": "Tortino ai broccoli BIO",
+                      "normalizedKey": "tortino ai broccoli",
+                      "tags": [
+                        "bio",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        7,
+                        12
+                      ],
+                      "kcal": 170,
+                      "isGeneric": false,
+                      "raw": "Vegetariano: Tortino ai broccoli BIO 7/12 170kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Bietole BIO all'agro",
+                      "normalizedKey": "bietole all'agro",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        9,
+                        12
+                      ],
+                      "kcal": 115,
+                      "isGeneric": false,
+                      "raw": "Bietole BIO all'agro 9/12 115kcal"
+                    },
+                    {
+                      "name": "Patate bollite",
+                      "normalizedKey": "patate bollite",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 230,
+                      "isGeneric": false,
+                      "raw": "Patate bollite 230kcal"
+                    },
+                    {
+                      "name": "Piselli con cipolla al tegame",
+                      "normalizedKey": "piselli con cipolla al tegame",
+                      "tags": [],
+                      "allergens": [
+                        9
+                      ],
+                      "kcal": 200,
+                      "isGeneric": false,
+                      "raw": "Piselli con cipolla al tegame 9 200kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "pizza",
+                  "label": "Pizza",
+                  "dishes": [
+                    {
+                      "name": "Pizza del giorno",
+                      "normalizedKey": "pizza del giorno",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Pizza del giorno Vegetariana"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "dayOfWeek": 4,
+          "dayName": "Giovedì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta e ceci BIO",
+                      "normalizedKey": "pasta e ceci",
+                      "tags": [
+                        "bio",
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "kcal": 450,
+                      "isGeneric": false,
+                      "raw": "Vegano: Pasta e ceci BIO 450kcal 1/6/10/13/11/9"
+                    },
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Risotto con spinaci",
+                      "normalizedKey": "risotto con spinaci",
+                      "tags": [],
+                      "allergens": [
+                        3,
+                        7,
+                        9
+                      ],
+                      "kcal": 400,
+                      "isGeneric": false,
+                      "raw": "Risotto con spinaci 7/3/9 400kcal"
+                    },
+                    {
+                      "name": "Gnocchi pomodoro e basilico",
+                      "normalizedKey": "gnocchi pomodoro e basilico",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        10
+                      ],
+                      "kcal": 450,
+                      "isGeneric": false,
+                      "raw": "Gnocchi pomodoro e basilico 1/6/10 450kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Bocconcini di maiale all'ortolana",
+                      "normalizedKey": "bocconcini di maiale all'ortolana",
+                      "tags": [
+                        "regionale"
+                      ],
+                      "allergens": [
+                        9,
+                        12
+                      ],
+                      "kcal": 350,
+                      "isGeneric": false,
+                      "raw": "Regionale: Bocconcini di maiale all'ortolana 12/9 350kcal"
+                    },
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Melanzane BIO alla caprese con pomodori e mozzarella",
+                      "normalizedKey": "melanzane alla caprese con pomodori e mozzarella",
+                      "tags": [
+                        "bio",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        7
+                      ],
+                      "kcal": 250,
+                      "isGeneric": false,
+                      "raw": "Vegetariano: Melanzane BIO alla caprese con pomodori e mozzarella 7/3/1 250kcal"
+                    },
+                    {
+                      "name": "Torretta di peperoni BIO e patate",
+                      "normalizedKey": "torretta di peperoni e patate",
+                      "tags": [
+                        "bio",
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        12
+                      ],
+                      "kcal": 200,
+                      "isGeneric": false,
+                      "raw": "Vegano: Torretta di peperoni BIO e patate 1/12 200kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Carote BIO all'olio",
+                      "normalizedKey": "carote all'olio",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        9
+                      ],
+                      "kcal": 120,
+                      "isGeneric": false,
+                      "raw": "Carote BIO all'olio 9 120kcal"
+                    },
+                    {
+                      "name": "Patate piccanti",
+                      "normalizedKey": "patate piccanti",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 260,
+                      "isGeneric": false,
+                      "raw": "Patate piccanti 260kcal"
+                    },
+                    {
+                      "name": "Cannellini ad insalata",
+                      "normalizedKey": "cannellini ad insalata",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "kcal": 200,
+                      "isGeneric": false,
+                      "raw": "Cannellini ad insalata 1/6/11/13/10/9 200kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "pizza",
+                  "label": "Pizza",
+                  "dishes": [
+                    {
+                      "name": "Pizza del giorno",
+                      "normalizedKey": "pizza del giorno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Pizza del giorno"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta con rucola e pomodoro",
+                      "normalizedKey": "pasta con rucola e pomodoro",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "kcal": 440,
+                      "isGeneric": false,
+                      "raw": "Vegetariano: Pasta con rucola e pomodoro 1/10/13/6/9 440kcal"
+                    },
+                    {
+                      "name": "Pasta BIO con verza BIO e speck",
+                      "normalizedKey": "pasta con verza e speck",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Pasta BIO con verza BIO e speck"
+                    },
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Zuppa di cereali e legumi",
+                      "normalizedKey": "zuppa di cereali e legumi",
+                      "tags": [
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "kcal": 240,
+                      "isGeneric": false,
+                      "raw": "Vegano: Zuppa di cereali e legumi 1/6/10/11/13/9 240kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Pollo BIO alla cacciatora",
+                      "normalizedKey": "pollo alla cacciatora",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        9,
+                        12
+                      ],
+                      "kcal": 350,
+                      "isGeneric": false,
+                      "raw": "Pollo BIO alla cacciatora 12/9 350kcal"
+                    },
+                    {
+                      "name": "Burger di verdure",
+                      "normalizedKey": "burger di verdure",
+                      "tags": [
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        10
+                      ],
+                      "kcal": 150,
+                      "isGeneric": false,
+                      "raw": "Vegano: Burger di verdure 1/6/10 150kcal"
+                    },
+                    {
+                      "name": "Mozzarella gratinata al forno",
+                      "normalizedKey": "mozzarella gratinata al forno",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        7
+                      ],
+                      "kcal": 320,
+                      "isGeneric": false,
+                      "raw": "Vegetariano: Mozzarella gratinata al forno 7 320kcal"
+                    },
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Carote BIO prezzemolate",
+                      "normalizedKey": "carote prezzemolate",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        9
+                      ],
+                      "kcal": 100,
+                      "isGeneric": false,
+                      "raw": "Carote BIO prezzemolate 9 100kcal"
+                    },
+                    {
+                      "name": "Patate alla ghiotta",
+                      "normalizedKey": "patate alla ghiotta",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 260,
+                      "isGeneric": false,
+                      "raw": "Patate alla ghiotta 260ckal"
+                    },
+                    {
+                      "name": "Lenticchie in umido BIO",
+                      "normalizedKey": "lenticchie in umido",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "kcal": 200,
+                      "isGeneric": false,
+                      "raw": "Lenticchie in umido BIO 200kcal 9/1/10/13/11/6"
+                    }
+                  ]
+                },
+                {
+                  "category": "pizza",
+                  "label": "Pizza",
+                  "dishes": [
+                    {
+                      "name": "Pizza del giorno",
+                      "normalizedKey": "pizza del giorno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Pizza del giorno"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "dayOfWeek": 5,
+          "dayName": "Venerdì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Orecchiette alla pugliese",
+                      "normalizedKey": "orecchiette alla pugliese",
+                      "tags": [
+                        "regionale"
+                      ],
+                      "allergens": [
+                        1,
+                        2,
+                        4,
+                        6,
+                        10,
+                        13,
+                        14
+                      ],
+                      "kcal": 470,
+                      "isGeneric": false,
+                      "raw": "Regionale: Orecchiette alla pugliese 1/6/10/13/2/4/14 470kcal"
+                    },
+                    {
+                      "name": "Pennette tonno e olive",
+                      "normalizedKey": "pennette tonno e olive",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        2,
+                        4,
+                        5,
+                        6,
+                        7,
+                        10,
+                        13,
+                        14
+                      ],
+                      "kcal": 610,
+                      "isGeneric": false,
+                      "raw": "Pennette tonno e olive 1/2/4/14/6/10/13/7/5 610kcal"
+                    },
+                    {
+                      "name": "Risi e bisi",
+                      "normalizedKey": "risi e bisi",
+                      "tags": [
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        9
+                      ],
+                      "kcal": 400,
+                      "isGeneric": false,
+                      "raw": "Vegano: Risi e bisi 1/9 400kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Seppie alla mediterranea",
+                      "normalizedKey": "seppie alla mediterranea",
+                      "tags": [],
+                      "allergens": [
+                        2,
+                        4,
+                        12,
+                        14
+                      ],
+                      "kcal": 210,
+                      "isGeneric": false,
+                      "raw": "Seppie alla mediterranea 2/4/14/12/ 210kcal"
+                    },
+                    {
+                      "name": "Torta rustica (Sfoglia) con ricotta e spinaci",
+                      "normalizedKey": "torta rustica sfoglia con ricotta e spinaci",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        4,
+                        6,
+                        7,
+                        9,
+                        10
+                      ],
+                      "kcal": 450,
+                      "isGeneric": false,
+                      "raw": "Torta rustica (Sfoglia) con ricotta e spinaci 1/7/10/6/3/9/4 450kcal"
+                    },
+                    {
+                      "name": "Sformato di legumi e patate con pomodoro",
+                      "normalizedKey": "sformato di legumi e patate con pomodoro",
+                      "tags": [
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13
+                      ],
+                      "kcal": 250,
+                      "isGeneric": false,
+                      "raw": "Vegano: Sformato di legumi e patate con pomodoro 6/11/13/10/1/9/8/7/12 250kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Spinaci BIO all'agro",
+                      "normalizedKey": "spinaci all'agro",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        9,
+                        12
+                      ],
+                      "kcal": 100,
+                      "isGeneric": false,
+                      "raw": "Spinaci BIO all'agro 9/12 100kcal"
+                    },
+                    {
+                      "name": "Patate al forno",
+                      "normalizedKey": "patate al forno",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 250,
+                      "isGeneric": false,
+                      "raw": "Patate al forno 250kcal"
+                    },
+                    {
+                      "name": "Piselli BIO al tegame",
+                      "normalizedKey": "piselli al tegame",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        9
+                      ],
+                      "kcal": 150,
+                      "isGeneric": false,
+                      "raw": "Piselli BIO al tegame 9 150kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "pizza",
+                  "label": "Pizza",
+                  "dishes": [
+                    {
+                      "name": "Pizza del giorno",
+                      "normalizedKey": "pizza del giorno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Pizza del giorno"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Penne al ragù",
+                      "normalizedKey": "penne al ragu",
+                      "tags": [
+                        "regionale"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10,
+                        12,
+                        13
+                      ],
+                      "kcal": 490,
+                      "isGeneric": false,
+                      "raw": "Regionale: Penne al ragù 1/6/10/13/12/7/3/9 490kcal"
+                    },
+                    {
+                      "name": "Risotto alla pescatora con limone",
+                      "normalizedKey": "risotto alla pescatora con limone",
+                      "tags": [],
+                      "allergens": [
+                        2,
+                        4,
+                        9,
+                        12,
+                        14
+                      ],
+                      "kcal": 460,
+                      "isGeneric": false,
+                      "raw": "Risotto alla pescatora con limone 460kcal 2/4/14/12/9"
+                    },
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Minestra di ceci BIO e cavolo toscano",
+                      "normalizedKey": "minestra di ceci e cavolo toscano",
+                      "tags": [
+                        "bio",
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Vegano: Minestra di ceci BIO e cavolo toscano 1/6/10/13/11/9"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Filetto di merluzzo alla siciliana",
+                      "normalizedKey": "filetto di merluzzo alla siciliana",
+                      "tags": [
+                        "regionale"
+                      ],
+                      "allergens": [
+                        2,
+                        4,
+                        14
+                      ],
+                      "kcal": 200,
+                      "isGeneric": false,
+                      "raw": "Regionale: Filetto di merluzzo alla siciliana 2/4/14 200kcal"
+                    },
+                    {
+                      "name": "Parmigiana di zucchine BIO",
+                      "normalizedKey": "parmigiana di zucchine",
+                      "tags": [
+                        "bio",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        10
+                      ],
+                      "kcal": 350,
+                      "isGeneric": false,
+                      "raw": "Vegetariano: Parmigiana di zucchine BIO 1/7/3/6/10 350kcal"
+                    },
+                    {
+                      "name": "Tofu al pomodoro",
+                      "normalizedKey": "tofu al pomodoro",
+                      "tags": [
+                        "vegano"
+                      ],
+                      "allergens": [
+                        6
+                      ],
+                      "kcal": 300,
+                      "isGeneric": false,
+                      "raw": "Vegano: Tofu al pomodoro 6 300kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Mix di verdure al vapore BIO",
+                      "normalizedKey": "mix di verdure al vapore",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [],
+                      "kcal": 100,
+                      "isGeneric": false,
+                      "raw": "Mix di verdure al vapore BIO 100kcal"
+                    },
+                    {
+                      "name": "Patate arrosto",
+                      "normalizedKey": "patate arrosto",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 260,
+                      "isGeneric": false,
+                      "raw": "Patate arrosto 260kcal"
+                    },
+                    {
+                      "name": "Ceci al rosmarino BIO",
+                      "normalizedKey": "ceci al rosmarino",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Ceci al rosmarino BIO 9/1/10/11/13/6"
+                    }
+                  ]
+                },
+                {
+                  "category": "pizza",
+                  "label": "Pizza",
+                  "dishes": [
+                    {
+                      "name": "Pizza del giorno",
+                      "normalizedKey": "pizza del giorno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Pizza del giorno"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-12",
+          "dayOfWeek": 6,
+          "dayName": "Sabato",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta ai quattro formaggi",
+                      "normalizedKey": "pasta ai quattro formaggi",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        5,
+                        6,
+                        7,
+                        10,
+                        13
+                      ],
+                      "kcal": 560,
+                      "isGeneric": false,
+                      "raw": "Vegetariano: Pasta ai quattro formaggi 1/6/10/13/7/3/5 560kcal"
+                    },
+                    {
+                      "name": "Pasta al forno",
+                      "normalizedKey": "pasta al forno",
+                      "tags": [
+                        "regionale"
+                      ],
+                      "allergens": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        14
+                      ],
+                      "kcal": 600,
+                      "isGeneric": false,
+                      "raw": "Regionale: Pasta al forno 9/7/1/3/2/4/6/8/14/10 600kcal"
+                    },
+                    {
+                      "name": "Zuppa di legumi e cereali",
+                      "normalizedKey": "zuppa di legumi e cereali",
+                      "tags": [
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Vegano: Zuppa di legumi e cereali 1/6/10/11/13/9"
+                    },
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Polpette di carne mista con patate al forno",
+                      "normalizedKey": "polpette di carne mista con patate al forno",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Polpette di carne mista con patate al forno 1/7/3/12/9"
+                    },
+                    {
+                      "name": "Frittata con patate (uova BIO)",
+                      "normalizedKey": "frittata con patate",
+                      "tags": [
+                        "bio",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        3,
+                        12
+                      ],
+                      "kcal": 340,
+                      "isGeneric": false,
+                      "raw": "Vegetariano: Frittata con patate (uova BIO) 3/12 340KCAL"
+                    },
+                    {
+                      "name": "Crostoni di polenta con verdure BIO",
+                      "normalizedKey": "crostoni di polenta con verdure",
+                      "tags": [
+                        "bio",
+                        "vegano"
+                      ],
+                      "allergens": [
+                        6,
+                        9,
+                        10
+                      ],
+                      "kcal": 360,
+                      "isGeneric": false,
+                      "raw": "Vegano: Crostoni di polenta con verdure BIO 6/10/9 360kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Purè di patate",
+                      "normalizedKey": "pure di patate",
+                      "tags": [],
+                      "allergens": [
+                        7,
+                        12
+                      ],
+                      "kcal": 230,
+                      "isGeneric": false,
+                      "raw": "Purè di patate 7/12 230kcal"
+                    },
+                    {
+                      "name": "Zucchine BIO alla scapece",
+                      "normalizedKey": "zucchine alla scapece",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        12
+                      ],
+                      "kcal": 150,
+                      "isGeneric": false,
+                      "raw": "Zucchine BIO alla scapece 12 150kcal"
+                    },
+                    {
+                      "name": "Caponata di legumi BIO",
+                      "normalizedKey": "caponata di legumi",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        10,
+                        11,
+                        13
+                      ],
+                      "kcal": 200,
+                      "isGeneric": false,
+                      "raw": "Caponata di legumi BIO 1/6/11/13/10 200kcal"
+                    }
+                  ]
+                },
+                {
+                  "category": "pizza",
+                  "label": "Pizza",
+                  "dishes": [
+                    {
+                      "name": "Pizza del giorno",
+                      "normalizedKey": "pizza del giorno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Pizza del giorno"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "sourceStatus": "live"
+    },
+    "casal-bertone": {
+      "canteenId": "casal-bertone",
+      "provider": "cimas",
+      "weekLabel": "Settimana dal 07 Dicembre 2026 al 12 Dicembre 2026",
+      "hoursText": "Siamo aperti dal lunedì al sabato · Pranzo dalle 12:00 alle 15:00 · Cena dalle 19:00 alle 21:00",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "6": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        }
+      },
+      "notes": "Disponibile tutti i giorni vegetariano e mozzarella in sostituzione del primo, pasto gluten free solo su prenotazione. Aperta a pranzo e a cena con possibilità di servizio take away erogato nel rispetto dei due turni (non contemporaneamente).",
+      "days": [
+        {
+          "date": "2026-12-07",
+          "dayOfWeek": 1,
+          "dayName": "Lunedì",
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "CHIUSO PER FESTIVITA'",
+              "courses": []
+            },
+            "cena": {
+              "available": false,
+              "closedReason": "CHIUSO PER FESTIVITA'",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "dayOfWeek": 2,
+          "dayName": "Martedì",
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "CHIUSO PER FESTIVITA'",
+              "courses": []
+            },
+            "cena": {
+              "available": false,
+              "closedReason": "CHIUSO PER FESTIVITA'",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta alla Carbonara",
+                      "normalizedKey": "pasta alla carbonara",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        10,
+                        12,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta alla Carbonara 1/3/6/10/12/13"
+                    },
+                    {
+                      "name": "Pasta all'arrabbiata",
+                      "normalizedKey": "pasta all'arrabbiata",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta all'arrabbiata 1/6/10/13"
+                    },
+                    {
+                      "name": "Zuppa d'Orzo e Verdure",
+                      "normalizedKey": "zuppa d'orzo e verdure",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Zuppa d'Orzo e Verdure 1-6-10-13-9"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Nuggets di Pollo",
+                      "normalizedKey": "nuggets di pollo",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        10
+                      ],
+                      "isGeneric": false,
+                      "raw": "Nuggets di Pollo 1/6/10/7/3"
+                    },
+                    {
+                      "name": "Spezzatino di manzo alla cacciatora",
+                      "normalizedKey": "spezzatino di manzo alla cacciatora",
+                      "tags": [],
+                      "allergens": [
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Spezzatino di manzo alla cacciatora 9/12"
+                    },
+                    {
+                      "name": "Carne alla piastra",
+                      "normalizedKey": "carne alla piastra",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Carne alla piastra"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Zucchine al Gratin",
+                      "normalizedKey": "zucchine al gratin",
+                      "tags": [],
+                      "allergens": [
+                        1
+                      ],
+                      "isGeneric": false,
+                      "raw": "Zucchine al Gratin 1"
+                    },
+                    {
+                      "name": "Patate e Carote",
+                      "normalizedKey": "patate e carote",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Patate e Carote"
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalata mista"
+                    }
+                  ]
+                },
+                {
+                  "category": "extra",
+                  "label": "Extra",
+                  "dishes": [
+                    {
+                      "name": "Insalatone con carote e uova Bio",
+                      "normalizedKey": "insalatone con carote e uova",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalatone con carote e uova Bio"
+                    },
+                    {
+                      "name": "Piatti freddi",
+                      "normalizedKey": "piatti freddi",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Piatti freddi"
+                    }
+                  ]
+                },
+                {
+                  "category": "a_scelta",
+                  "label": "A scelta",
+                  "dishes": [
+                    {
+                      "name": "Frutta di stagione, yogurt, budini misti e Ciambellone",
+                      "normalizedKey": "frutta di stagione yogurt budini misti e ciambellone",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Frutta di stagione, yogurt, budini misti e Ciambellone"
+                    },
+                    {
+                      "name": "Succhi di frutta, dolce, mousse alla frutta",
+                      "normalizedKey": "succhi di frutta dolce mousse alla frutta",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Succhi di frutta, dolce, mousse alla frutta"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta in salsa rosa",
+                      "normalizedKey": "pasta in salsa rosa",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        7,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta in salsa rosa 1/6/7/9/10/13"
+                    },
+                    {
+                      "name": "Risotto allo Zafferano",
+                      "normalizedKey": "risotto allo zafferano",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10,
+                        12,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Risotto allo Zafferano 1/3/6/7/9/10/12/13"
+                    },
+                    {
+                      "name": "Minestra",
+                      "normalizedKey": "minestra",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Minestra 9-1-6-10-13"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Frittata",
+                      "normalizedKey": "frittata",
+                      "tags": [],
+                      "allergens": [
+                        3,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Frittata 3/7"
+                    },
+                    {
+                      "name": "Polpettone di Carne mista",
+                      "normalizedKey": "polpettone di carne mista",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Polpettone di Carne mista 1/3/6/7/9/12"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Bieta",
+                      "normalizedKey": "bieta",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Bieta"
+                    },
+                    {
+                      "name": "Lenticchie",
+                      "normalizedKey": "lenticchie",
+                      "tags": [],
+                      "allergens": [
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Lenticchie 9"
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalata mista"
+                    }
+                  ]
+                },
+                {
+                  "category": "extra",
+                  "label": "Extra",
+                  "dishes": [
+                    {
+                      "name": "Pizza margherita con pomodoro Bio",
+                      "normalizedKey": "pizza margherita con pomodoro",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        7,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pizza margherita con pomodoro Bio 1-7-6-10-13"
+                    }
+                  ]
+                },
+                {
+                  "category": "a_scelta",
+                  "label": "A scelta",
+                  "dishes": [
+                    {
+                      "name": "Frutta di stagione, yogurt, budini misti e Ciambellone",
+                      "normalizedKey": "frutta di stagione yogurt budini misti e ciambellone",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Frutta di stagione, yogurt, budini misti e Ciambellone"
+                    },
+                    {
+                      "name": "Succhi di frutta, dolce, mousse alla frutta",
+                      "normalizedKey": "succhi di frutta dolce mousse alla frutta",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Succhi di frutta, dolce, mousse alla frutta"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "dayOfWeek": 4,
+          "dayName": "Giovedì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Ravioli al Pomodoro",
+                      "normalizedKey": "ravioli al pomodoro",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10,
+                        12,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Ravioli al Pomodoro 1/3/6/7/9/10/12/13"
+                    },
+                    {
+                      "name": "Pasta Cacio e Pepe",
+                      "normalizedKey": "pasta cacio e pepe",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        7,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta Cacio e Pepe 1/6/10/13/7"
+                    },
+                    {
+                      "name": "Vellutata di Patate e Porri",
+                      "normalizedKey": "vellutata di patate e porri",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Vellutata di Patate e Porri 1/6/9/10/13"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Scaloppine al Limone",
+                      "normalizedKey": "scaloppine al limone",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Scaloppine al Limone 1/12"
+                    },
+                    {
+                      "name": "Arrosto di Maiale con carciofi",
+                      "normalizedKey": "arrosto di maiale con carciofi",
+                      "tags": [],
+                      "allergens": [
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Arrosto di Maiale con carciofi 12/9"
+                    },
+                    {
+                      "name": "Carne alla piastra",
+                      "normalizedKey": "carne alla piastra",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Carne alla piastra"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Verdure Miste al Vapore",
+                      "normalizedKey": "verdure miste al vapore",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Verdure Miste al Vapore"
+                    },
+                    {
+                      "name": "Piselli al Tegame",
+                      "normalizedKey": "piselli al tegame",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Piselli al Tegame"
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalata mista"
+                    }
+                  ]
+                },
+                {
+                  "category": "extra",
+                  "label": "Extra",
+                  "dishes": [
+                    {
+                      "name": "Insalatone con carote e uova Bio",
+                      "normalizedKey": "insalatone con carote e uova",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalatone con carote e uova Bio"
+                    },
+                    {
+                      "name": "Piatti freddi",
+                      "normalizedKey": "piatti freddi",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Piatti freddi"
+                    }
+                  ]
+                },
+                {
+                  "category": "a_scelta",
+                  "label": "A scelta",
+                  "dishes": [
+                    {
+                      "name": "Frutta di stagione, yogurt, budini misti e Ciambellone",
+                      "normalizedKey": "frutta di stagione yogurt budini misti e ciambellone",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Frutta di stagione, yogurt, budini misti e Ciambellone"
+                    },
+                    {
+                      "name": "Succhi di frutta, dolce, mousse alla frutta",
+                      "normalizedKey": "succhi di frutta dolce mousse alla frutta",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Succhi di frutta, dolce, mousse alla frutta"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta alla Puttanesca",
+                      "normalizedKey": "pasta alla puttanesca",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        4,
+                        6,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta alla Puttanesca 1/6/10/13/4"
+                    },
+                    {
+                      "name": "Pasta con Crema di Zucchine",
+                      "normalizedKey": "pasta con crema di zucchine",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        10,
+                        12,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta con Crema di Zucchine 1/6/10/13/12"
+                    },
+                    {
+                      "name": "Minestra",
+                      "normalizedKey": "minestra",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Minestra 9-1-6-10-13"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Polpettone di carne mista",
+                      "normalizedKey": "polpettone di carne mista",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Polpettone di carne mista 1/3/6/7/9/12"
+                    },
+                    {
+                      "name": "Tortino di Cavolfiori",
+                      "normalizedKey": "tortino di cavolfiori",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Tortino di Cavolfiori 1/6/3/7/12"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Insalata Russa",
+                      "normalizedKey": "insalata russa",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalata Russa"
+                    },
+                    {
+                      "name": "Ceci e Cime di Rapa",
+                      "normalizedKey": "ceci e cime di rapa",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Ceci e Cime di Rapa"
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalata mista"
+                    }
+                  ]
+                },
+                {
+                  "category": "extra",
+                  "label": "Extra",
+                  "dishes": [
+                    {
+                      "name": "Pizza margherita con pomodoro Bio",
+                      "normalizedKey": "pizza margherita con pomodoro",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        7,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pizza margherita con pomodoro Bio 1-7-6-10-13"
+                    }
+                  ]
+                },
+                {
+                  "category": "a_scelta",
+                  "label": "A scelta",
+                  "dishes": [
+                    {
+                      "name": "Frutta di stagione, yogurt, budini misti e Ciambellone",
+                      "normalizedKey": "frutta di stagione yogurt budini misti e ciambellone",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Frutta di stagione, yogurt, budini misti e Ciambellone"
+                    },
+                    {
+                      "name": "Succhi di frutta, dolce, mousse alla frutta",
+                      "normalizedKey": "succhi di frutta dolce mousse alla frutta",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Succhi di frutta, dolce, mousse alla frutta"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "dayOfWeek": 5,
+          "dayName": "Venerdì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta con le Seppie",
+                      "normalizedKey": "pasta con le seppie",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        2,
+                        4,
+                        6,
+                        10,
+                        12,
+                        13,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta con le Seppie 1/6/10/13/12/2/4/14"
+                    },
+                    {
+                      "name": "Pasta con Manzo e Funghi",
+                      "normalizedKey": "pasta con manzo e funghi",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        12,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta con Manzo e Funghi 1/6/9/10/12/13"
+                    },
+                    {
+                      "name": "Zuppa di Lenticchie",
+                      "normalizedKey": "zuppa di lenticchie",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Zuppa di Lenticchie 1/6/9/10/13"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Totani con Ceci e Patate",
+                      "normalizedKey": "totani con ceci e patate",
+                      "tags": [],
+                      "allergens": [
+                        2,
+                        4,
+                        6,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Totani con Ceci e Patate 2/4/6/9/10/11/12/13/14"
+                    },
+                    {
+                      "name": "Panini con Hamburger",
+                      "normalizedKey": "panini con hamburger",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Panini con Hamburger"
+                    },
+                    {
+                      "name": "Carne alla piastra",
+                      "normalizedKey": "carne alla piastra",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Carne alla piastra"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Spinaci BIO",
+                      "normalizedKey": "spinaci",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Spinaci BIO"
+                    },
+                    {
+                      "name": "Patate fritte",
+                      "normalizedKey": "patate fritte",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Patate fritte"
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalata mista"
+                    }
+                  ]
+                },
+                {
+                  "category": "extra",
+                  "label": "Extra",
+                  "dishes": [
+                    {
+                      "name": "Insalatone con carote e uova Bio",
+                      "normalizedKey": "insalatone con carote e uova",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalatone con carote e uova Bio"
+                    },
+                    {
+                      "name": "Piatti freddi",
+                      "normalizedKey": "piatti freddi",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Piatti freddi"
+                    }
+                  ]
+                },
+                {
+                  "category": "a_scelta",
+                  "label": "A scelta",
+                  "dishes": [
+                    {
+                      "name": "Frutta di stagione, yogurt, budini misti e Ciambellone",
+                      "normalizedKey": "frutta di stagione yogurt budini misti e ciambellone",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Frutta di stagione, yogurt, budini misti e Ciambellone"
+                    },
+                    {
+                      "name": "Succhi di frutta, dolce, mousse alla frutta",
+                      "normalizedKey": "succhi di frutta dolce mousse alla frutta",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Succhi di frutta, dolce, mousse alla frutta"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Risotto alla Pescatora",
+                      "normalizedKey": "risotto alla pescatora",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        2,
+                        4,
+                        6,
+                        9,
+                        10,
+                        12,
+                        13,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Risotto alla Pescatora 1/2/4/6/9/10/12/13/14"
+                    },
+                    {
+                      "name": "Pasta al Ragù",
+                      "normalizedKey": "pasta al ragu",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        12,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta al Ragù 1/6/9/10/12/13"
+                    },
+                    {
+                      "name": "Minestra",
+                      "normalizedKey": "minestra",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Minestra 9-6-1-10-13"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Fette del Nostromo",
+                      "normalizedKey": "fette del nostromo",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        6,
+                        7,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Fette del Nostromo 1/2/3/4/6/7/14"
+                    },
+                    {
+                      "name": "Arista alla Piastra",
+                      "normalizedKey": "arista alla piastra",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Arista alla Piastra"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Fagiolini e Patate",
+                      "normalizedKey": "fagiolini e patate",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Fagiolini e Patate"
+                    },
+                    {
+                      "name": "Cicoria",
+                      "normalizedKey": "cicoria",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Cicoria"
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalata mista"
+                    }
+                  ]
+                },
+                {
+                  "category": "extra",
+                  "label": "Extra",
+                  "dishes": [
+                    {
+                      "name": "Pizza margherita con pomodoro Bio",
+                      "normalizedKey": "pizza margherita con pomodoro",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        7,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pizza margherita con pomodoro Bio 1-7-6-10-13"
+                    }
+                  ]
+                },
+                {
+                  "category": "a_scelta",
+                  "label": "A scelta",
+                  "dishes": [
+                    {
+                      "name": "Frutta di stagione, yogurt, budini misti e Ciambellone",
+                      "normalizedKey": "frutta di stagione yogurt budini misti e ciambellone",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Frutta di stagione, yogurt, budini misti e Ciambellone"
+                    },
+                    {
+                      "name": "Succhi di frutta, dolce, mousse alla frutta",
+                      "normalizedKey": "succhi di frutta dolce mousse alla frutta",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Succhi di frutta, dolce, mousse alla frutta"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-12",
+          "dayOfWeek": 6,
+          "dayName": "Sabato",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta ai 4 Formaggi",
+                      "normalizedKey": "pasta ai 4 formaggi",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        5,
+                        6,
+                        7,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta ai 4 Formaggi 1/3/5/6/7/10/13"
+                    },
+                    {
+                      "name": "Pasta Pomodoro e Rucola",
+                      "normalizedKey": "pasta pomodoro e rucola",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta Pomodoro e Rucola 1/6/9/10/13"
+                    },
+                    {
+                      "name": "Pasta e Fagioli",
+                      "normalizedKey": "pasta e fagioli",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta e Fagioli 1/6/9/10/13"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Spinacine",
+                      "normalizedKey": "spinacine",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        7,
+                        10,
+                        12,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Spinacine 1/6/7/10/12/13"
+                    },
+                    {
+                      "name": "Spezzatino di Pollo",
+                      "normalizedKey": "spezzatino di pollo",
+                      "tags": [],
+                      "allergens": [
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Spezzatino di Pollo 9/12"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Verza",
+                      "normalizedKey": "verza",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Verza"
+                    },
+                    {
+                      "name": "Patate al forno",
+                      "normalizedKey": "patate al forno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Patate al forno"
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalata mista"
+                    }
+                  ]
+                },
+                {
+                  "category": "extra",
+                  "label": "Extra",
+                  "dishes": [
+                    {
+                      "name": "Insalatone con carote e uova Bio",
+                      "normalizedKey": "insalatone con carote e uova",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalatone con carote e uova Bio"
+                    },
+                    {
+                      "name": "Piatti freddi",
+                      "normalizedKey": "piatti freddi",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Piatti freddi"
+                    }
+                  ]
+                },
+                {
+                  "category": "a_scelta",
+                  "label": "A scelta",
+                  "dishes": [
+                    {
+                      "name": "Frutta di stagione, yogurt, budini misti e Ciambellone",
+                      "normalizedKey": "frutta di stagione yogurt budini misti e ciambellone",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Frutta di stagione, yogurt, budini misti e Ciambellone"
+                    },
+                    {
+                      "name": "Succhi di frutta, dolce, mousse alla frutta",
+                      "normalizedKey": "succhi di frutta dolce mousse alla frutta",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Succhi di frutta, dolce, mousse alla frutta"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "sourceStatus": "live"
+    },
+    "sette-sale": {
+      "canteenId": "sette-sale",
+      "provider": "cimas",
+      "weekLabel": "Settimana dal 07 Dicembre 2026 al 11 Dicembre 2026",
+      "hoursText": "Siamo aperti dal lunedì al venerdì · Pranzo dalle 12.00 alle 15:00",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        }
+      },
+      "days": [
+        {
+          "date": "2026-12-07",
+          "dayOfWeek": 1,
+          "dayName": "Lunedì",
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "Chiuso per Festività",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "dayOfWeek": 2,
+          "dayName": "Martedì",
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "Chiuso per Festività",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta all'amatriciana",
+                      "normalizedKey": "pasta all'amatriciana",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        7,
+                        10,
+                        12,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta all'amatriciana 1-10-13-6-12-7"
+                    },
+                    {
+                      "name": "Pasta con broccoli",
+                      "normalizedKey": "pasta con broccoli",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        7,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta con broccoli 1-10-13-6-7"
+                    },
+                    {
+                      "name": "Pasta e patate",
+                      "normalizedKey": "pasta e patate",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        12,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta e patate 1-10-13-6-12-9"
+                    },
+                    {
+                      "name": "Riso/pasta in bianco o al pomodoro",
+                      "normalizedKey": "riso pasta in bianco o al pomodoro",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Riso/pasta in bianco o al pomodoro 1-10-13-9-6"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Arrosto di maiale al marsala",
+                      "normalizedKey": "arrosto di maiale al marsala",
+                      "tags": [],
+                      "allergens": [
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Arrosto di maiale al marsala 12"
+                    },
+                    {
+                      "name": "Nagghy di pollo",
+                      "normalizedKey": "nagghy di pollo",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10
+                      ],
+                      "isGeneric": false,
+                      "raw": "Nagghy di pollo 1-7-3-6-9-10"
+                    },
+                    {
+                      "name": "Tortino ricotta, broccoli e patate",
+                      "normalizedKey": "tortino ricotta broccoli e patate",
+                      "tags": [],
+                      "allergens": [
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Tortino ricotta, broccoli e patate 7"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Ceci in umido",
+                      "normalizedKey": "ceci in umido",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        10,
+                        11,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Ceci in umido 1-6-10-11-13"
+                    },
+                    {
+                      "name": "Cavolfiori prezzemolati",
+                      "normalizedKey": "cavolfiori prezzemolati",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Cavolfiori prezzemolati"
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalata mista"
+                    }
+                  ]
+                },
+                {
+                  "category": "a_scelta",
+                  "label": "A scelta",
+                  "dishes": [
+                    {
+                      "name": "Frutta di stagione",
+                      "normalizedKey": "frutta di stagione",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Frutta di stagione"
+                    },
+                    {
+                      "name": "Yogurt",
+                      "normalizedKey": "yogurt",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Yogurt"
+                    },
+                    {
+                      "name": "Budini",
+                      "normalizedKey": "budini",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Budini"
+                    },
+                    {
+                      "name": "Dolce",
+                      "normalizedKey": "dolce",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Dolce"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "dayOfWeek": 4,
+          "dayName": "Giovedì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Ravioli al ragù",
+                      "normalizedKey": "ravioli al ragu",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10
+                      ],
+                      "isGeneric": false,
+                      "raw": "Ravioli al ragù 1-3-7-10-6-9"
+                    },
+                    {
+                      "name": "Ravioli al pomodoro e basilico",
+                      "normalizedKey": "ravioli al pomodoro e basilico",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10
+                      ],
+                      "isGeneric": false,
+                      "raw": "Ravioli al pomodoro e basilico 1-3-7-10-6-9"
+                    },
+                    {
+                      "name": "Vellutata di carote",
+                      "normalizedKey": "vellutata di carote",
+                      "tags": [],
+                      "allergens": [
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Vellutata di carote 9-7"
+                    },
+                    {
+                      "name": "Riso/pasta in bianco o al pomodoro",
+                      "normalizedKey": "riso pasta in bianco o al pomodoro",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Riso/pasta in bianco o al pomodoro 1-10-13-9-6"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Polpette di manzo alla romana",
+                      "normalizedKey": "polpette di manzo alla romana",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10
+                      ],
+                      "isGeneric": false,
+                      "raw": "Polpette di manzo alla romana 9-7-6-3-1-10"
+                    },
+                    {
+                      "name": "Cordon bleu",
+                      "normalizedKey": "cordon bleu",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10
+                      ],
+                      "isGeneric": false,
+                      "raw": "Cordon bleu 1-7-3-6-9-10"
+                    },
+                    {
+                      "name": "Frittatina zucchine e cipolla",
+                      "normalizedKey": "frittatina zucchine e cipolla",
+                      "tags": [],
+                      "allergens": [
+                        3
+                      ],
+                      "isGeneric": false,
+                      "raw": "Frittatina zucchine e cipolla 3"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Carote al vapore",
+                      "normalizedKey": "carote al vapore",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Carote al vapore"
+                    },
+                    {
+                      "name": "Patate all'origano",
+                      "normalizedKey": "patate all'origano",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Patate all'origano"
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalata mista"
+                    }
+                  ]
+                },
+                {
+                  "category": "a_scelta",
+                  "label": "A scelta",
+                  "dishes": [
+                    {
+                      "name": "Frutta di stagione",
+                      "normalizedKey": "frutta di stagione",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Frutta di stagione"
+                    },
+                    {
+                      "name": "Yogurt",
+                      "normalizedKey": "yogurt",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Yogurt"
+                    },
+                    {
+                      "name": "Budini",
+                      "normalizedKey": "budini",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Budini"
+                    },
+                    {
+                      "name": "Dolce",
+                      "normalizedKey": "dolce",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Dolce"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "dayOfWeek": 5,
+          "dayName": "Venerdì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta tonno e olive",
+                      "normalizedKey": "pasta tonno e olive",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        4,
+                        6,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta tonno e olive 1-10-13-6-4"
+                    },
+                    {
+                      "name": "Pasta al pesto e pomodorini",
+                      "normalizedKey": "pasta al pesto e pomodorini",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        12,
+                        13,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta al pesto e pomodorini 1-10-13-6-7-3-8-5-9-2-14-4-12"
+                    },
+                    {
+                      "name": "Pasta e ceci",
+                      "normalizedKey": "pasta e ceci",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        4,
+                        6,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta e ceci 1-10-13-6-4-12-9-11"
+                    },
+                    {
+                      "name": "Riso/pasta in bianco o al pomodoro",
+                      "normalizedKey": "riso pasta in bianco o al pomodoro",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Riso/pasta in bianco o al pomodoro 1-10-13-9-6"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Alette di pollo piccanti",
+                      "normalizedKey": "alette di pollo piccanti",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10
+                      ],
+                      "isGeneric": false,
+                      "raw": "Alette di pollo piccanti 1-7-3-6-10-9"
+                    },
+                    {
+                      "name": "Filetto di merluzzo pomodoro e olive",
+                      "normalizedKey": "filetto di merluzzo pomodoro e olive",
+                      "tags": [],
+                      "allergens": [
+                        2,
+                        4,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Filetto di merluzzo pomodoro e olive 2-4-14"
+                    },
+                    {
+                      "name": "Parmigiana di melanzane",
+                      "normalizedKey": "parmigiana di melanzane",
+                      "tags": [],
+                      "allergens": [
+                        3,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Parmigiana di melanzane 3-7-9"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Fagiolini al limone",
+                      "normalizedKey": "fagiolini al limone",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Fagiolini al limone"
+                    },
+                    {
+                      "name": "Patatine fritte",
+                      "normalizedKey": "patatine fritte",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Patatine fritte"
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Insalata mista"
+                    }
+                  ]
+                },
+                {
+                  "category": "a_scelta",
+                  "label": "A scelta",
+                  "dishes": [
+                    {
+                      "name": "Frutta di stagione",
+                      "normalizedKey": "frutta di stagione",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Frutta di stagione"
+                    },
+                    {
+                      "name": "Yogurt",
+                      "normalizedKey": "yogurt",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Yogurt"
+                    },
+                    {
+                      "name": "Budini",
+                      "normalizedKey": "budini",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Budini"
+                    },
+                    {
+                      "name": "Dolce",
+                      "normalizedKey": "dolce",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Dolce"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "sourceStatus": "live"
+    },
+    "foro-italico": {
+      "canteenId": "foro-italico",
+      "provider": "cimas",
+      "weekLabel": "Settimana dal 07 Dicembre 2026 al 11 Dicembre 2026",
+      "hoursText": "Siamo aperti dal lunedì al venerdì · Pranzo dalle 12.00 alle 15:00",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        }
+      },
+      "days": [
+        {
+          "date": "2026-12-07",
+          "dayOfWeek": 1,
+          "dayName": "Lunedì",
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "Chiuso per Festività",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "dayOfWeek": 2,
+          "dayName": "Martedì",
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "Chiuso per Festività",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Zuppa di farro",
+                      "normalizedKey": "zuppa di farro",
+                      "tags": [
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "kcal": 350,
+                      "isGeneric": false,
+                      "raw": "Zuppa di farro 1-10-13-6-9-11 Vegano (350kcal)"
+                    },
+                    {
+                      "name": "Farfalle al pesto",
+                      "normalizedKey": "farfalle al pesto",
+                      "tags": [
+                        "regionale",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        13
+                      ],
+                      "kcal": 500,
+                      "isGeneric": false,
+                      "raw": "Farfalle al pesto 1-6-10-13-7-3-8-5-9 Vegetariano R (500kcal)"
+                    },
+                    {
+                      "name": "Pasta all'arrabbiata",
+                      "normalizedKey": "pasta all'arrabbiata",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        10,
+                        13
+                      ],
+                      "kcal": 400,
+                      "isGeneric": false,
+                      "raw": "Pasta all'arrabbiata 1-10-13-6 Vegetariano (400kcal)"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Piatto dello chef",
+                      "normalizedKey": "piatto dello chef",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": true,
+                      "raw": "Piatto dello chef"
+                    },
+                    {
+                      "name": "Ali di pollo speziate",
+                      "normalizedKey": "ali di pollo speziate",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 360,
+                      "isGeneric": false,
+                      "raw": "Ali di pollo speziate (360kcal)"
+                    },
+                    {
+                      "name": "Tofu e verdure all'insalata Bio",
+                      "normalizedKey": "tofu e verdure all'insalata",
+                      "tags": [
+                        "bio",
+                        "vegano"
+                      ],
+                      "allergens": [
+                        6,
+                        9
+                      ],
+                      "kcal": 300,
+                      "isGeneric": false,
+                      "raw": "Tofu e verdure all'insalata Bio 6-9 Vegano (300kcal)"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Zucca e patate al rosmarino",
+                      "normalizedKey": "zucca e patate al rosmarino",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 250,
+                      "isGeneric": false,
+                      "raw": "Zucca e patate al rosmarino (250kcal)"
+                    },
+                    {
+                      "name": "Cavolini di Bruxelles saltati",
+                      "normalizedKey": "cavolini di bruxelles saltati",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 150,
+                      "isGeneric": false,
+                      "raw": "Cavolini di Bruxelles saltati (150kcal)"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "dayOfWeek": 4,
+          "dayName": "Giovedì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Risotto con spinaci",
+                      "normalizedKey": "risotto con spinaci",
+                      "tags": [],
+                      "allergens": [
+                        3,
+                        7,
+                        9
+                      ],
+                      "kcal": 400,
+                      "isGeneric": false,
+                      "raw": "Risotto con spinaci 3-7-9 (400kcal)"
+                    },
+                    {
+                      "name": "Pasta e ceci Bio",
+                      "normalizedKey": "pasta e ceci",
+                      "tags": [
+                        "bio",
+                        "regionale",
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "kcal": 450,
+                      "isGeneric": false,
+                      "raw": "Pasta e ceci Bio 1-6-10-13-11-9 R Vegano (450kcal)"
+                    },
+                    {
+                      "name": "Pasta pomodoro e basilico",
+                      "normalizedKey": "pasta pomodoro e basilico",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        10
+                      ],
+                      "kcal": 450,
+                      "isGeneric": false,
+                      "raw": "Pasta pomodoro e basilico 1-6-10 (450kcal)"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Bocconcini di maiale all'ortolana",
+                      "normalizedKey": "bocconcini di maiale all'ortolana",
+                      "tags": [
+                        "regionale"
+                      ],
+                      "allergens": [
+                        9,
+                        12
+                      ],
+                      "kcal": 350,
+                      "isGeneric": false,
+                      "raw": "Bocconcini di maiale all'ortolana 12-9 R (350kcal)"
+                    },
+                    {
+                      "name": "Melanzane Bio alla caprese con pomodori e mozzarella",
+                      "normalizedKey": "melanzane alla caprese con pomodori e mozzarella",
+                      "tags": [
+                        "bio",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        7
+                      ],
+                      "kcal": 250,
+                      "isGeneric": false,
+                      "raw": "Melanzane Bio alla caprese con pomodori e mozzarella 1-3-7 Vegetariano (250kcal)"
+                    },
+                    {
+                      "name": "Torretta di peperoni Bio e patate",
+                      "normalizedKey": "torretta di peperoni e patate",
+                      "tags": [
+                        "bio",
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        12
+                      ],
+                      "kcal": 200,
+                      "isGeneric": false,
+                      "raw": "Torretta di peperoni Bio e patate 1-12 Vegano (200kcal)"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Carote Bio all'olio",
+                      "normalizedKey": "carote all'olio",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        9
+                      ],
+                      "kcal": 120,
+                      "isGeneric": false,
+                      "raw": "Carote Bio all'olio 9 (120kcal)"
+                    },
+                    {
+                      "name": "Cannellini Bio ad insalata",
+                      "normalizedKey": "cannellini ad insalata",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "kcal": 200,
+                      "isGeneric": false,
+                      "raw": "Cannellini Bio ad insalata 1-6-11-13-10-9 (200kcal)"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "dayOfWeek": 5,
+          "dayName": "Venerdì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pennette tonno e olive",
+                      "normalizedKey": "pennette tonno e olive",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        2,
+                        4,
+                        5,
+                        6,
+                        7,
+                        10,
+                        13,
+                        14
+                      ],
+                      "kcal": 610,
+                      "isGeneric": false,
+                      "raw": "Pennette tonno e olive 1-2-4-14-6-10-13-7-5 (610kcal)"
+                    },
+                    {
+                      "name": "Orecchiette alla pugliese",
+                      "normalizedKey": "orecchiette alla pugliese",
+                      "tags": [
+                        "regionale"
+                      ],
+                      "allergens": [
+                        1,
+                        2,
+                        4,
+                        6,
+                        10,
+                        13,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Orecchiette alla pugliese 1-6-10-13-2-4-14 R"
+                    },
+                    {
+                      "name": "Risi e bisi",
+                      "normalizedKey": "risi e bisi",
+                      "tags": [
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        9
+                      ],
+                      "kcal": 400,
+                      "isGeneric": false,
+                      "raw": "Risi e bisi 1-9 Vegano (400kcal)"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Seppie alla mediterranea",
+                      "normalizedKey": "seppie alla mediterranea",
+                      "tags": [],
+                      "allergens": [
+                        2,
+                        4,
+                        12,
+                        14
+                      ],
+                      "kcal": 210,
+                      "isGeneric": false,
+                      "raw": "Seppie alla mediterranea 2-4-14-12 (210kcal)"
+                    },
+                    {
+                      "name": "Torta rustica (sfoglia) con ricotta e spinaci",
+                      "normalizedKey": "torta rustica sfoglia con ricotta e spinaci",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        4,
+                        6,
+                        7,
+                        9,
+                        10
+                      ],
+                      "kcal": 450,
+                      "isGeneric": false,
+                      "raw": "Torta rustica (sfoglia) con ricotta e spinaci 1-7-10-6-3-9-4 (450kcal)"
+                    },
+                    {
+                      "name": "Sformato di legumi e patate con pomodoro",
+                      "normalizedKey": "sformato di legumi e patate con pomodoro",
+                      "tags": [
+                        "vegano"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13
+                      ],
+                      "kcal": 250,
+                      "isGeneric": false,
+                      "raw": "Sformato di legumi e patate con pomodoro 6-11-13-10-1-9-8-7-12 Vegano (250kcal)"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Spinaci Bio all'agro",
+                      "normalizedKey": "spinaci all'agro",
+                      "tags": [
+                        "bio"
+                      ],
+                      "allergens": [
+                        9,
+                        12
+                      ],
+                      "kcal": 100,
+                      "isGeneric": false,
+                      "raw": "Spinaci Bio all'agro 9-12 (100kcal)"
+                    },
+                    {
+                      "name": "Patate al forno",
+                      "normalizedKey": "patate al forno",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 250,
+                      "isGeneric": false,
+                      "raw": "Patate al forno (250kcal)"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "sourceStatus": "live"
+    },
+    "castro-laurenziano": {
+      "canteenId": "castro-laurenziano",
+      "provider": "vivenda",
+      "weekLabel": "Settimana II di 4 · dal 7 dic al 11 dic",
+      "hoursText": "Lun–Ven 11:45–15:00 (solo pranzo)",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        }
+      },
+      "notes": "Menù ciclico Vivenda su 4 settimane. Legenda primi: C=Condito, V=Vegetariano, M=Minestra/Legumi, NML=Normale/In bianco. *Può contenere prodotti surgelati.",
+      "vivendaWeekNumber": 2,
+      "days": [
+        {
+          "date": "2026-12-07",
+          "dayOfWeek": 1,
+          "dayName": "Lunedì",
+          "vegetarianDay": false,
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta alla norcina",
+                      "normalizedKey": "pasta alla norcina",
+                      "tags": [],
+                      "allergens": [],
+                      "vivendaCode": "C",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta alla norma",
+                      "normalizedKey": "pasta alla norma",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Passato di verdure con crostini",
+                      "normalizedKey": "passato di verdure con crostini",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "M",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta o riso al pomodoro",
+                      "normalizedKey": "pasta o riso al pomodoro",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "NML",
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Straccetti di manzo",
+                      "normalizedKey": "straccetti di manzo",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Mozzarella alla pizzaiola",
+                      "normalizedKey": "mozzarella alla pizzaiola",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Fuselli di pollo al forno",
+                      "normalizedKey": "fuselli di pollo al forno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Bieta all'olio",
+                      "normalizedKey": "bieta all'olio",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Patate",
+                      "normalizedKey": "patate",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "dayOfWeek": 2,
+          "dayName": "Martedì",
+          "vegetarianDay": false,
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "Chiuso per festività (Immacolata Concezione)",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
+          "vegetarianDay": false,
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta cacio e pepe",
+                      "normalizedKey": "pasta cacio e pepe",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "C",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta alla puttanesca",
+                      "normalizedKey": "pasta alla puttanesca",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Crema di carote con crostini",
+                      "normalizedKey": "crema di carote con crostini",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "M",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Riso in bianco o pomodoro",
+                      "normalizedKey": "riso in bianco o pomodoro",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "NML",
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Hamburger di verdure",
+                      "normalizedKey": "hamburger di verdure",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Bocconcini di manzo e patate",
+                      "normalizedKey": "bocconcini di manzo e patate",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Crostino vegetariano",
+                      "normalizedKey": "crostino vegetariano",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Patate sabbiate",
+                      "normalizedKey": "patate sabbiate",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Fagiolini all'agro",
+                      "normalizedKey": "fagiolini all'agro",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Insalata verde",
+                      "normalizedKey": "insalata verde",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "dayOfWeek": 4,
+          "dayName": "Giovedì",
+          "vegetarianDay": true,
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Fettuccine al ragù vegetale",
+                      "normalizedKey": "fettuccine al ragu vegetale",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "C",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta all'arrabbiata",
+                      "normalizedKey": "pasta all'arrabbiata",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta e fagioli",
+                      "normalizedKey": "pasta e fagioli",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "M",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta o riso al pomodoro",
+                      "normalizedKey": "pasta o riso al pomodoro",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "NML",
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Polpette di lenticchie",
+                      "normalizedKey": "polpette di lenticchie",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Frittata di verdure",
+                      "normalizedKey": "frittata di verdure",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Scamorza ai ferri",
+                      "normalizedKey": "scamorza ai ferri",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Caponata",
+                      "normalizedKey": "caponata",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Cicoria",
+                      "normalizedKey": "cicoria",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "dayOfWeek": 5,
+          "dayName": "Venerdì",
+          "vegetarianDay": false,
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta al ragù di mare",
+                      "normalizedKey": "pasta al ragu di mare",
+                      "tags": [],
+                      "allergens": [],
+                      "vivendaCode": "C",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta aglio, olio e peperoncino",
+                      "normalizedKey": "pasta aglio olio e peperoncino",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta e ceci",
+                      "normalizedKey": "pasta e ceci",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "M",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta o riso al pomodoro",
+                      "normalizedKey": "pasta o riso al pomodoro",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "NML",
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Frittura di anelli di totano",
+                      "normalizedKey": "frittura di anelli di totano",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Arrosto di maiale",
+                      "normalizedKey": "arrosto di maiale",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Frittata con patate",
+                      "normalizedKey": "frittata con patate",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Spinaci",
+                      "normalizedKey": "spinaci",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Piselli al tegame",
+                      "normalizedKey": "piselli al tegame",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "sourceStatus": "static_cycle"
+    },
+    "roma-tre": {
+      "canteenId": "roma-tre",
+      "provider": "vivenda",
+      "weekLabel": "Settimana II di 4 · dal 7 dic al 11 dic",
+      "hoursText": "Lun–Ven 12:00–15:00 (solo pranzo)",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        }
+      },
+      "notes": "Menù ciclico Vivenda su 4 settimane. Legenda primi: C=Condito, V=Vegetariano, M=Minestra/Legumi, NML=Normale/In bianco. *Può contenere prodotti surgelati.",
+      "vivendaWeekNumber": 2,
+      "days": [
+        {
+          "date": "2026-12-07",
+          "dayOfWeek": 1,
+          "dayName": "Lunedì",
+          "vegetarianDay": false,
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta alla norcina",
+                      "normalizedKey": "pasta alla norcina",
+                      "tags": [],
+                      "allergens": [],
+                      "vivendaCode": "C",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta alla norma",
+                      "normalizedKey": "pasta alla norma",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Passato di verdure con crostini",
+                      "normalizedKey": "passato di verdure con crostini",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "M",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta o riso al pomodoro",
+                      "normalizedKey": "pasta o riso al pomodoro",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "NML",
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Straccetti di manzo",
+                      "normalizedKey": "straccetti di manzo",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Mozzarella alla pizzaiola",
+                      "normalizedKey": "mozzarella alla pizzaiola",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Fuselli di pollo al forno",
+                      "normalizedKey": "fuselli di pollo al forno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Bieta all'olio",
+                      "normalizedKey": "bieta all'olio",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Patate",
+                      "normalizedKey": "patate",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "dayOfWeek": 2,
+          "dayName": "Martedì",
+          "vegetarianDay": false,
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "Chiuso per festività (Immacolata Concezione)",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
+          "vegetarianDay": false,
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta cacio e pepe",
+                      "normalizedKey": "pasta cacio e pepe",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "C",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta alla puttanesca",
+                      "normalizedKey": "pasta alla puttanesca",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Crema di carote con crostini",
+                      "normalizedKey": "crema di carote con crostini",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "M",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Riso in bianco o pomodoro",
+                      "normalizedKey": "riso in bianco o pomodoro",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "NML",
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Hamburger di verdure",
+                      "normalizedKey": "hamburger di verdure",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Bocconcini di manzo e patate",
+                      "normalizedKey": "bocconcini di manzo e patate",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Crostino vegetariano",
+                      "normalizedKey": "crostino vegetariano",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Patate sabbiate",
+                      "normalizedKey": "patate sabbiate",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Fagiolini all'agro",
+                      "normalizedKey": "fagiolini all'agro",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Insalata verde",
+                      "normalizedKey": "insalata verde",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "dayOfWeek": 4,
+          "dayName": "Giovedì",
+          "vegetarianDay": true,
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Fettuccine al ragù vegetale",
+                      "normalizedKey": "fettuccine al ragu vegetale",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "C",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta all'arrabbiata",
+                      "normalizedKey": "pasta all'arrabbiata",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta e fagioli",
+                      "normalizedKey": "pasta e fagioli",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "M",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta o riso al pomodoro",
+                      "normalizedKey": "pasta o riso al pomodoro",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "NML",
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Polpette di lenticchie",
+                      "normalizedKey": "polpette di lenticchie",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Frittata di verdure",
+                      "normalizedKey": "frittata di verdure",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Scamorza ai ferri",
+                      "normalizedKey": "scamorza ai ferri",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Caponata",
+                      "normalizedKey": "caponata",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Cicoria",
+                      "normalizedKey": "cicoria",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "dayOfWeek": 5,
+          "dayName": "Venerdì",
+          "vegetarianDay": false,
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta al ragù di mare",
+                      "normalizedKey": "pasta al ragu di mare",
+                      "tags": [],
+                      "allergens": [],
+                      "vivendaCode": "C",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta aglio, olio e peperoncino",
+                      "normalizedKey": "pasta aglio olio e peperoncino",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta e ceci",
+                      "normalizedKey": "pasta e ceci",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "M",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta o riso al pomodoro",
+                      "normalizedKey": "pasta o riso al pomodoro",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "vivendaCode": "NML",
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Frittura di anelli di totano",
+                      "normalizedKey": "frittura di anelli di totano",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Arrosto di maiale",
+                      "normalizedKey": "arrosto di maiale",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Frittata con patate",
+                      "normalizedKey": "frittata con patate",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Spinaci",
+                      "normalizedKey": "spinaci",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Piselli al tegame",
+                      "normalizedKey": "piselli al tegame",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Insalata mista",
+                      "normalizedKey": "insalata mista",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "sourceStatus": "static_cycle"
+    }
+  }
+}

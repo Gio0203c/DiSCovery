@@ -1,0 +1,117 @@
+name: Aggiorna Menù e Deploy
+
+on:
+  schedule:
+    # ~07:30, ~11:15, ~17:30 CET (08:30, 12:15, 18:30 CEST)
+    - cron: '30 6 * * 1-6'
+    - cron: '15 10 * * 1-6'
+    - cron: '30 16 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: discovery-pages
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run CIMAS & Vivenda sync
+        run: pnpm scrape
+
+      - name: Run unit tests & typecheck
+        run: |
+          pnpm test
+          pnpm typecheck
+
+      - name: Commit updated menu archive and DB
+        run: |
+          if [ -n "$(git status --porcelain data/ public/data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/ public/data/
+            git commit -m "chore(data): aggiorna menù e archivio storico [skip ci]"
+            git push
+          else
+            echo "Nessuna modifica ai menù o al DB storico."
+          fi
+
+      - name: Upload public data artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-data
+          path: public/data/
+          retention-days: 1
+
+  deploy:
+    needs: scrape
+    if: always() && needs.scrape.result == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Overlay freshly scraped data
+        uses: actions/download-artifact@v4
+        with:
+          name: public-data
+          path: public/data/
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static bundle
+        env:
+          VITE_BASE_PATH: './'
+        run: pnpm build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
