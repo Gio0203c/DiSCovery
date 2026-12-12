@@ -7,6 +7,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import './index.css';
+import { registerServiceWorker } from './lib/pwa';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -14,11 +15,5 @@ createRoot(document.getElementById('root')!).render(
   </StrictMode>,
 );
 
-// Il Service Worker viene registrato solo nella build di produzione per non interferire con HMR
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      // Registrazione opzionale: l'app funziona regolarmente anche senza SW
-    });
-  });
-}
+// Registra il Service Worker PWA solo in produzione con aggiornamento automatico su iOS/Android
+registerServiceWorker();

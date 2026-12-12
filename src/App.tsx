@@ -19,6 +19,7 @@ import { useLocalStorage } from './hooks/useLocalStorage';
 import { useMenusData } from './hooks/useMenusData';
 import { useUserLocation } from './hooks/useUserLocation';
 import { buildDieteticsIndex, findDieteticSheet } from './lib/dietetics';
+import { checkForAppUpdate } from './lib/pwa';
 import {
   createFavoriteDish,
   isFavoriteDish,
@@ -259,7 +260,10 @@ export function App() {
           isLiquidGlass={isLiquidGlass}
           onToggleTheme={toggleTheme}
           onToggleVisualStyle={toggleVisualStyle}
-          onRefresh={() => void refresh()}
+          onRefresh={() => {
+            void checkForAppUpdate(true);
+            void refresh();
+          }}
         />
 
         <BottomNav activeTab={activeTab} onChangeTab={setActiveTab} />

@@ -6,7 +6,7 @@
  * - Strategia cache-first sui bundle immutabili `/assets/` e `/icons/`.
  */
 
-const CACHE_NAME = 'discovery-v10';
+const CACHE_NAME = 'discovery-v11';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -25,15 +25,21 @@ const PRECACHE_URLS = [
 ];
 
 /** Esegue un fetch con timeout breve per evitare lunghe attese su connessioni mobili instabili. */
-async function fetchWithTimeout(request, timeoutMs = 4000) {
+async function fetchWithTimeout(input, timeoutMs = 4000, init = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    return await fetch(request, { signal: controller.signal });
+    return await fetch(input, { ...init, signal: controller.signal });
   } finally {
     clearTimeout(timer);
   }
 }
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -94,16 +100,28 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // 1. Navigazione HTML: rete con timeout rapido e fallback alla shell offline
+  // 1. Navigazione HTML: rete senza cache HTTP disco e fallback alla shell offline
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetchWithTimeout(request, 4000)
+      fetchWithTimeout(request.url, 4000, { cache: 'no-cache' })
         .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          // Safari rifiuta una Response con redirected=true nelle navigazioni intercettate dal SW
+          const safeResponse = response.redirected
+            ? new Response(response.body, {
+                status: response.status,
+                statusText: response.statusText,
+                headers: response.headers,
+              })
+            : response;
+          if (safeResponse.ok) {
+            const copyIndex = safeResponse.clone();
+            const copyRoot = safeResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put('./index.html', copyIndex);
+              cache.put('./', copyRoot);
+            });
           }
-          return response;
+          return safeResponse;
         })
         .catch(async () => {
           return (

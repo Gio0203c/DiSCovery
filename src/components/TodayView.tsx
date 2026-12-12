@@ -5,7 +5,7 @@
  * - pill mense sincronizzate con il carosello swipeable centrato su 1 mensa alla volta.
  */
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronDown,
   ChevronLeft,
@@ -255,7 +255,7 @@ export function TodayView({
   const safeIndex = Math.min(activeIndex, Math.max(0, orderedCards.length - 1));
 
   // Mantiene ancorato il carosello sulla mensa selezionata anche quando cambia giorno, turno o ordine
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (focusTarget || orderedCards.length === 0) return;
 
     const currentId = selectedCanteenIdRef.current;
@@ -269,16 +269,27 @@ export function TodayView({
     selectedCanteenIdRef.current = orderedCards[resolvedIdx].meta.id;
     setActiveIndex(resolvedIdx);
 
-    const rafId = window.requestAnimationFrame(() => {
+    // Protegge da eventi `scroll` spuri generati dal cambio altezza delle card su iOS WebKit
+    programmaticScrollUntilRef.current = Math.max(
+      programmaticScrollUntilRef.current,
+      Date.now() + 250,
+    );
+
+    const alignScroll = () => {
       const el = carouselRef.current;
-      if (el && el.clientWidth > 0) {
-        const targetLeft = resolvedIdx * el.clientWidth;
-        if (Math.abs(el.scrollLeft - targetLeft) > 2) {
-          programmaticScrollUntilRef.current = Date.now() + 250;
-          el.scrollLeft = targetLeft;
-        }
+      if (!el || el.clientWidth <= 0) return;
+      const targetLeft = resolvedIdx * el.clientWidth;
+      if (Math.abs(el.scrollLeft - targetLeft) > 2) {
+        programmaticScrollUntilRef.current = Math.max(
+          programmaticScrollUntilRef.current,
+          Date.now() + 350,
+        );
+        el.scrollLeft = targetLeft;
       }
-    });
+    };
+
+    alignScroll();
+    const rafId = window.requestAnimationFrame(alignScroll);
     return () => window.cancelAnimationFrame(rafId);
   }, [orderedCards, focusTarget]);
 
