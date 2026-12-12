@@ -157,7 +157,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#FAF8F5] text-stone-900 dark:bg-[#121110] dark:text-stone-100">
+    <div className="min-h-dvh bg-[#F8FAFC] text-slate-900 dark:bg-[#0B1120] dark:text-slate-100">
       <Header
         generatedAt={activeWeekMenu?.generatedAt}
         isOffline={isOffline}
@@ -170,26 +170,19 @@ export function App() {
 
       <BottomNav activeTab={activeTab} onChangeTab={setActiveTab} />
 
-      <main className="mx-auto max-w-5xl px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-4 md:pb-10">
+      <main className="mx-auto max-w-5xl px-3 pb-[calc(4.75rem+env(safe-area-inset-bottom))] pt-2.5 sm:px-4 md:pb-8">
         {error && (
-          <div className="mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-semibold text-rose-800 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-200">
+          <div className="mb-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200">
             {error}
           </div>
         )}
 
         {loading && !activeWeekMenu ? (
-          <div className="grid gap-4 lg:grid-cols-2">
-            {[1, 2, 3, 4].map((i) => (
-              <div
-                key={i}
-                className="h-64 animate-pulse rounded-3xl border border-stone-200 bg-white/80 dark:border-stone-800 dark:bg-[#1C1A18]"
-              />
-            ))}
-          </div>
+          <div className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#111827]" />
         ) : !activeWeekMenu ? (
-          <div className="rounded-3xl border border-stone-200 bg-white p-8 text-center dark:border-stone-800 dark:bg-[#1C1A18]">
-            <p className="text-base font-bold">Nessun dato disponibile</p>
-            <p className="mt-1 text-xs text-stone-500">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-[#111827]">
+            <p className="text-sm font-bold">Nessun dato disponibile</p>
+            <p className="mt-1 text-xs text-slate-500">
               Riprova tra qualche istante o esegui lo script di sincronizzazione.
             </p>
           </div>
@@ -245,24 +238,20 @@ export function App() {
           </>
         )}
 
-        {/* Footer informativo e disclaimer di non-affiliazione */}
-        <footer className="mt-8 border-t border-stone-200/80 pt-4 text-center text-[11px] leading-relaxed text-stone-500 dark:border-stone-800/80 dark:text-stone-400">
+        {/* Footer informativo e disclaimer compatto di non-affiliazione */}
+        <footer className="mt-5 border-t border-slate-200/80 pt-3 text-center text-[10px] leading-relaxed text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
           <p>
-            <strong>DiSCovery</strong> è un progetto studentesco indipendente e open source
-            rilasciato sotto licenza{' '}
+            <strong>DiSCovery</strong> è un progetto studentesco indipendente (licenza{' '}
             <a
               href="https://www.gnu.org/licenses/agpl-3.0.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold underline decoration-stone-400 hover:text-[#D94E28]"
+              className="font-semibold text-blue-600 underline dark:text-blue-400"
             >
               GNU AGPLv3
             </a>
-            , non affiliato né approvato da DiSCo Lazio, CIMAS Ristorazione o Vivenda.
-          </p>
-          <p className="mt-1">
-            Menù e orari possono subire variazioni improvvise: per allergie, intolleranze o
-            conferme ufficiali fai sempre riferimento al personale di mensa e ai canali ufficiali.
+            ), non affiliato a DiSCo Lazio, CIMAS o Vivenda. Verifica allergeni e variazioni
+            sempre con il personale di mensa.
           </p>
         </footer>
       </main>

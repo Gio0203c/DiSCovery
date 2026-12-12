@@ -1,7 +1,7 @@
 /**
- * Vista "Storico DB": mostra le statistiche complessive dell'archivio (piatti unici,
- * uscite totali, settimane salvate, peso in KB) e consente di esplorare il catalogo
- * storico dei piatti o riaprire una delle settimane passate archiviate in `data/archive/`.
+ * Vista "Storico DB" con palette Blu/Verde/Giallo/Rosso e KPI compatti su mobile:
+ * mostra le statistiche dell'archivio (piatti unici, uscite, settimane, peso in KB)
+ * e permette di esplorare il catalogo storico o riaprire una settimana passata.
  */
 
 import { useMemo, useState } from 'react';
@@ -102,99 +102,99 @@ export function HistoryDbView({
 
   if (!dishesDb) {
     return (
-      <div className="rounded-3xl border border-stone-200 bg-white p-6 text-center text-sm text-stone-500 dark:border-stone-800 dark:bg-[#1C1A18]">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-[#111827]">
         Database storico non ancora caricato.
       </div>
     );
   }
 
   return (
-    <div className="space-y-4">
-      {/* KPI Header */}
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <div className="rounded-2xl border border-stone-200 bg-white p-3.5 dark:border-stone-800 dark:bg-[#1C1A18]">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-400">
-            <Utensils className="h-3.5 w-3.5 text-[#D94E28]" /> Piatti unici
+    <div className="space-y-3">
+      {/* KPI compatti (4 colonne su desktop, 2x2 compatti su smartphone) */}
+      <div className="grid grid-cols-4 gap-1.5 sm:gap-2.5">
+        <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-400">
+            <Utensils className="h-3 w-3 text-blue-600" /> Piatti
           </div>
-          <p className="mt-1 text-2xl font-extrabold text-stone-900 dark:text-stone-50">
+          <p className="mt-0.5 text-lg font-extrabold text-slate-900 dark:text-slate-50 sm:text-xl">
             {dishesDb.stats.uniqueDishes}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-stone-200 bg-white p-3.5 dark:border-stone-800 dark:bg-[#1C1A18]">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-400">
-            <Database className="h-3.5 w-3.5 text-[#D94E28]" /> Uscite totali
+        <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-400">
+            <Database className="h-3 w-3 text-emerald-600" /> Uscite
           </div>
-          <p className="mt-1 text-2xl font-extrabold text-stone-900 dark:text-stone-50">
+          <p className="mt-0.5 text-lg font-extrabold text-slate-900 dark:text-slate-50 sm:text-xl">
             {dishesDb.stats.totalAppearances}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-stone-200 bg-white p-3.5 dark:border-stone-800 dark:bg-[#1C1A18]">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-400">
-            <Calendar className="h-3.5 w-3.5 text-[#D94E28]" /> Settimane
+        <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-400">
+            <Calendar className="h-3 w-3 text-amber-500" /> Sett.
           </div>
-          <p className="mt-1 text-2xl font-extrabold text-stone-900 dark:text-stone-50">
+          <p className="mt-0.5 text-lg font-extrabold text-slate-900 dark:text-slate-50 sm:text-xl">
             {dishesDb.stats.archivedWeeks}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-stone-200 bg-white p-3.5 dark:border-stone-800 dark:bg-[#1C1A18]">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-400">
-            <HardDrive className="h-3.5 w-3.5 text-[#D94E28]" /> Peso DB
+        <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]">
+          <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-slate-400">
+            <HardDrive className="h-3 w-3 text-red-500" /> Peso
           </div>
-          <p className="mt-1 text-2xl font-extrabold text-stone-900 dark:text-stone-50">
+          <p className="mt-0.5 text-base font-extrabold text-slate-900 dark:text-slate-50 sm:text-xl">
             {formatBytes(dishesDb.stats.dbSizeBytes)}
           </p>
         </div>
       </div>
 
       {/* Sub-tabs */}
-      <div className="grid grid-cols-2 rounded-2xl border border-stone-200 bg-stone-100/80 p-1 dark:border-stone-800 dark:bg-[#181614]">
+      <div className="grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900">
         <button
           type="button"
           onClick={() => setSubTab('dishes')}
-          className={`rounded-xl py-2 text-xs font-bold transition sm:text-sm ${
+          className={`rounded-lg py-1.5 text-xs font-bold transition ${
             subTab === 'dishes'
-              ? 'bg-white text-stone-900 shadow-xs dark:bg-[#262320] dark:text-stone-50'
-              : 'text-stone-500 dark:text-stone-400'
+              ? 'bg-blue-600 text-white shadow-2xs'
+              : 'text-slate-500 dark:text-slate-400'
           }`}
         >
-          Catalogo Piatti ({dishesDb.stats.uniqueDishes})
+          Catalogo ({dishesDb.stats.uniqueDishes})
         </button>
         <button
           type="button"
           onClick={() => setSubTab('weeks')}
-          className={`rounded-xl py-2 text-xs font-bold transition sm:text-sm ${
+          className={`rounded-lg py-1.5 text-xs font-bold transition ${
             subTab === 'weeks'
-              ? 'bg-white text-stone-900 shadow-xs dark:bg-[#262320] dark:text-stone-50'
-              : 'text-stone-500 dark:text-stone-400'
+              ? 'bg-blue-600 text-white shadow-2xs'
+              : 'text-slate-500 dark:text-slate-400'
           }`}
         >
-          Settimane Archiviate ({weeksIndex?.weeks.length ?? 0})
+          Settimane ({weeksIndex?.weeks.length ?? 0})
         </button>
       </div>
 
       {subTab === 'dishes' ? (
         <>
-          <div className="space-y-2.5 rounded-3xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-[#1C1A18]">
+          <div className="space-y-2 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-[#111827]">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-stone-400" />
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filtra il catalogo storico..."
-                className="w-full rounded-2xl border border-stone-200 bg-[#FAF8F5] py-2.5 pl-10 pr-4 text-sm font-medium text-stone-900 placeholder:text-stone-400 focus:border-[#D94E28] focus:outline-none dark:border-stone-700 dark:bg-[#141210] dark:text-stone-100"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
               <select
                 aria-label="Mensa"
                 value={canteenFilter}
                 onChange={(e) => setCanteenFilter(e.target.value as CanteenId | 'all')}
-                className="rounded-xl border border-stone-200 bg-[#FAF8F5] px-2.5 py-1.5 text-xs font-semibold text-stone-700 dark:border-stone-700 dark:bg-[#141210] dark:text-stone-200"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
                 <option value="all">Tutte le mense</option>
                 {CANTEENS.map((c) => (
@@ -208,7 +208,7 @@ export function HistoryDbView({
                 aria-label="Portata"
                 value={courseFilter}
                 onChange={(e) => setCourseFilter(e.target.value as CourseCategory | 'all')}
-                className="rounded-xl border border-stone-200 bg-[#FAF8F5] px-2.5 py-1.5 text-xs font-semibold text-stone-700 dark:border-stone-700 dark:bg-[#141210] dark:text-stone-200"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
                 <option value="all">Tutte le portate</option>
                 <option value="primi">Primi</option>
@@ -225,7 +225,7 @@ export function HistoryDbView({
                 onChange={(e) =>
                   setDietFilter(e.target.value as 'all' | 'vegetariano' | 'vegano' | 'bio')
                 }
-                className="rounded-xl border border-stone-200 bg-[#FAF8F5] px-2.5 py-1.5 text-xs font-semibold text-stone-700 dark:border-stone-700 dark:bg-[#141210] dark:text-stone-200"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
                 <option value="all">Qualsiasi dieta</option>
                 <option value="vegetariano">Vegetariano</option>
@@ -237,7 +237,7 @@ export function HistoryDbView({
                 aria-label="Ordina per"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="rounded-xl border border-stone-200 bg-[#FAF8F5] px-2.5 py-1.5 text-xs font-semibold text-stone-700 dark:border-stone-700 dark:bg-[#141210] dark:text-stone-200"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
                 <option value="frequency">Più frequenti</option>
                 <option value="recent">Più recenti</option>
@@ -246,22 +246,18 @@ export function HistoryDbView({
               </select>
             </div>
 
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-stone-500 dark:text-stone-400">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
               <input
                 type="checkbox"
                 checked={includeGeneric}
                 onChange={() => setIncludeGeneric((p) => !p)}
-                className="h-3.5 w-3.5 rounded accent-[#D94E28]"
+                className="h-3.5 w-3.5 rounded accent-blue-600"
               />
               Includi voci generiche (&ldquo;Piatto dello chef&rdquo;, &ldquo;Pizza del giorno&rdquo;)
             </label>
           </div>
 
-          <p className="px-1 text-xs font-semibold text-stone-500 dark:text-stone-400">
-            {filteredDishes.length} piatti mostrati (tocca un piatto per vedere storico e mense)
-          </p>
-
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {filteredDishes.slice(0, 150).map((record) => {
               const countForFilter =
                 canteenFilter === 'all'
@@ -273,35 +269,33 @@ export function HistoryDbView({
                   key={record.id}
                   type="button"
                   onClick={() => onOpenRecord(record)}
-                  className="flex w-full items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-3.5 text-left transition hover:border-[#D94E28]/50 dark:border-stone-800 dark:bg-[#1C1A18]"
+                  className="flex w-full items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-white p-3 text-left transition hover:border-blue-400 dark:border-slate-800 dark:bg-[#111827]"
                 >
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-sm font-bold text-stone-900 dark:text-stone-50">
+                    <div className="flex flex-wrap items-center gap-1">
+                      <span className="text-[13px] font-bold text-slate-900 dark:text-slate-50">
                         {record.name}
                       </span>
                       {record.tags.includes('vegano') && (
-                        <span className="inline-flex items-center gap-0.5 rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                        <span className="inline-flex items-center gap-0.5 rounded bg-emerald-100 px-1 py-0.2 text-[9px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                           <Sprout className="h-2.5 w-2.5" /> Vegano
                         </span>
                       )}
                       {record.tags.includes('vegetariano') &&
                         !record.tags.includes('vegano') && (
-                          <span className="rounded-md bg-green-100 px-1.5 py-0.5 text-[10px] font-bold text-green-800 dark:bg-green-950/60 dark:text-green-300">
+                          <span className="rounded bg-green-100 px-1 py-0.2 text-[9px] font-bold text-green-800 dark:bg-green-950/60 dark:text-green-300">
                             Veg
                           </span>
                         )}
                       {record.tags.includes('bio') && (
-                        <span className="rounded-md bg-lime-100 px-1.5 py-0.5 text-[10px] font-bold text-lime-800 dark:bg-lime-950/60 dark:text-lime-300">
+                        <span className="rounded bg-emerald-50 px-1 py-0.2 text-[9px] font-bold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
                           BIO
                         </span>
                       )}
                     </div>
 
-                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-500 dark:text-stone-400">
-                      <span>
-                        {record.courses.map((c) => COURSE_LABELS[c]).join(' / ')}
-                      </span>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                      <span>{record.courses.map((c) => COURSE_LABELS[c]).join(' / ')}</span>
                       <span>·</span>
                       <span>
                         {record.canteens
@@ -312,10 +306,11 @@ export function HistoryDbView({
                         <>
                           <span>·</span>
                           <span className="inline-flex items-center gap-0.5">
-                            <Flame className="h-3 w-3 text-[#D94E28]" />
+                            <Flame className="h-3 w-3 text-red-500" />
                             {record.kcalRange.min === record.kcalRange.max
-                              ? `${record.kcalRange.min} kcal`
-                              : `${record.kcalRange.min}–${record.kcalRange.max} kcal`}
+                              ? `${record.kcalRange.min}`
+                              : `${record.kcalRange.min}–${record.kcalRange.max}`}{' '}
+                            kcal
                           </span>
                         </>
                       )}
@@ -323,11 +318,11 @@ export function HistoryDbView({
                   </div>
 
                   <div className="shrink-0 text-right">
-                    <span className="inline-block rounded-full bg-[#D94E28]/12 px-2.5 py-1 text-xs font-extrabold text-[#C23E1B] dark:bg-[#D94E28]/20 dark:text-[#FF8A65]">
+                    <span className="inline-block rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-extrabold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
                       {countForFilter > 0 ? `${countForFilter}×` : 'Vivenda'}
                     </span>
                     {record.lastSeen.includes('-') && (
-                      <p className="mt-1 text-[10px] text-stone-400">
+                      <p className="mt-0.5 text-[10px] text-slate-400">
                         {formatShortItalianDate(record.lastSeen)}
                       </p>
                     )}
@@ -338,32 +333,32 @@ export function HistoryDbView({
           </div>
         </>
       ) : (
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {weeksIndex?.weeks.map((week) => (
             <div
               key={week.weekId}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-[#1C1A18]"
+              className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#111827]"
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-extrabold text-stone-900 dark:text-stone-50">
+                  <span className="text-sm font-extrabold text-slate-900 dark:text-slate-50">
                     {week.weekId}
                   </span>
-                  <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
                     Vivenda Sett. {week.vivendaWeekNumber}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   Dal {formatDayMonth(week.mondayDate)} al {formatDayMonth(week.sundayDate)} ·{' '}
-                  {week.canteenCount} mense archiviate
+                  {week.canteenCount} mense
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onOpenArchivedWeek(week.weekId)}
-                className="rounded-xl bg-[#D94E28] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#BA3918]"
+                className="rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-bold text-white shadow-2xs hover:bg-blue-700"
               >
-                Apri nel Menù
+                Apri
               </button>
             </div>
           ))}

@@ -1,7 +1,7 @@
 /**
- * Barra di navigazione principale adattiva:
+ * Barra di navigazione principale adattiva (palette blu):
  * - su desktop/tablet appare come tab orizzontale sotto l'header;
- * - su smartphone resta ancorata in basso con supporto alla `safe-area-inset-bottom` iOS/Android.
+ * - su smartphone resta ancorata in basso in formato compatto con supporto `safe-area-inset-bottom`.
  */
 
 import { CalendarRange, Database, Search, UtensilsCrossed } from 'lucide-react';
@@ -29,12 +29,12 @@ interface BottomNavProps {
 export function BottomNav({ activeTab, onChangeTab }: BottomNavProps) {
   return (
     <>
-      {/* Desktop / Tablet horizontal navigation */}
+      {/* Navigazione orizzontale su tablet/desktop */}
       <nav
         aria-label="Navigazione principale"
-        className="hidden border-b border-stone-200/80 bg-white/70 backdrop-blur-sm dark:border-stone-800/80 dark:bg-[#171513]/70 md:block"
+        className="hidden border-b border-slate-200/90 bg-white/80 backdrop-blur-sm dark:border-slate-800/90 dark:bg-[#0F172A]/80 md:block"
       >
-        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2">
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-1.5">
           {ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -43,10 +43,10 @@ export function BottomNav({ activeTab, onChangeTab }: BottomNavProps) {
                 key={item.id}
                 type="button"
                 onClick={() => onChangeTab(item.id)}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-sm font-semibold transition ${
                   active
-                    ? 'bg-[#D94E28] text-white shadow-sm shadow-[#D94E28]/25'
-                    : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100'
+                    ? 'bg-blue-600 text-white shadow-xs shadow-blue-600/25'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                 }`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
@@ -57,12 +57,12 @@ export function BottomNav({ activeTab, onChangeTab }: BottomNavProps) {
         </div>
       </nav>
 
-      {/* Mobile bottom tab bar */}
+      {/* Barra inferiore compatta per smartphone */}
       <nav
         aria-label="Navigazione mobile"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200/90 bg-[#FAF8F5]/95 backdrop-blur-md dark:border-stone-800 dark:bg-[#161412]/95 md:hidden pb-[env(safe-area-inset-bottom)]"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/90 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-[#0F172A]/95 md:hidden pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-4 px-1 py-1.5">
+        <div className="grid grid-cols-4 px-1 py-1">
           {ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -71,18 +71,18 @@ export function BottomNav({ activeTab, onChangeTab }: BottomNavProps) {
                 key={item.id}
                 type="button"
                 onClick={() => onChangeTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-semibold transition active:scale-95 ${
+                className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-bold transition active:scale-95 ${
                   active
-                    ? 'text-[#D94E28] dark:text-[#FF7852]'
-                    : 'text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200'
+                    ? 'text-blue-600 dark:text-blue-400'
+                    : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
                 }`}
               >
                 <span
-                  className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
-                    active ? 'bg-[#D94E28]/12 dark:bg-[#D94E28]/20' : ''
+                  className={`flex h-6 w-10 items-center justify-center rounded-full transition ${
+                    active ? 'bg-blue-100 dark:bg-blue-950/70' : ''
                   }`}
                 >
-                  <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>{item.label}</span>
               </button>

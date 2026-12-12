@@ -17,16 +17,16 @@
   }
 
   body {
-    background-color: #FAF8F5;
-    color: #1C1917;
+    background-color: #F8FAFC;
+    color: #0F172A;
     margin: 0;
     min-height: 100dvh;
     overflow-x: hidden;
   }
 
   .dark body {
-    background-color: #121110;
-    color: #F5F2ED;
+    background-color: #0B1120;
+    color: #F1F5F9;
   }
 }
 
@@ -37,4 +37,10 @@
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Carosello orizzontale con aggancio fluido sulle singole card */
+.snap-carousel {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
 }

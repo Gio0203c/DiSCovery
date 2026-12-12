@@ -1,7 +1,8 @@
 /**
- * Card di una singola mensa per il giorno e il turno selezionati:
- * visualizza stato di apertura live, portate, badge dietetici, codici Vivenda/allergeni,
- * avvisi per allergeni esclusi dall'utente, link a Google Maps e note di servizio.
+ * Card compatta di una singola mensa per il giorno e il turno selezionati:
+ * progettata per entrare comodamente nello schermo di uno smartphone usando la palette
+ * Blu (principale), Verde (aperta / vegetariano-vegano / bio), Giallo (preferiti / Vivenda /
+ * apre a breve / regionale) e Rosso (chiusa / allergeni / secondi).
  */
 
 import { useState } from 'react';
@@ -17,6 +18,7 @@ import {
   Snowflake,
   Sprout,
   Star,
+  Sun,
 } from 'lucide-react';
 import { ALLERGENS } from '../lib/canteens';
 import type { CanteenLiveStatus } from '../lib/time';
@@ -40,6 +42,15 @@ const VIVENDA_CODE_LABELS: Record<string, string> = {
   NML: 'Normale (bianco o pomodoro)',
 };
 
+const COURSE_DOT_COLORS: Record<CourseCategory, string> = {
+  primi: 'bg-blue-500',
+  secondi: 'bg-red-500',
+  contorni: 'bg-emerald-500',
+  pizza: 'bg-amber-500',
+  extra: 'bg-amber-500',
+  a_scelta: 'bg-blue-400',
+};
+
 interface CanteenCardProps {
   meta: CanteenMetadata;
   weekMenu: CanteenWeekMenu;
@@ -54,6 +65,7 @@ interface CanteenCardProps {
   onOpenDish: (dish: Dish) => void;
   onOpenAllergen: (code: number) => void;
   onOpenVivendaCycle: () => void;
+  onSwitchMeal?: (meal: MealType) => void;
 }
 
 function matchesDietFilter(dish: Dish, filter: DietFilter): boolean {
@@ -62,7 +74,7 @@ function matchesDietFilter(dish: Dish, filter: DietFilter): boolean {
   return dish.tags.includes('vegetariano') || dish.tags.includes('vegano');
 }
 
-/** Restituisce le classi colore del badge di stato live (`Aperta ora`, `Apre tra...`, `Chiusa`). */
+/** Restituisce le classi colore del badge di stato live (Verde=Aperta, Giallo=In apertura, Rosso=Chiusa). */
 function statusPillClasses(kind: CanteenLiveStatus['kind']): string {
   switch (kind) {
     case 'open':
@@ -70,11 +82,11 @@ function statusPillClasses(kind: CanteenLiveStatus['kind']): string {
     case 'opening_soon':
       return 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300';
     case 'closed_holiday':
-      return 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300';
-    case 'closed_now':
     case 'closed_today':
+      return 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300';
+    case 'closed_now':
     default:
-      return 'bg-stone-200/80 text-stone-700 dark:bg-stone-800 dark:text-stone-300';
+      return 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
   }
 }
 
@@ -92,6 +104,7 @@ export function CanteenCard({
   onOpenDish,
   onOpenAllergen,
   onOpenVivendaCycle,
+  onSwitchMeal,
 }: CanteenCardProps) {
   const [showSecondary, setShowSecondary] = useState(false);
   const [showNotes, setShowNotes] = useState(false);
@@ -99,6 +112,8 @@ export function CanteenCard({
   const mealMenu = day?.meals[selectedMeal];
   const scheduleForDay = day ? weekMenu.schedule[day.dayOfWeek] : undefined;
   const mealWindow = scheduleForDay?.[selectedMeal];
+  const canSwitchToLunch =
+    selectedMeal === 'cena' && Boolean(day?.meals.pranzo?.available) && Boolean(onSwitchMeal);
 
   const primaryCourses =
     mealMenu?.courses.filter((c) => PRIMARY_CATEGORIES.includes(c.category)) ?? [];
@@ -132,31 +147,31 @@ export function CanteenCard({
   );
 
   return (
-    <article className="overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-[0_2px_12px_-4px_rgba(28,25,23,0.06)] transition dark:border-stone-800/90 dark:bg-[#1C1A18]">
-      {/* Header */}
-      <div className="border-b border-stone-100 px-4 py-3.5 dark:border-stone-800/80 sm:px-5">
+    <article className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-[#111827]">
+      {/* Intestazione compatta */}
+      <div className="border-b border-slate-100 px-3.5 py-2.5 dark:border-slate-800/80">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-base font-extrabold tracking-tight text-stone-900 dark:text-stone-50">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <h3 className="text-[15px] font-extrabold tracking-tight text-slate-900 dark:text-slate-50">
                 {meta.name}
               </h3>
               {meta.provider === 'vivenda' ? (
-                <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300">
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
                   Vivenda · Sett. {weekMenu.vivendaWeekNumber ?? '?'}
                 </span>
               ) : (
-                <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-bold text-stone-600 dark:bg-stone-800 dark:text-stone-300">
+                <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
                   CIMAS
                 </span>
               )}
               {day?.vegetarianDay && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                  <Sprout className="h-3 w-3" /> Giornata Vegetariana
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                  <Sprout className="h-3 w-3" /> Veg Day
                 </span>
               )}
             </div>
-            <p className="mt-0.5 truncate text-xs text-stone-500 dark:text-stone-400">
+            <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
               {meta.subtitle}
             </p>
           </div>
@@ -164,79 +179,143 @@ export function CanteenCard({
           <button
             type="button"
             onClick={() => onToggleFavorite(meta.id)}
-            aria-label={isFavorite ? `Rimuovi ${meta.name} dai preferiti` : `Aggiungi ${meta.name} ai preferiti`}
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition active:scale-95 ${
+            aria-label={
+              isFavorite
+                ? `Rimuovi ${meta.name} dai preferiti`
+                : `Aggiungi ${meta.name} ai preferiti`
+            }
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition active:scale-95 ${
               isFavorite
                 ? 'border-amber-300 bg-amber-50 text-amber-500 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-400'
-                : 'border-stone-200 bg-stone-50 text-stone-400 hover:text-stone-600 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-500'
+                : 'border-slate-200 bg-slate-50 text-slate-400 hover:text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-500'
             }`}
           >
             <Star className={`h-4 w-4 ${isFavorite ? 'fill-current' : ''}`} />
           </button>
         </div>
 
-        {/* Status & meal window */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-semibold ${statusPillClasses(liveStatus.kind)}`}
-          >
+        {/* Riga stato live + orari + link rapidi compatti */}
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                liveStatus.kind === 'open'
-                  ? 'animate-pulse bg-emerald-600 dark:bg-emerald-400'
-                  : liveStatus.kind === 'opening_soon'
-                    ? 'bg-amber-600 dark:bg-amber-400'
-                    : liveStatus.kind === 'closed_holiday'
-                      ? 'bg-rose-600 dark:bg-rose-400'
-                      : 'bg-stone-500 dark:bg-stone-400'
-              }`}
-            />
-            {liveStatus.label}
-            {liveStatus.detail ? ` · ${liveStatus.detail}` : ''}
-          </span>
-
-          {mealWindow && (
-            <span className="inline-flex items-center gap-1 text-stone-500 dark:text-stone-400">
-              <Clock className="h-3.5 w-3.5" />
-              {selectedMeal === 'pranzo' ? 'Pranzo' : 'Cena'} {mealWindow.open}–{mealWindow.close}
+              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold ${statusPillClasses(liveStatus.kind)}`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  liveStatus.kind === 'open'
+                    ? 'animate-pulse bg-emerald-600 dark:bg-emerald-400'
+                    : liveStatus.kind === 'opening_soon'
+                      ? 'bg-amber-500 dark:bg-amber-400'
+                      : liveStatus.kind === 'closed_holiday' ||
+                          liveStatus.kind === 'closed_today'
+                        ? 'bg-red-600 dark:bg-red-400'
+                        : 'bg-slate-500 dark:bg-slate-400'
+                }`}
+              />
+              {liveStatus.label}
+              {liveStatus.detail ? ` · ${liveStatus.detail}` : ''}
             </span>
-          )}
+
+            {mealWindow && (
+              <span className="inline-flex items-center gap-1 font-medium text-slate-500 dark:text-slate-400">
+                <Clock className="h-3 w-3 text-blue-600 dark:text-blue-400" />
+                {mealWindow.open}–{mealWindow.close}
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <a
+              href={meta.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 font-semibold text-blue-600 hover:underline dark:text-blue-400"
+            >
+              <MapPin className="h-3 w-3" /> Maps
+            </a>
+            {meta.sourceUrl ? (
+              <a
+                href={meta.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 font-semibold text-slate-500 hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400"
+              >
+                <ExternalLink className="h-3 w-3" /> Sito
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenVivendaCycle}
+                className="inline-flex items-center gap-0.5 font-semibold text-amber-600 hover:underline dark:text-amber-400"
+              >
+                <CalendarRange className="h-3 w-3" /> Ciclo
+              </button>
+            )}
+            {weekMenu.notes && (
+              <button
+                type="button"
+                onClick={() => setShowNotes((prev) => !prev)}
+                aria-label="Note mensa"
+                className="inline-flex items-center gap-0.5 font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400"
+              >
+                <Info className="h-3 w-3" />
+              </button>
+            )}
+          </div>
         </div>
 
+        {showNotes && weekMenu.notes && (
+          <p className="mt-2 rounded-xl bg-slate-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-slate-600 dark:bg-slate-800/70 dark:text-slate-300">
+            {weekMenu.notes}
+          </p>
+        )}
+
         {weekMenu.warning && (
-          <p className="mt-2 flex items-center gap-1.5 rounded-xl bg-amber-50 px-2.5 py-1.5 text-[11px] font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
-            <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+          <p className="mt-1.5 flex items-center gap-1 rounded-lg bg-amber-50 px-2 py-1 text-[10px] font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
+            <AlertTriangle className="h-3 w-3 shrink-0" />
             <span>Dati in cache: {weekMenu.warning}</span>
           </p>
         )}
       </div>
 
-      {/* Menu Body */}
-      <div className="px-4 py-3.5 sm:px-5">
+      {/* Corpo del menù compatto */}
+      <div className="px-3.5 py-2.5">
         {!day || !mealMenu ? (
-          <p className="py-2 text-sm text-stone-500 dark:text-stone-400">
-            Mensa chiusa per {selectedMeal} in questo giorno.
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-red-50/80 px-3 py-2.5 text-xs font-semibold text-red-800 dark:bg-red-950/35 dark:text-red-200">
+            <span>Mensa chiusa per {selectedMeal} in questo giorno.</span>
+            {canSwitchToLunch && (
+              <button
+                type="button"
+                onClick={() => onSwitchMeal?.('pranzo')}
+                className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs"
+              >
+                <Sun className="h-3 w-3 text-amber-300" /> Vai a Pranzo
+              </button>
+            )}
+          </div>
         ) : !mealMenu.available ? (
-          <div className="rounded-2xl bg-rose-50/70 px-3.5 py-3 text-sm font-medium text-rose-800 dark:bg-rose-950/30 dark:text-rose-200">
+          <div className="rounded-xl bg-red-50/80 px-3 py-2.5 text-xs font-semibold text-red-800 dark:bg-red-950/35 dark:text-red-200">
             {mealMenu.closedReason || 'Mensa chiusa'}
           </div>
         ) : totalVisibleDishes === 0 ? (
-          <p className="py-2 text-sm text-stone-500 dark:text-stone-400">
+          <p className="py-2 text-xs text-slate-500 dark:text-slate-400">
             Nessun piatto corrisponde ai filtri attivi in questo turno.
           </p>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             {visibleCourses.map((group) => {
               const filtered = filterDishes(group.dishes);
               if (filtered.length === 0) return null;
 
               return (
                 <div key={group.category}>
-                  <h4 className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-stone-400 dark:text-stone-500">
+                  <h4 className="mb-1 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${COURSE_DOT_COLORS[group.category]}`}
+                    />
                     {group.label}
                   </h4>
-                  <ul className="divide-y divide-stone-100 dark:divide-stone-800/70">
+                  <ul className="divide-y divide-slate-100 dark:divide-slate-800/70">
                     {filtered.map((dish, idx) => {
                       const matchedAllergens = dish.allergens.filter((code) =>
                         excludedAllergens.includes(code),
@@ -255,103 +334,101 @@ export function CanteenCard({
                                 onOpenDish(dish);
                               }
                             }}
-                            className={`-mx-2 flex cursor-pointer flex-col gap-1.5 rounded-xl px-2 py-2 transition hover:bg-stone-50 active:bg-stone-100 dark:hover:bg-stone-800/50 ${
+                            className={`-mx-1.5 flex cursor-pointer items-start justify-between gap-2 rounded-lg px-1.5 py-1.5 transition hover:bg-slate-50 active:bg-slate-100 dark:hover:bg-slate-800/50 ${
                               hasExcluded ? 'opacity-70' : ''
                             }`}
                           >
-                            <div className="flex items-start justify-between gap-2">
-                              <div className="min-w-0 flex-1">
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  {dish.vivendaCode && (
-                                    <span
-                                      title={VIVENDA_CODE_LABELS[dish.vivendaCode] ?? dish.vivendaCode}
-                                      className="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-stone-100 px-1.5 text-[10px] font-extrabold text-stone-700 dark:bg-stone-800 dark:text-stone-300"
-                                    >
-                                      {dish.vivendaCode}
-                                    </span>
-                                  )}
-                                  <span
-                                    className={`text-[14px] font-semibold leading-snug ${
-                                      hasExcluded
-                                        ? 'text-stone-500 line-through decoration-rose-400/70 dark:text-stone-400'
-                                        : 'text-stone-800 dark:text-stone-100'
-                                    }`}
-                                  >
-                                    {dish.name}
-                                  </span>
-                                </div>
-                              </div>
-
-                              {dish.kcal && (
-                                <span className="shrink-0 rounded-lg bg-stone-100 px-1.5 py-0.5 text-[11px] font-semibold text-stone-500 dark:bg-stone-800 dark:text-stone-400">
-                                  {dish.kcal} kcal
-                                </span>
-                              )}
-                            </div>
-
-                            {(dish.tags.length > 0 || dish.allergens.length > 0 || hasExcluded) && (
+                            <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-1">
-                                {hasExcluded && (
-                                  <span className="inline-flex items-center gap-1 rounded-md bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-800 dark:bg-rose-950/60 dark:text-rose-300">
-                                    <AlertTriangle className="h-3 w-3" />
-                                    {matchedAllergens
-                                      .map((c) => ALLERGENS[c]?.short ?? c)
-                                      .join(', ')}
+                                {dish.vivendaCode && (
+                                  <span
+                                    title={
+                                      VIVENDA_CODE_LABELS[dish.vivendaCode] ?? dish.vivendaCode
+                                    }
+                                    className="inline-flex h-4 min-w-4 items-center justify-center rounded bg-blue-50 px-1 text-[9px] font-extrabold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300"
+                                  >
+                                    {dish.vivendaCode}
                                   </span>
                                 )}
+                                <span
+                                  className={`text-[13px] font-semibold leading-snug ${
+                                    hasExcluded
+                                      ? 'text-slate-400 line-through decoration-red-500'
+                                      : 'text-slate-800 dark:text-slate-100'
+                                  }`}
+                                >
+                                  {dish.name}
+                                </span>
+
                                 {dish.tags.includes('vegano') && (
-                                  <span className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                  <span className="rounded bg-emerald-100 px-1 py-0.2 text-[9px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                                     Vegano
                                   </span>
                                 )}
                                 {dish.tags.includes('vegetariano') &&
                                   !dish.tags.includes('vegano') && (
-                                    <span className="rounded-md bg-green-100 px-1.5 py-0.5 text-[10px] font-bold text-green-800 dark:bg-green-950/60 dark:text-green-300">
+                                    <span className="rounded bg-green-100 px-1 py-0.2 text-[9px] font-bold text-green-800 dark:bg-green-950/60 dark:text-green-300">
                                       Veg
                                     </span>
                                   )}
                                 {dish.tags.includes('regionale') && (
-                                  <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-                                    Regionale
+                                  <span className="rounded bg-amber-100 px-1 py-0.2 text-[9px] font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                    Reg
                                   </span>
                                 )}
                                 {dish.tags.includes('bio') && (
-                                  <span className="rounded-md bg-lime-100 px-1.5 py-0.5 text-[10px] font-bold text-lime-800 dark:bg-lime-950/60 dark:text-lime-300">
+                                  <span className="rounded bg-emerald-50 px-1 py-0.2 text-[9px] font-bold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
                                     BIO
                                   </span>
                                 )}
                                 {dish.tags.includes('surgelato') && (
                                   <span
                                     title="Può contenere prodotti surgelati"
-                                    className="inline-flex items-center gap-0.5 rounded-md bg-sky-100 px-1.5 py-0.5 text-[10px] font-semibold text-sky-800 dark:bg-sky-950/60 dark:text-sky-300"
+                                    className="inline-flex items-center rounded bg-blue-50 px-1 py-0.2 text-[9px] font-bold text-blue-700 dark:bg-blue-950/50 dark:text-blue-300"
                                   >
                                     <Snowflake className="h-2.5 w-2.5" />*
                                   </span>
                                 )}
-                                {dish.allergens.length > 0 && (
-                                  <div className="ml-auto flex flex-wrap gap-1">
-                                    {dish.allergens.map((code) => (
-                                      <button
-                                        key={code}
-                                        type="button"
-                                        title={ALLERGENS[code]?.name ?? `Allergene ${code}`}
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          onOpenAllergen(code);
-                                        }}
-                                        className={`h-5 min-w-5 rounded-md px-1 text-[10px] font-bold transition ${
-                                          excludedAllergens.includes(code)
-                                            ? 'bg-rose-600 text-white'
-                                            : 'bg-stone-100 text-stone-500 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-400 dark:hover:bg-stone-700'
-                                        }`}
-                                      >
-                                        {code}
-                                      </button>
-                                    ))}
-                                  </div>
+                                {hasExcluded && (
+                                  <span className="inline-flex items-center gap-0.5 rounded bg-red-100 px-1 py-0.2 text-[9px] font-bold text-red-800 dark:bg-red-950/70 dark:text-red-300">
+                                    <AlertTriangle className="h-2.5 w-2.5" />
+                                    {matchedAllergens
+                                      .map((c) => ALLERGENS[c]?.short ?? c)
+                                      .join(', ')}
+                                  </span>
                                 )}
                               </div>
-                            )}
+                            </div>
+
+                            <div className="flex shrink-0 flex-col items-end gap-1">
+                              {dish.kcal && (
+                                <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500">
+                                  {dish.kcal} kcal
+                                </span>
+                              )}
+                              {dish.allergens.length > 0 && (
+                                <div className="flex max-w-[110px] flex-wrap justify-end gap-0.5">
+                                  {dish.allergens.map((code) => (
+                                    <button
+                                      key={code}
+                                      type="button"
+                                      title={ALLERGENS[code]?.name ?? `Allergene ${code}`}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        onOpenAllergen(code);
+                                      }}
+                                      className={`h-4 min-w-4 rounded px-1 text-[9px] font-bold transition ${
+                                        excludedAllergens.includes(code)
+                                          ? 'bg-red-600 text-white'
+                                          : 'bg-slate-100 text-slate-500 hover:bg-blue-100 hover:text-blue-700 dark:bg-slate-800 dark:text-slate-400'
+                                      }`}
+                                    >
+                                      {code}
+                                    </button>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
                           </div>
                         </li>
                       );
@@ -365,7 +442,7 @@ export function CanteenCard({
               <button
                 type="button"
                 onClick={() => setShowSecondary((prev) => !prev)}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-2xl border border-stone-200 bg-stone-50/80 py-2 text-xs font-semibold text-stone-600 transition hover:bg-stone-100 dark:border-stone-800 dark:bg-stone-900/60 dark:text-stone-300 dark:hover:bg-stone-800"
+                className="inline-flex w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 py-1.5 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300"
               >
                 {showSecondary ? (
                   <>
@@ -373,63 +450,12 @@ export function CanteenCard({
                   </>
                 ) : (
                   <>
-                    Mostra Extra e A scelta ({secondaryCount}) <ChevronDown className="h-3.5 w-3.5" />
+                    Extra e A scelta ({secondaryCount}) <ChevronDown className="h-3.5 w-3.5" />
                   </>
                 )}
               </button>
             )}
           </div>
-        )}
-      </div>
-
-      {/* Footer */}
-      <div className="border-t border-stone-100 bg-stone-50/60 px-4 py-2.5 dark:border-stone-800/80 dark:bg-[#171513] sm:px-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-3">
-            <a
-              href={meta.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-stone-600 hover:text-[#D94E28] dark:text-stone-300 dark:hover:text-[#FF8A65]"
-            >
-              <MapPin className="h-3.5 w-3.5" /> Maps
-            </a>
-            {meta.sourceUrl ? (
-              <a
-                href={meta.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-stone-600 hover:text-[#D94E28] dark:text-stone-300 dark:hover:text-[#FF8A65]"
-              >
-                <ExternalLink className="h-3.5 w-3.5" /> Sito CIMAS
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={onOpenVivendaCycle}
-                className="inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline dark:text-indigo-300"
-              >
-                <CalendarRange className="h-3.5 w-3.5" /> Ciclo 4 sett.
-              </button>
-            )}
-          </div>
-
-          {weekMenu.notes && (
-            <button
-              type="button"
-              onClick={() => setShowNotes((prev) => !prev)}
-              className="inline-flex items-center gap-1 font-medium text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200"
-            >
-              <Info className="h-3.5 w-3.5" />
-              Note
-            </button>
-          )}
-        </div>
-
-        {showNotes && weekMenu.notes && (
-          <p className="mt-2 border-t border-stone-200/70 pt-2 text-[11px] leading-relaxed text-stone-600 dark:border-stone-800 dark:text-stone-400">
-            {weekMenu.notes}
-          </p>
         )}
       </div>
     </article>

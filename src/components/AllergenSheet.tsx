@@ -43,25 +43,25 @@ export function AllergenSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 backdrop-blur-[2px] md:items-center md:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 backdrop-blur-[2px] md:items-center md:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="allergen-sheet-title"
     >
       <div
-        className="flex max-h-[86dvh] w-full max-w-lg flex-col rounded-t-3xl bg-[#FAF8F5] shadow-2xl dark:bg-[#1A1816] md:rounded-3xl"
+        className="flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-3xl bg-[#F8FAFC] shadow-2xl dark:bg-[#0F172A] md:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4 dark:border-stone-800">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">
           <div>
             <h2
               id="allergen-sheet-title"
-              className="text-base font-bold text-stone-900 dark:text-stone-50"
+              className="text-base font-bold text-slate-900 dark:text-slate-50"
             >
               Legenda e Filtro Allergeni (UE 1–14)
             </h2>
-            <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
               Seleziona gli allergeni da segnalare o nascondere nei menù CIMAS
             </p>
           </div>
@@ -69,20 +69,20 @@ export function AllergenSheet({
             type="button"
             onClick={onClose}
             aria-label="Chiudi"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-stone-200/70 text-stone-600 hover:bg-stone-300/70 dark:bg-stone-800 dark:text-stone-300"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-200/80 text-slate-600 hover:bg-slate-300/80 dark:bg-slate-800 dark:text-slate-300"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="border-b border-stone-200/80 bg-white/60 px-5 py-3 dark:border-stone-800/80 dark:bg-[#141210]/60">
+        <div className="border-b border-slate-200 bg-white px-4 py-2.5 dark:border-slate-800 dark:bg-[#111827]">
           <div className="flex items-center justify-between gap-3">
-            <label className="flex cursor-pointer items-center gap-2.5 text-xs font-medium text-stone-700 dark:text-stone-300">
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
               <input
                 type="checkbox"
                 checked={hideIncompatible}
                 onChange={onToggleHideIncompatible}
-                className="h-4 w-4 rounded border-stone-300 accent-[#D94E28]"
+                className="h-4 w-4 rounded border-slate-300 accent-red-600"
               />
               <span>Nascondi i piatti che contengono gli allergeni selezionati</span>
             </label>
@@ -90,21 +90,21 @@ export function AllergenSheet({
               <button
                 type="button"
                 onClick={onClearAllergens}
-                className="shrink-0 text-xs font-semibold text-[#D94E28] hover:underline"
+                className="shrink-0 text-xs font-bold text-red-600 hover:underline dark:text-red-400"
               >
                 Azzera ({excludedAllergens.length})
               </button>
             )}
           </div>
-          <p className="mt-2 flex items-start gap-1.5 text-[11px] text-amber-700 dark:text-amber-300/90">
+          <p className="mt-1.5 flex items-start gap-1.5 text-[11px] text-amber-700 dark:text-amber-300/90">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>
-              Nota: i PDF Vivenda (Roma Tre e Castro Laurenziano) non riportano i codici allergeni per singolo piatto. In mensa chiedi sempre conferma al personale.
+              I PDF Vivenda (Roma Tre e Castro Laurenziano) non riportano i codici allergeni per singolo piatto: chiedi sempre conferma in mensa.
             </span>
           </p>
         </div>
 
-        <div className="flex-1 space-y-2 overflow-y-auto px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+        <div className="flex-1 space-y-1.5 overflow-y-auto px-4 py-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
           {list.map((item) => {
             const selected = excludedAllergens.includes(item.code);
             const highlighted = highlightedCode === item.code;
@@ -113,35 +113,35 @@ export function AllergenSheet({
                 key={item.code}
                 type="button"
                 onClick={() => onToggleAllergen(item.code)}
-                className={`flex w-full items-start gap-3 rounded-2xl border p-3 text-left transition ${
+                className={`flex w-full items-start gap-2.5 rounded-2xl border p-2.5 text-left transition ${
                   selected
-                    ? 'border-[#D94E28] bg-[#D94E28]/8 dark:border-[#FF7852] dark:bg-[#D94E28]/15'
+                    ? 'border-red-500 bg-red-50/90 dark:border-red-600 dark:bg-red-950/35'
                     : highlighted
-                      ? 'border-amber-400 bg-amber-50/90 dark:border-amber-600 dark:bg-amber-950/40'
-                      : 'border-stone-200 bg-white hover:border-stone-300 dark:border-stone-800 dark:bg-[#221F1C] dark:hover:border-stone-700'
+                      ? 'border-amber-400 bg-amber-50 dark:border-amber-600 dark:bg-amber-950/40'
+                      : 'border-slate-200 bg-white hover:border-blue-300 dark:border-slate-800 dark:bg-[#111827]'
                 }`}
               >
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
                     selected
-                      ? 'bg-[#D94E28] text-white'
-                      : 'bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-200'
+                      ? 'bg-red-600 text-white'
+                      : 'bg-blue-50 text-blue-700 dark:bg-slate-800 dark:text-blue-300'
                   }`}
                 >
                   {item.code}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-stone-900 dark:text-stone-100">
+                    <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
                       {item.name}
                     </span>
                     {selected && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#D94E28]/15 px-2 py-0.5 text-[10px] font-bold text-[#C23E1B] dark:text-[#FF8A65]">
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-700 dark:bg-red-950/70 dark:text-red-300">
                         <Check className="h-3 w-3" /> Escluso
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
+                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
                     {item.description}
                   </p>
                 </div>

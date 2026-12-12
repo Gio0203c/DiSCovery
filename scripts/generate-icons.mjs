@@ -7,7 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ICONS_DIR = path.resolve(__dirname, '..', 'public', 'icons');
 mkdirSync(ICONS_DIR, { recursive: true });
 
-// Minimal pure-Node PNG writer (RGBA) with smooth anti-aliased compass/plate DiSCovery logo
+// Generatore pure-Node delle icone PNG della PWA con logo bussola/piatto DiSCovery (Blu/Rosso/Verde/Giallo)
 const crcTable = new Uint32Array(256);
 for (let n = 0; n < 256; n += 1) {
   let c = n;
@@ -80,10 +80,10 @@ function renderIcon(size, rounded = true) {
     for (let x = 0; x < size; x += 1) {
       const idx = (y * size + x) * 4;
       const t = (x + y) / (2 * size);
-      // Warm terracotta gradient (#E55B34 -> #BA3918)
-      const bgR = Math.round(229 * (1 - t) + 186 * t);
-      const bgG = Math.round(91 * (1 - t) + 57 * t);
-      const bgB = Math.round(52 * (1 - t) + 24 * t);
+      // Gradiente blu principale (#2563EB -> #1D4ED8)
+      const bgR = Math.round(37 * (1 - t) + 29 * t);
+      const bgG = Math.round(99 * (1 - t) + 78 * t);
+      const bgB = Math.round(235 * (1 - t) + 216 * t);
 
       let bgAlpha = 1;
       if (rounded) {
@@ -110,41 +110,43 @@ function renderIcon(size, rounded = true) {
       const dy = y + 0.5 - cy;
       const dist = Math.hypot(dx, dy);
 
-      // Cream outer plate (#FAF8F5)
+      // Piatto bianco centrale (#FFFFFF)
       const plateR = size * 0.305;
       if (dist < plateR + 1.5) {
         const a = Math.max(0, Math.min(1, plateR + 0.5 - dist));
-        blend(rgba, idx, 250, 248, 245, a * bgAlpha);
+        blend(rgba, idx, 255, 255, 255, a * bgAlpha);
       }
 
-      // Inner terracotta ring
+      // Anello giallo caldo (#F59E0B)
       const ringInner = size * 0.21;
       const ringOuter = size * 0.238;
       if (dist >= ringInner - 1.5 && dist <= ringOuter + 1.5) {
         const aIn = Math.max(0, Math.min(1, dist - (ringInner - 0.5)));
         const aOut = Math.max(0, Math.min(1, ringOuter + 0.5 - dist));
         const a = Math.min(aIn, aOut);
-        blend(rgba, idx, 229, 91, 52, a * 0.85 * bgAlpha);
+        blend(rgba, idx, 245, 158, 11, a * 0.9 * bgAlpha);
       }
 
-      // Compass / fork-diamond needle
+      // Ago bussola bicolore (verde/blu in alto, rosso in basso)
       const nx = Math.abs(dx) / (size * 0.082);
       const ny = Math.abs(dy) / (size * 0.235);
       const diamondDist = nx + ny;
       if (diamondDist < 1.06) {
         const a = Math.max(0, Math.min(1, (1 - diamondDist) * size * 0.08));
-        if (dy < 0) {
-          blend(rgba, idx, 217, 78, 40, a * bgAlpha);
+        if (dy < 0 && dx < 0) {
+          blend(rgba, idx, 22, 163, 74, a * bgAlpha);
+        } else if (dy < 0) {
+          blend(rgba, idx, 37, 99, 235, a * bgAlpha);
         } else {
-          blend(rgba, idx, 148, 52, 26, a * bgAlpha);
+          blend(rgba, idx, 220, 38, 38, a * bgAlpha);
         }
       }
 
-      // Center dark stone hub (#1C1917)
+      // Centro scuro (#0F172A)
       const hubR = size * 0.045;
       if (dist < hubR + 1.5) {
         const a = Math.max(0, Math.min(1, hubR + 0.5 - dist));
-        blend(rgba, idx, 28, 25, 23, a * bgAlpha);
+        blend(rgba, idx, 15, 23, 42, a * bgAlpha);
       }
     }
   }
