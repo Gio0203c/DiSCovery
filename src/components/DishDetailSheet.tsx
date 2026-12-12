@@ -22,7 +22,7 @@ import {
 import { ALLERGENS, CANTEEN_BY_ID, COURSE_LABELS } from '../lib/canteens';
 import { normalizeDishKey } from '../lib/dish-db';
 import { buildGoogleRecipeUrl, buildYouTubeRecipeUrl } from '../lib/recipes';
-import { formatShortItalianDate } from '../lib/time';
+import { formatShortItalianDateWithYear } from '../lib/time';
 import type { CanteenId, DieteticSheet, Dish, DishRecord } from '../lib/types';
 
 interface DishDetailSheetProps {
@@ -388,7 +388,7 @@ export function DishDetailSheet({
                     </span>
                     <p className="font-bold text-slate-800 dark:text-slate-100">
                       {record.firstSeen.includes('-')
-                        ? formatShortItalianDate(record.firstSeen)
+                        ? formatShortItalianDateWithYear(record.firstSeen)
                         : record.firstSeen}
                     </p>
                   </div>
@@ -398,7 +398,7 @@ export function DishDetailSheet({
                     </span>
                     <p className="font-bold text-slate-800 dark:text-slate-100">
                       {record.lastSeen.includes('-')
-                        ? formatShortItalianDate(record.lastSeen)
+                        ? formatShortItalianDateWithYear(record.lastSeen)
                         : record.lastSeen}
                     </p>
                   </div>
@@ -453,7 +453,7 @@ export function DishDetailSheet({
                       >
                         <span className="inline-flex items-center gap-1.5 font-medium text-slate-800 dark:text-slate-200">
                           <Calendar className="h-3 w-3 text-slate-400" />
-                          {formatShortItalianDate(occ.date)} ·{' '}
+                          {formatShortItalianDateWithYear(occ.date)} ·{' '}
                           {occ.meal === 'pranzo' ? 'Pranzo' : 'Cena'}
                         </span>
                         <span className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400">

@@ -161,6 +161,12 @@ export function formatShortItalianDate(isoDate: string): string {
   return `${d} ${ITALIAN_MONTHS_SHORT[m - 1] ?? ''}`.trim();
 }
 
+/** Formatta una data ISO in forma breve italiana includendo l'anno (es. `12 dic 2026`). */
+export function formatShortItalianDateWithYear(isoDate: string): string {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  return `${d} ${ITALIAN_MONTHS_SHORT[m - 1] ?? ''} ${y}`.trim();
+}
+
 /** Formatta una data ISO per esteso in italiano (es. `Sabato 12 Dicembre 2026`). */
 export function formatLongItalianDate(isoDate: string): string {
   const [y, m, d] = isoDate.split('-').map(Number);

@@ -3,7 +3,12 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CANTEEN_BY_ID } from '../src/lib/canteens';
 import { parseCimasHtml } from '../src/lib/cimas-parser';
-import { getCanteenLiveStatus, getDefaultMealForRomeTime, getRomeNowParts } from '../src/lib/time';
+import {
+  formatShortItalianDateWithYear,
+  getCanteenLiveStatus,
+  getDefaultMealForRomeTime,
+  getRomeNowParts,
+} from '../src/lib/time';
 import type { VivendaConfig, VivendaDataset } from '../src/lib/types';
 import { buildVivendaCanteenWeekMenu } from '../src/lib/vivenda';
 
@@ -66,5 +71,10 @@ describe('Rome timezone & live canteen status', () => {
     // Domenica 13 dicembre -> chiusa
     const sunday = getRomeNowParts(new Date('2026-12-13T12:00:00Z'));
     expect(getCanteenLiveStatus(deLollis, sunday).kind).toBe('closed_today');
+  });
+
+  it("formatta correttamente le date brevi italiane includendo l'anno", () => {
+    expect(formatShortItalianDateWithYear('2026-12-12')).toBe('12 dic 2026');
+    expect(formatShortItalianDateWithYear('2027-01-05')).toBe('5 gen 2027');
   });
 });
