@@ -56,39 +56,39 @@ const COURSE_STYLES: Record<
   primi: {
     icon: Soup,
     podClass: 'course-pod-blue bg-blue-50/85 dark:bg-blue-950/35',
-    headerClass: 'text-blue-700 dark:text-blue-300',
-    countClass: 'bg-blue-600/12 text-blue-700 dark:bg-blue-400/20 dark:text-blue-200',
+    headerClass: 'text-blue-800 dark:text-blue-300',
+    countClass: 'bg-blue-600/20 text-blue-800 dark:bg-blue-400/20 dark:text-blue-200',
   },
   secondi: {
     icon: Utensils,
     podClass: 'course-pod-red bg-rose-50/85 dark:bg-rose-950/30',
-    headerClass: 'text-red-700 dark:text-red-300',
-    countClass: 'bg-red-600/12 text-red-700 dark:bg-red-400/20 dark:text-red-200',
+    headerClass: 'text-rose-800 dark:text-red-300',
+    countClass: 'bg-rose-600/20 text-rose-800 dark:bg-red-400/20 dark:text-red-200',
   },
   contorni: {
     icon: Salad,
     podClass: 'course-pod-green bg-emerald-50/85 dark:bg-emerald-950/30',
-    headerClass: 'text-emerald-700 dark:text-emerald-300',
+    headerClass: 'text-emerald-800 dark:text-emerald-300',
     countClass:
-      'bg-emerald-600/12 text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-200',
+      'bg-emerald-600/20 text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-200',
   },
   pizza: {
     icon: Pizza,
     podClass: 'course-pod-amber bg-amber-50/90 dark:bg-amber-950/30',
-    headerClass: 'text-amber-800 dark:text-amber-300',
-    countClass: 'bg-amber-600/15 text-amber-800 dark:bg-amber-400/20 dark:text-amber-200',
+    headerClass: 'text-amber-900 dark:text-amber-300',
+    countClass: 'bg-amber-600/22 text-amber-900 dark:bg-amber-400/20 dark:text-amber-200',
   },
   extra: {
     icon: Coffee,
     podClass: 'course-pod-amber bg-amber-50/90 dark:bg-amber-950/30',
-    headerClass: 'text-amber-800 dark:text-amber-300',
-    countClass: 'bg-amber-600/15 text-amber-800 dark:bg-amber-400/20 dark:text-amber-200',
+    headerClass: 'text-amber-900 dark:text-amber-300',
+    countClass: 'bg-amber-600/22 text-amber-900 dark:bg-amber-400/20 dark:text-amber-200',
   },
   a_scelta: {
     icon: Apple,
     podClass: 'course-pod-blue bg-blue-50/85 dark:bg-blue-950/35',
-    headerClass: 'text-blue-700 dark:text-blue-300',
-    countClass: 'bg-blue-600/12 text-blue-700 dark:bg-blue-400/20 dark:text-blue-200',
+    headerClass: 'text-blue-800 dark:text-blue-300',
+    countClass: 'bg-blue-600/20 text-blue-800 dark:bg-blue-400/20 dark:text-blue-200',
   },
 };
 

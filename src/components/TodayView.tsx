@@ -330,7 +330,7 @@ export function TodayView({
           onClick={() => onSelectMeal('pranzo')}
           className={`inline-flex items-center justify-center gap-2 rounded-xl py-2 text-sm font-extrabold transition ${
             selectedMeal === 'pranzo'
-              ? 'bg-white/95 text-slate-900 shadow-xs dark:bg-slate-800/95 dark:text-white'
+              ? 'bg-amber-50 text-amber-950 ring-1 ring-amber-300/80 shadow-xs dark:bg-slate-800/95 dark:text-white dark:ring-0'
               : 'text-slate-500 dark:text-slate-400'
           }`}
         >
@@ -352,7 +352,7 @@ export function TodayView({
           onClick={() => onSelectMeal('cena')}
           className={`inline-flex items-center justify-center gap-2 rounded-xl py-2 text-sm font-extrabold transition ${
             selectedMeal === 'cena'
-              ? 'bg-white/95 text-slate-900 shadow-xs dark:bg-slate-800/95 dark:text-white'
+              ? 'bg-blue-50 text-blue-950 ring-1 ring-blue-300/80 shadow-xs dark:bg-slate-800/95 dark:text-white dark:ring-0'
               : 'text-slate-500 dark:text-slate-400'
           }`}
         >
@@ -371,7 +371,7 @@ export function TodayView({
       </div>
 
       {/* Riga 3: Chip filtri rapidi con distinzione netta tra Vegetariano e Vegano */}
-      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-0.5">
+      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto px-0.5 py-0.5">
         <button
           type="button"
           onClick={() => setOnlyFavorites((p) => !p)}
@@ -379,7 +379,7 @@ export function TodayView({
           className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
             onlyFavorites
               ? 'border-amber-400 bg-amber-100/90 text-amber-900 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200'
-              : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+              : 'glass-control border-slate-200 bg-white text-slate-700 ring-1 ring-amber-300/60 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300 dark:ring-0'
           }`}
         >
           <Star className={`h-3.5 w-3.5 text-amber-500 ${onlyFavorites ? 'fill-current' : ''}`} />
@@ -392,7 +392,7 @@ export function TodayView({
           className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
             onlyOpenNow
               ? 'border-emerald-500 bg-emerald-100/90 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
-              : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+              : 'glass-control border-slate-200 bg-white text-slate-700 ring-1 ring-emerald-300/60 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300 dark:ring-0'
           }`}
         >
           <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -405,7 +405,7 @@ export function TodayView({
           className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
             dietFilter === 'vegetariano'
               ? 'border-lime-500 bg-lime-100 text-lime-950 dark:border-lime-600 dark:bg-lime-950/70 dark:text-lime-200'
-              : 'glass-control border-lime-200/80 bg-white text-slate-700 dark:border-lime-900/50 dark:bg-[#111827] dark:text-slate-200'
+              : 'glass-control border-lime-300 bg-white text-lime-900 ring-1 ring-lime-400/70 dark:border-lime-900/50 dark:bg-[#111827] dark:text-slate-200 dark:ring-0'
           }`}
         >
           <Leaf className="h-3.5 w-3.5 text-lime-600 dark:text-lime-400" />
@@ -418,7 +418,7 @@ export function TodayView({
           className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-extrabold transition ${
             dietFilter === 'vegano'
               ? 'border-teal-600 bg-teal-600 text-white shadow-2xs dark:border-teal-400 dark:bg-teal-500 dark:text-slate-950'
-              : 'glass-control border-teal-200/80 bg-white text-teal-800 dark:border-teal-900/50 dark:bg-[#111827] dark:text-teal-300'
+              : 'glass-control border-teal-300 bg-white text-teal-800 ring-1 ring-teal-400/70 dark:border-teal-900/50 dark:bg-[#111827] dark:text-teal-300 dark:ring-0'
           }`}
         >
           <Sprout
@@ -438,7 +438,7 @@ export function TodayView({
           className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
             excludedAllergens.length > 0
               ? 'border-red-400 bg-red-100/90 text-red-900 dark:border-red-700 dark:bg-red-950/60 dark:text-red-200'
-              : 'glass-control border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
+              : 'glass-control border-slate-200 bg-white text-slate-700 ring-1 ring-red-300/60 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300 dark:ring-0'
           }`}
         >
           <ShieldAlert className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
