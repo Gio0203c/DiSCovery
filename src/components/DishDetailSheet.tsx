@@ -1,12 +1,25 @@
 /**
- * Scheda di dettaglio del singolo piatto: mostra tag dietetici, calorie, allergeni cliccabili
- * e le statistiche ricavate dal database storico (`dishes-db.json`), tra cui frequenza per mensa
- * ed elenco delle ultime apparizioni.
+ * Scheda di dettaglio del singolo piatto: mostra tag dietetici, calorie, collegamento rapido
+ * alla ricerca della ricetta online, allergeni cliccabili e disponibilità nelle mense.
  */
 
 import { useEffect } from 'react';
-import { Calendar, Flame, History, MapPin, Snowflake, Sprout, Tag, X } from 'lucide-react';
+import {
+  Calendar,
+  ChefHat,
+  ExternalLink,
+  Flame,
+  History,
+  MapPin,
+  PlayCircle,
+  Search,
+  Snowflake,
+  Sprout,
+  Tag,
+  X,
+} from 'lucide-react';
 import { ALLERGENS, CANTEEN_BY_ID, COURSE_LABELS } from '../lib/canteens';
+import { buildGoogleRecipeUrl, buildYouTubeRecipeUrl } from '../lib/recipes';
 import { formatShortItalianDate } from '../lib/time';
 import type { CanteenId, Dish, DishRecord } from '../lib/types';
 
@@ -136,6 +149,38 @@ export function DishDetailSheet({
             </div>
           )}
 
+          {/* Come si prepara? Collegamenti diretti a ricetta scritta e video */}
+          <div className="glass-card rounded-2xl border border-blue-200/80 bg-blue-50/70 p-3 dark:border-blue-900/60 dark:bg-blue-950/30">
+            <h3 className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+              <ChefHat className="h-3.5 w-3.5" /> Come si prepara?
+            </h3>
+            <p className="mt-1 text-xs leading-snug text-slate-600 dark:text-slate-300">
+              Vuoi rifarlo a casa? Cerca ingredienti e preparazione:
+            </p>
+            <div className="mt-2.5 grid grid-cols-2 gap-2">
+              <a
+                href={buildGoogleRecipeUrl(title)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-active-blue inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-3 py-2 text-xs font-bold text-white shadow-2xs transition hover:bg-blue-700"
+              >
+                <Search className="h-3.5 w-3.5" />
+                <span>Cerca ricetta</span>
+                <ExternalLink className="h-3 w-3 opacity-80" />
+              </a>
+              <a
+                href={buildYouTubeRecipeUrl(title)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-white/90 px-3 py-2 text-xs font-bold text-red-600 shadow-2xs transition hover:bg-red-50 dark:border-red-900/60 dark:bg-slate-900/80 dark:text-red-400"
+              >
+                <PlayCircle className="h-3.5 w-3.5" />
+                <span>Video YouTube</span>
+                <ExternalLink className="h-3 w-3 opacity-75" />
+              </a>
+            </div>
+          </div>
+
           {/* Allergeni */}
           <div className="glass-card rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-[#111827]">
             <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -167,12 +212,12 @@ export function DishDetailSheet({
             )}
           </div>
 
-          {/* Statistiche DB storico */}
+          {/* Disponibilità e presenze nelle mense */}
           {record && (
             <div className="glass-card space-y-2.5 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-[#111827]">
               <div className="flex items-center justify-between">
                 <h3 className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  <History className="h-3.5 w-3.5 text-blue-600" /> Storico nel Database
+                  <History className="h-3.5 w-3.5 text-blue-600" /> Dove esce in mensa
                 </h3>
                 <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-bold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
                   {record.totalCount > 0
@@ -185,7 +230,7 @@ export function DishDetailSheet({
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60">
                     <span className="text-[10px] text-slate-500 dark:text-slate-400">
-                      Prima volta vista
+                      Prima volta
                     </span>
                     <p className="font-bold text-slate-800 dark:text-slate-100">
                       {record.firstSeen.includes('-')
@@ -195,7 +240,7 @@ export function DishDetailSheet({
                   </div>
                   <div className="rounded-xl bg-slate-50 p-2 dark:bg-slate-800/60">
                     <span className="text-[10px] text-slate-500 dark:text-slate-400">
-                      Ultima apparizione
+                      Ultima volta
                     </span>
                     <p className="font-bold text-slate-800 dark:text-slate-100">
                       {record.lastSeen.includes('-')
@@ -244,7 +289,7 @@ export function DishDetailSheet({
               {record.recentDates.length > 0 && (
                 <div className="pt-0.5">
                   <p className="mb-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                    Ultime uscite registrate
+                    Ultime date in menù
                   </p>
                   <div className="max-h-36 space-y-1 overflow-y-auto pr-1">
                     {record.recentDates.map((occ, idx) => (

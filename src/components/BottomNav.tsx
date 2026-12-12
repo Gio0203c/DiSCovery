@@ -6,7 +6,7 @@
  */
 
 import { useRef, useState } from 'react';
-import { CalendarRange, Database, Search, UtensilsCrossed } from 'lucide-react';
+import { BookOpen, CalendarRange, Search, UtensilsCrossed } from 'lucide-react';
 
 export type AppTab = 'today' | 'search' | 'history' | 'vivenda';
 
@@ -19,7 +19,7 @@ interface NavItem {
 const ITEMS: NavItem[] = [
   { id: 'today', label: 'Menù', icon: UtensilsCrossed },
   { id: 'search', label: 'Cerca', icon: Search },
-  { id: 'history', label: 'Storico DB', icon: Database },
+  { id: 'history', label: 'Ricettario', icon: BookOpen },
   { id: 'vivenda', label: 'Vivenda', icon: CalendarRange },
 ];
 

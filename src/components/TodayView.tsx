@@ -13,6 +13,7 @@ import {
   Clock,
   LayoutGrid,
   Moon,
+  Quote,
   ShieldAlert,
   Smartphone,
   Sprout,
@@ -232,6 +233,22 @@ export function TodayView({
 
   return (
     <div className="space-y-3">
+      {/* Citazione Severance leggibile in apertura della vista principale */}
+      <figure className="glass-control flex items-start gap-3 rounded-2xl border border-slate-200/80 bg-white/85 px-4 py-2.5 dark:border-slate-800/80 dark:bg-[#111827]/85">
+        <Quote className="mt-0.5 h-4 w-4 shrink-0 text-blue-500 dark:text-blue-400" aria-hidden="true" />
+        <div className="min-w-0 flex-1">
+          <blockquote className="text-[15px] font-medium italic leading-snug text-slate-800 dark:text-slate-100">
+            &ldquo;Hey, kids! What&apos;s for dinner?&rdquo;
+          </blockquote>
+          <figcaption className="mt-1 flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <span>— Irving B.</span>
+            <span className="rounded-md bg-blue-100/80 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+              Severance
+            </span>
+          </figcaption>
+        </div>
+      </figure>
+
       {weeksIndex && weeksIndex.weeks.length > 1 && (
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-bold text-slate-500 dark:text-slate-400">

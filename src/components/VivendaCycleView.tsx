@@ -1,7 +1,8 @@
 /**
  * Vista "Vivenda" ultra-compatta a schermata singola su smartphone:
- * banner settimana attiva + orari compatti + selettore settimane I–IV +
- * selettore giorni Lun–Ven con swipe orizzontale e icona Info `(i)` sui piatti.
+ * spiega la rotazione a 4 settimane di Castro Laurenziano e Roma Tre,
+ * mostra le date reali della settimana selezionata e consente di esplorare
+ * i 5 giorni con swipe orizzontale.
  */
 
 import { useMemo, useRef, useState } from 'react';
@@ -33,10 +34,15 @@ export function VivendaCycleView({
     return getVivendaWeekNumber(romeNow.isoDate, vivendaCycle.config);
   }, [vivendaCycle, romeNow.isoDate]);
 
-  const nextMondayIso = useMemo(() => {
-    const thisMonday = getMondayOfDate(romeNow.isoDate);
-    return addDaysToIso(thisMonday, 7);
-  }, [romeNow.isoDate]);
+  const thisMondayIso = useMemo(
+    () => getMondayOfDate(romeNow.isoDate),
+    [romeNow.isoDate],
+  );
+
+  const nextMondayIso = useMemo(
+    () => addDaysToIso(thisMondayIso, 7),
+    [thisMondayIso],
+  );
 
   const nextWeekNumber = useMemo(() => {
     if (!vivendaCycle) return 3;
@@ -52,6 +58,9 @@ export function VivendaCycleView({
   const programmaticScrollUntilRef = useRef<number>(0);
 
   const activeWeekNum = selectedWeek ?? currentWeekNumber;
+  const selectedWeekOffset = (activeWeekNum - currentWeekNumber + 4) % 4;
+  const selectedMondayIso = addDaysToIso(thisMondayIso, selectedWeekOffset * 7);
+  const selectedFridayIso = addDaysToIso(selectedMondayIso, 4);
 
   if (!vivendaCycle) {
     return (
@@ -100,43 +109,48 @@ export function VivendaCycleView({
 
   return (
     <div className="space-y-3">
-      {/* Banner rotazione live */}
-      <div className="glass-active-blue flex items-center justify-between gap-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-3 text-white shadow-xs">
-        <div className="min-w-0">
-          <p className="inline-flex items-center gap-1.5 text-sm font-extrabold">
-            <CalendarRange className="h-4 w-4" />
-            Vivenda · Settimana {currentWeekNumber}/4
-          </p>
-          <p className="mt-0.5 text-xs text-blue-100">
-            Da lun {formatShortItalianDate(nextMondayIso)}: <strong className="text-amber-300">Sett. {nextWeekNumber}</strong>
-          </p>
+      {/* Scheda esplicativa del ciclo a 4 settimane con sedi e orari */}
+      <div className="glass-active-blue rounded-3xl bg-gradient-to-r from-blue-600 to-blue-700 p-4 text-white shadow-xs">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="inline-flex items-center gap-2 text-base font-extrabold tracking-tight">
+            <CalendarRange className="h-4.5 w-4.5 text-amber-300" aria-hidden="true" />
+            <span>Menù a rotazione Vivenda</span>
+          </h2>
+          <span className="shrink-0 rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-extrabold">
+            Sett. {currentWeekNumber}/4 ora
+          </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 text-[11px] font-bold">
+        <p className="mt-1.5 text-xs leading-relaxed text-blue-100">
+          Le mense <strong className="text-white">Castro Laurenziano</strong> e{' '}
+          <strong className="text-white">Roma Tre</strong> condividono un menù fisso che ruota ogni
+          4 settimane (Lun–Ven, solo pranzo). Da lun {formatShortItalianDate(nextMondayIso)} si passa
+          alla <strong className="text-amber-300">Sett. {nextWeekNumber}</strong>.
+        </p>
+
+        <div className="mt-3 grid grid-cols-2 gap-2">
           {VIVENDA_CANTEENS.map((c) => (
             <a
               key={c.id}
               href={c.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              title={`${c.name} · ${c.defaultHoursSummary}`}
-              className="inline-flex items-center gap-1 rounded-xl bg-white/15 px-2.5 py-1.5 text-white hover:bg-white/25"
+              title={`Apri ${c.name} su Google Maps`}
+              className="flex min-w-0 flex-col justify-between rounded-2xl bg-white/15 px-3 py-2 text-white transition hover:bg-white/25"
             >
-              <MapPin className="h-3.5 w-3.5 text-amber-300" />
-              <span>{c.shortName}</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-amber-300" aria-hidden="true" />
+                <span className="truncate">{c.shortName}</span>
+              </span>
+              <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-blue-100">
+                <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>
+                  {c.defaultSchedule[1]?.pranzo?.open}–{c.defaultSchedule[1]?.pranzo?.close}
+                </span>
+              </span>
             </a>
           ))}
         </div>
-      </div>
-
-      {/* Orari compatti su una riga */}
-      <div className="flex items-center justify-between px-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-        {VIVENDA_CANTEENS.map((c) => (
-          <span key={c.id} className="inline-flex items-center gap-1">
-            <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-            {c.shortName}: {c.defaultSchedule[1]?.pranzo?.open}–{c.defaultSchedule[1]?.pranzo?.close}
-          </span>
-        ))}
       </div>
 
       {/* Selettore settimane I..IV */}
@@ -167,6 +181,30 @@ export function VivendaCycleView({
             </button>
           );
         })}
+      </div>
+
+      {/* Fascia date dinamiche per la settimana selezionata */}
+      <div className="glass-control flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-2 text-xs dark:border-slate-800 dark:bg-[#111827]">
+        <span className="inline-flex items-center gap-1.5 font-bold text-slate-700 dark:text-slate-200">
+          <span
+            className={`h-2 w-2 rounded-full ${
+              selectedWeekOffset === 0
+                ? 'bg-emerald-500'
+                : selectedWeekOffset === 1
+                  ? 'bg-amber-500'
+                  : 'bg-blue-500'
+            }`}
+          />
+          {selectedWeekOffset === 0
+            ? 'Settimana in corso'
+            : selectedWeekOffset === 1
+              ? 'Prossima settimana'
+              : `Tra ${selectedWeekOffset} settimane`}
+        </span>
+        <span className="font-semibold text-slate-500 dark:text-slate-400">
+          Lun {formatShortItalianDate(selectedMondayIso)} – Ven{' '}
+          {formatShortItalianDate(selectedFridayIso)}
+        </span>
       </div>
 
       {/* Selettore compatto Lun–Ven sincronizzato con swipe su mobile */}
@@ -310,7 +348,10 @@ export function VivendaCycleView({
       {/* Legenda */}
       <div className="glass-control flex items-start gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
-        <p>{vivendaCycle.dataset.note}</p>
+        <p>
+          {vivendaCycle.dataset.note} Tocca qualsiasi piatto per vedere i dettagli e cercare subito
+          la ricetta.
+        </p>
       </div>
     </div>
   );

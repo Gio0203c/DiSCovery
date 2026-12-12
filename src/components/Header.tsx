@@ -38,26 +38,18 @@ export function Header({
           <div className="glass-active-blue flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-xs shadow-blue-600/20">
             <Compass className="h-5 w-5" aria-hidden="true" />
           </div>
-          <div className="min-w-0">
-            <div className="flex items-baseline gap-2">
-              <h1 className="text-lg font-extrabold leading-none tracking-tight text-slate-900 dark:text-slate-50">
-                DiSCovery
-              </h1>
-              <span className="rounded-full bg-blue-100/90 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:bg-blue-950/80 dark:text-blue-300">
-                Roma
+          <div className="flex min-w-0 items-baseline gap-2">
+            <h1 className="text-lg font-extrabold leading-none tracking-tight text-slate-900 dark:text-slate-50">
+              DiSCovery
+            </h1>
+            <span className="rounded-full bg-blue-100/90 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:bg-blue-950/80 dark:text-blue-300">
+              Roma
+            </span>
+            {generatedAt && (
+              <span className="hidden text-xs font-medium text-slate-400 sm:inline">
+                · Agg. {formatRelativeSyncTime(generatedAt)}
               </span>
-              {generatedAt && (
-                <span className="hidden text-xs font-medium text-slate-400 sm:inline">
-                  · Agg. {formatRelativeSyncTime(generatedAt)}
-                </span>
-              )}
-            </div>
-            <p className="mt-0.5 text-[11px] leading-tight text-slate-500 dark:text-slate-400">
-              <span className="italic">&ldquo;Hey, kids! What&apos;s for dinner?&rdquo;</span>{' '}
-              <span className="not-italic font-medium text-slate-400 dark:text-slate-500">
-                — Irving B., Severance
-              </span>
-            </p>
+            )}
           </div>
         </div>
 

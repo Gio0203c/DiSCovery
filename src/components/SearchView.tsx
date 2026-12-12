@@ -5,7 +5,7 @@
  */
 
 import { useMemo, useState } from 'react';
-import { ArrowRight, Database, MapPin, Search, Sprout, X } from 'lucide-react';
+import { ArrowRight, BookOpen, MapPin, Search, Sprout, X } from 'lucide-react';
 import { CANTEENS, CANTEEN_BY_ID, COURSE_LABELS } from '../lib/canteens';
 import { formatShortItalianDate } from '../lib/time';
 import type {
@@ -180,8 +180,8 @@ export function SearchView({
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
-            <Database className="h-4 w-4" />
-            Storico DB
+            <BookOpen className="h-4 w-4" />
+            Nel Ricettario
           </button>
         </div>
 
@@ -259,7 +259,7 @@ export function SearchView({
                 onClick={() => setScope('db')}
                 className="font-bold text-blue-600 underline dark:text-blue-400"
               >
-                Storico DB
+                Ricettario
               </button>
               !
             </div>
@@ -321,7 +321,7 @@ export function SearchView({
       ) : (
         <div className="space-y-2">
           <p className="px-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-            {dbMatches.length} {dbMatches.length === 1 ? 'piatto' : 'piatti'} nello storico
+            {dbMatches.length} {dbMatches.length === 1 ? 'piatto' : 'piatti'} nel ricettario
           </p>
 
           {dbMatches.map((record) => (
