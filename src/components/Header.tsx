@@ -36,9 +36,9 @@ export function Header({
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-2.5 px-4 py-2.5">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <img
-            src="./favicon.svg"
+            src="./favicon.svg?v=2"
             alt="DiSCovery"
-            className="h-9 w-9 shrink-0 rounded-xl shadow-xs ring-1 ring-black/10 dark:ring-white/15"
+            className="h-9 w-9 shrink-0 overflow-hidden rounded-xl shadow-xs ring-1 ring-black/10 dark:ring-white/15"
           />
           <div className="flex min-w-0 items-baseline gap-2">
             <h1 className="text-lg font-extrabold leading-none tracking-tight text-slate-900 dark:text-slate-50">

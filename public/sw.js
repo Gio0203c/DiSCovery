@@ -6,7 +6,7 @@
  * - Strategia cache-first sui bundle immutabili `/assets/` e `/icons/`.
  */
 
-const CACHE_NAME = 'discovery-v4';
+const CACHE_NAME = 'discovery-v5';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -14,6 +14,8 @@ const PRECACHE_URLS = [
   './favicon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-maskable-192.png',
+  './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './data/menus-current.json',
   './data/dishes-db.json',

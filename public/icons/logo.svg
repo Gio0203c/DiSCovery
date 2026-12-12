@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="DiSCovery App Icon">
-  <!-- Sfondo pieno (rimuovi questa riga per la versione trasparente / Android Adaptive Foreground) -->
+  <!-- Sfondo pieno 1024x1024 senza angoli trasparenti per evitare bordi bianchi sui launcher -->
   <rect id="background" width="1024" height="1024" fill="#00223B"/>
 
-  <g id="monogram" transform="translate(-445.95, -186.72) scale(0.936)">
+  <g id="monogram" transform="translate(-571.33, -298.22) scale(1.08)">
     <!-- Arco esterno blu (struttura della D) -->
     <path id="d-blue" fill="#0070BA" d="
       M 686 394
