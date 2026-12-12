@@ -1,6 +1,6 @@
 /**
  * Hook condiviso per gestire la posizione dell'utente (GPS o punto scelto manualmente
- * sulla mappa) e calcolare le distanze reali a piedi verso tutte le 6 mense DiSCo.
+ * sulla mappa) e calcolare le distanze reali a piedi verso tutte le 8 mense a Roma.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';

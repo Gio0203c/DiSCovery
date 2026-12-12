@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:08:06.010Z",
+  "generatedAt": "2026-12-12T10:42:46.100Z",
   "weekId": "2026-W50",
   "mondayDate": "2026-12-07",
   "sundayDate": "2026-12-13",
@@ -3880,6 +3880,1438 @@
                       "kcal": 250,
                       "isGeneric": false,
                       "raw": "Patate al forno (250kcal)"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "sourceStatus": "live"
+    },
+    "citta-metropolitana": {
+      "canteenId": "citta-metropolitana",
+      "provider": "cimas",
+      "weekLabel": "Settimana dal 07 Dicembre 2026 al 10 Dicembre 2026",
+      "hoursText": "Siamo aperti dal lunedì al giovedì · Dalle 12:30 alle 15:30",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "12:30",
+            "close": "15:30"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "12:30",
+            "close": "15:30"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "12:30",
+            "close": "15:30"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "12:30",
+            "close": "15:30"
+          }
+        }
+      },
+      "notes": "Ogni giorno saranno disponibili: • Pasta/Riso in bianco o al pomodoro come primo • Piatti freddi a base di formaggi/prosciutto/salmone/uova come secondi • Verdura al vapore e crudites di verdure stagionali come contorni • Frutta o macedonia/yogurt alla frutta o bianco o bianco magro/dessert o dolce (crostata, ciambellone, etc…) 3 volte a settimana E saranno presenti anche i seguenti menù: • MENU GRILL (secondo di carne o pesce alla griglia + contorno di verdure + frutta/yogurt/dessert) • MENU INSALATONA (insalatona piatto unico + frutta/yogurt/dessert) • MENU HAMBURGER (panino con hamburger + patate fritte + frutta/yogurt/dessert) • MENU PIADINA (piadina farcita + patate fritte + frutta/yogurt/dessert) • MENU PIZZA (trancio di pizza + patate fritte + frutta/yogurt/dessert)",
+      "days": [
+        {
+          "date": "2026-12-07",
+          "dayOfWeek": 1,
+          "dayName": "Lunedì",
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "Chiuso per Festività",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "dayOfWeek": 2,
+          "dayName": "Martedì",
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "Chiuso per Festività",
+              "courses": []
+            }
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Gricia",
+                      "normalizedKey": "gricia",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Gricia 1-10-13-6-7-3"
+                    },
+                    {
+                      "name": "Lasagna ai carciofi",
+                      "normalizedKey": "lasagna ai carciofi",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10
+                      ],
+                      "isGeneric": false,
+                      "raw": "Lasagna ai carciofi * 7-3-9-1-10-6"
+                    },
+                    {
+                      "name": "Pasta e patate",
+                      "normalizedKey": "pasta e patate",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta e patate 1-10-13-6"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Scaloppine di pollo all'arancia",
+                      "normalizedKey": "scaloppine di pollo all'arancia",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Scaloppine di pollo all'arancia"
+                    },
+                    {
+                      "name": "Pizza margherita",
+                      "normalizedKey": "pizza margherita",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pizza margherita 1-7"
+                    },
+                    {
+                      "name": "Filetto di ombrina in crosta di patate",
+                      "normalizedKey": "filetto di ombrina in crosta di patate",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [
+                        2,
+                        4,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Filetto di ombrina * in crosta di patate 2-4-14"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Patate sabbiose",
+                      "normalizedKey": "patate sabbiose",
+                      "tags": [],
+                      "allergens": [
+                        1
+                      ],
+                      "isGeneric": false,
+                      "raw": "Patate sabbiose 1"
+                    },
+                    {
+                      "name": "Spinaci al gratin",
+                      "normalizedKey": "spinaci al gratin",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [
+                        3,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Spinaci * al gratin 3-7"
+                    },
+                    {
+                      "name": "Misto di legumi in umido",
+                      "normalizedKey": "misto di legumi in umido",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Misto di legumi in umido 1-10-13-6-9-11"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "dayOfWeek": 4,
+          "dayName": "Giovedì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Gnocchi al ragù",
+                      "normalizedKey": "gnocchi al ragu",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Gnocchi al ragù 1-6-10-7-3-9-12"
+                    },
+                    {
+                      "name": "Pasta e fagioli con frutti di mare",
+                      "normalizedKey": "pasta e fagioli con frutti di mare",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [
+                        1,
+                        2,
+                        4,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta e fagioli con frutti di mare * 1-10-13-6-9-11-2-4-14"
+                    },
+                    {
+                      "name": "Pasta alla puttanesca",
+                      "normalizedKey": "pasta alla puttanesca",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        4,
+                        6,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta alla puttanesca 1-10-13-6-4"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Saltimbocca alla romana",
+                      "normalizedKey": "saltimbocca alla romana",
+                      "tags": [],
+                      "allergens": [
+                        7,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Saltimbocca alla romana 7-12"
+                    },
+                    {
+                      "name": "Polpettone di vitello in salsa bruna",
+                      "normalizedKey": "polpettone di vitello in salsa bruna",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Polpettone di vitello in salsa bruna 9-12-1"
+                    },
+                    {
+                      "name": "Burger di verdure",
+                      "normalizedKey": "burger di verdure",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        10
+                      ],
+                      "isGeneric": false,
+                      "raw": "Burger di verdure * 1-6-10"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Verza saltata",
+                      "normalizedKey": "verza saltata",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Verza saltata"
+                    },
+                    {
+                      "name": "Zucca al forno",
+                      "normalizedKey": "zucca al forno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Zucca al forno"
+                    },
+                    {
+                      "name": "Cannellini ad insalata",
+                      "normalizedKey": "cannellini ad insalata",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Cannellini ad insalata 1-10-13-6-9-11"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "sourceStatus": "live"
+    },
+    "coni": {
+      "canteenId": "coni",
+      "provider": "cimas",
+      "weekLabel": "Settimana dal 07 Dicembre 2026 al 13 Dicembre 2026",
+      "hoursText": "Lun–Dom Pranzo e Cena (orari indicativi 12:00–14:30 · 19:00–21:00)",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "14:30"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "14:30"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "14:30"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "14:30"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "14:30"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "6": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "14:30"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "7": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "14:30"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        }
+      },
+      "notes": "Mensa interna del Centro di Preparazione Olimpica \"Giulio Onesti\": accesso regolamentato per atleti, tecnici, ospiti e personale autorizzato; gli orari seguono i raduni federali.",
+      "days": [
+        {
+          "date": "2026-12-07",
+          "dayOfWeek": 1,
+          "dayName": "Lunedì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Orzotto con verdure",
+                      "normalizedKey": "orzotto con verdure",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Orzotto con verdure 1-9-7-3"
+                    },
+                    {
+                      "name": "Pasta al ragù",
+                      "normalizedKey": "pasta al ragu",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta al ragù 1-12-9"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Uova affogate al pomodoro",
+                      "normalizedKey": "uova affogate al pomodoro",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Uova affogate al pomodoro 1-3-9-12"
+                    },
+                    {
+                      "name": "Fettine di maiale al rosmarino",
+                      "normalizedKey": "fettine di maiale al rosmarino",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Fettine di maiale al rosmarino"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Orecchiette con broccoli",
+                      "normalizedKey": "orecchiette con broccoli",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Orecchiette con broccoli 1-7"
+                    },
+                    {
+                      "name": "Arancini al forno",
+                      "normalizedKey": "arancini al forno",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Arancini al forno 1-3-7-6-8-9-12-10-11"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Fesa di tacchino",
+                      "normalizedKey": "fesa di tacchino",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Fesa di tacchino 1-3-7-9-12"
+                    },
+                    {
+                      "name": "Insalata spagnola (Fagioli, Mais, Tonno, Pomodoro e Odori)",
+                      "normalizedKey": "insalata spagnola fagioli mais tonno pomodoro e odori",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        4,
+                        8,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Insalata spagnola (Fagioli, Mais, Tonno, Pomodoro e Odori) 1-3-4-8-9"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-08",
+          "dayOfWeek": 2,
+          "dayName": "Martedì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta al salmone",
+                      "normalizedKey": "pasta al salmone",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        4,
+                        7,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta al salmone 1-4-7-12"
+                    },
+                    {
+                      "name": "Pasta di farro al pesto senza aglio",
+                      "normalizedKey": "pasta di farro al pesto senza aglio",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        8,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta di farro al pesto senza aglio 1-8-9-12"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Sogliola al vapore",
+                      "normalizedKey": "sogliola al vapore",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        4,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Sogliola al vapore 4-12-9-1"
+                    },
+                    {
+                      "name": "Saltimbocca di pollo",
+                      "normalizedKey": "saltimbocca di pollo",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        4,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Saltimbocca di pollo 1-9-12-4-7"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Ravioli di carne",
+                      "normalizedKey": "ravioli di carne",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        8,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Ravioli di carne 1-3-7-8-9-12"
+                    },
+                    {
+                      "name": "Pasta con ragù di verdure",
+                      "normalizedKey": "pasta con ragu di verdure",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        4,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta con ragù di verdure 1-4-7-3"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Tortino di alici",
+                      "normalizedKey": "tortino di alici",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Tortino di alici 1-3-7-9-12"
+                    },
+                    {
+                      "name": "Cotoletta di manzo panata al forno",
+                      "normalizedKey": "cotoletta di manzo panata al forno",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Cotoletta di manzo panata al forno 1-3-7-9-12"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-09",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta radicchio e prosciutto cotto",
+                      "normalizedKey": "pasta radicchio e prosciutto cotto",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        4,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta radicchio e prosciutto cotto 1-9-7-4"
+                    },
+                    {
+                      "name": "Riso al ragù di carni bianche",
+                      "normalizedKey": "riso al ragu di carni bianche",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Riso al ragù di carni bianche 1-12-9-7"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Salmone al forno",
+                      "normalizedKey": "salmone al forno",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        4,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Salmone al forno 4-12-9-1"
+                    },
+                    {
+                      "name": "Carpaccio di manzo con rucola e grana",
+                      "normalizedKey": "carpaccio di manzo con rucola e grana",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Carpaccio di manzo con rucola e grana 7-1"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Rigatoni integrali con sugo di melanzane",
+                      "normalizedKey": "rigatoni integrali con sugo di melanzane",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Rigatoni integrali con sugo di melanzane 1-9"
+                    },
+                    {
+                      "name": "Vellutata di verdura con crostini e legumi",
+                      "normalizedKey": "vellutata di verdura con crostini e legumi",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        8,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Vellutata di verdura con crostini e legumi 1-9-7-3-8"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Petto di pollo agli agrumi",
+                      "normalizedKey": "petto di pollo agli agrumi",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Petto di pollo agli agrumi 1-3-9-7-12"
+                    },
+                    {
+                      "name": "Roast-beef",
+                      "normalizedKey": "roast beef",
+                      "tags": [],
+                      "allergens": [
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Roast-beef 9-12"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-10",
+          "dayOfWeek": 4,
+          "dayName": "Giovedì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Gnocchi di patate e funghi",
+                      "normalizedKey": "gnocchi di patate e funghi",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Gnocchi di patate e funghi 1-3-7-9-12"
+                    },
+                    {
+                      "name": "Pasta con pachino",
+                      "normalizedKey": "pasta con pachino",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta con pachino 1-9"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Frittata di carciofi",
+                      "normalizedKey": "frittata di carciofi",
+                      "tags": [],
+                      "allergens": [
+                        3,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Frittata di carciofi 3-7"
+                    },
+                    {
+                      "name": "Straccetti con rucola",
+                      "normalizedKey": "straccetti con rucola",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Straccetti con rucola 1-9-12-3"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Farro e lenticchie",
+                      "normalizedKey": "farro e lenticchie",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Farro e lenticchie 1-9-3-7"
+                    },
+                    {
+                      "name": "Gnocchi alla sorrentina",
+                      "normalizedKey": "gnocchi alla sorrentina",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        8,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Gnocchi alla sorrentina 1-3-7-8-9-12"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Cotoletta di vitello al forno",
+                      "normalizedKey": "cotoletta di vitello al forno",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Cotoletta di vitello al forno 1-3-7-9-12"
+                    },
+                    {
+                      "name": "Saltimbocca alla romana",
+                      "normalizedKey": "saltimbocca alla romana",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Saltimbocca alla romana 1-3-7-9-12"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-11",
+          "dayOfWeek": 5,
+          "dayName": "Venerdì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Riso alla pescatora",
+                      "normalizedKey": "riso alla pescatora",
+                      "tags": [],
+                      "allergens": [
+                        2,
+                        4,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Riso alla pescatora 2-4-7-9-12"
+                    },
+                    {
+                      "name": "Pasta alle Olive",
+                      "normalizedKey": "pasta alle olive",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta alle Olive 1-9"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Sogliola al forno",
+                      "normalizedKey": "sogliola al forno",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        4,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Sogliola al forno 4-9-12-1"
+                    },
+                    {
+                      "name": "Bocconcini di vitella al vino e verdura",
+                      "normalizedKey": "bocconcini di vitella al vino e verdura",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Bocconcini di vitella al vino e verdura 1-3-7-9-12"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pastina in brodo",
+                      "normalizedKey": "pastina in brodo",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pastina in brodo 1-9"
+                    },
+                    {
+                      "name": "Pasta al pesto siciliano",
+                      "normalizedKey": "pasta al pesto siciliano",
+                      "tags": [],
+                      "allergens": [
+                        8,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta al pesto siciliano 8-9-12"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Merluzzo Gratinato",
+                      "normalizedKey": "merluzzo gratinato",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Merluzzo Gratinato"
+                    },
+                    {
+                      "name": "Lombata di maiale",
+                      "normalizedKey": "lombata di maiale",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Lombata di maiale"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-12",
+          "dayOfWeek": 6,
+          "dayName": "Sabato",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pomodori ripieni",
+                      "normalizedKey": "pomodori ripieni",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        4,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pomodori ripieni 1-4-9-12"
+                    },
+                    {
+                      "name": "Maltagliati e ceci",
+                      "normalizedKey": "maltagliati e ceci",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Maltagliati e ceci 1-3-7-9"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Coniglio in porchetta",
+                      "normalizedKey": "coniglio in porchetta",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Coniglio in porchetta 1-9-12"
+                    },
+                    {
+                      "name": "Involtini con formaggio e spinaci",
+                      "normalizedKey": "involtini con formaggio e spinaci",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Involtini con formaggio e spinaci 1-9-12-7"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Zuppa di fagioli neri con pasta",
+                      "normalizedKey": "zuppa di fagioli neri con pasta",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Zuppa di fagioli neri con pasta 1-9-7"
+                    },
+                    {
+                      "name": "Tranci di pizza margherita",
+                      "normalizedKey": "tranci di pizza margherita",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3
+                      ],
+                      "isGeneric": false,
+                      "raw": "Tranci di pizza margherita 1-3"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Arrosto di tacchino",
+                      "normalizedKey": "arrosto di tacchino",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        5,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Arrosto di tacchino 1-7-5-9-12"
+                    },
+                    {
+                      "name": "Bocconcini di manzo",
+                      "normalizedKey": "bocconcini di manzo",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Bocconcini di manzo 1-3-7-9-12"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-13",
+          "dayOfWeek": 7,
+          "dayName": "Domenica",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta all'amatriciana",
+                      "normalizedKey": "pasta all'amatriciana",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta all'amatriciana 1-12-7"
+                    },
+                    {
+                      "name": "Risotto ai 4 formaggi",
+                      "normalizedKey": "risotto ai 4 formaggi",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7,
+                        8,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Risotto ai 4 formaggi 1-7-8-12"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Pollo al forno",
+                      "normalizedKey": "pollo al forno",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pollo al forno 12-1"
+                    },
+                    {
+                      "name": "Arista di maiale al latte",
+                      "normalizedKey": "arista di maiale al latte",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Arista di maiale al latte 1-9-7-12"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Minestra di zucca, patate e orzo",
+                      "normalizedKey": "minestra di zucca patate e orzo",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Minestra di zucca, patate e orzo 1-3-9"
+                    },
+                    {
+                      "name": "Fettuccine saltate con salvia",
+                      "normalizedKey": "fettuccine saltate con salvia",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Fettuccine saltate con salvia 1-3-7-9"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Sofficini alle verdure",
+                      "normalizedKey": "sofficini alle verdure",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Sofficini alle verdure 1-3-6-7-13"
+                    },
+                    {
+                      "name": "Cotoletta di soia al forno",
+                      "normalizedKey": "cotoletta di soia al forno",
+                      "tags": [],
+                      "allergens": [
+                        6,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Cotoletta di soia al forno 6-9"
                     }
                   ]
                 }

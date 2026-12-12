@@ -236,14 +236,6 @@ export function getCanteenLiveStatus(
   canteenMenu: CanteenWeekMenu,
   nowParts: RomeNowParts,
 ): CanteenLiveStatus {
-  if (nowParts.dayOfWeek === 7) {
-    return {
-      kind: 'closed_today',
-      label: 'Chiusa oggi',
-      detail: 'Domenica',
-    };
-  }
-
   const todayDay: DayMenu | undefined = canteenMenu.days.find(
     (d) => d.date === nowParts.isoDate,
   );
@@ -281,7 +273,12 @@ export function getCanteenLiveStatus(
     return {
       kind: 'closed_today',
       label: 'Chiusa oggi',
-      detail: nowParts.dayOfWeek === 6 ? 'Sabato non attiva' : 'Nessun turno previsto',
+      detail:
+        nowParts.dayOfWeek === 7
+          ? 'Domenica'
+          : nowParts.dayOfWeek === 6
+            ? 'Sabato non attiva'
+            : 'Nessun turno previsto',
     };
   }
 

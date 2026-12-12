@@ -69,6 +69,11 @@ export function CanteenInfoSheet({
                   CIMAS · Live
                 </span>
               )}
+              {canteen.secondary && (
+                <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-[11px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  Altra sede Roma
+                </span>
+              )}
               {liveStatus && (
                 <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                   {liveStatus.label}

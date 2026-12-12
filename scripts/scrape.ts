@@ -1,6 +1,6 @@
 /**
  * Script di sincronizzazione e archiviazione eseguito sia in locale (`pnpm scrape`)
- * sia automaticamente da GitHub Actions. Scarica le 4 pagine CIMAS in parallelo
+ * sia automaticamente da GitHub Actions. Scarica tutte le pagine CIMAS romane in parallelo
  * (o legge le fixture con `--fixtures`), genera i menù Vivenda, aggiorna l'archivio
  * settimanale e rigenera `data/dishes-db.json` + i file compatti in `public/data/`.
  */
@@ -47,6 +47,8 @@ const FIXTURE_FILES: Record<string, string> = {
   'casal-bertone': 'casal-bertone.html',
   'sette-sale': 'sette-sale.html',
   'foro-italico': 'foro-italico-roma.html',
+  'citta-metropolitana': 'citta-metropolitana-roma.html',
+  coni: 'coni.html',
 };
 
 async function readJson<T>(filePath: string): Promise<T> {
@@ -215,10 +217,11 @@ async function main(): Promise<void> {
     }),
   );
 
-  // Determina il lunedì della settimana target dalle date pubblicate da CIMAS (fallback: lunedì corrente a Roma)
+  // Determina il lunedì della settimana target dalle date pubblicate dalle sedi CIMAS principali
   let mondayDate = getMondayOfDate(romeNow.isoDate);
-  for (const menu of cimasResults.values()) {
-    const firstValidDay = menu.days.find((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date));
+  for (const canteen of CIMAS_CANTEENS) {
+    const menu = cimasResults.get(canteen.id);
+    const firstValidDay = menu?.days.find((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date));
     if (firstValidDay) {
       mondayDate = getMondayOfDate(firstValidDay.date);
       break;

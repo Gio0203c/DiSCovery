@@ -58,6 +58,7 @@ const DAY_LABELS = [
   { dayOfWeek: 4, short: 'Gio' },
   { dayOfWeek: 5, short: 'Ven' },
   { dayOfWeek: 6, short: 'Sab' },
+  { dayOfWeek: 7, short: 'Dom' },
 ];
 
 interface TodayViewProps {
@@ -229,12 +230,18 @@ export function TodayView({
         return true;
       })
       .sort((a, b) => {
-        if (a.mealAvailable !== b.mealAvailable) return a.mealAvailable ? -1 : 1;
         if (sortByNearest && userPos) {
+          if (a.mealAvailable !== b.mealAvailable) return a.mealAvailable ? -1 : 1;
           const da = distances[a.meta.id]?.meters ?? Number.POSITIVE_INFINITY;
           const db = distances[b.meta.id]?.meters ?? Number.POSITIVE_INFINITY;
           if (da !== db) return da - db;
+          return 0;
         }
+        // Le mense secondarie restano in fondo al carosello salvo aggiunta ai preferiti
+        const aSec = Boolean(a.meta.secondary) && !a.isFavorite;
+        const bSec = Boolean(b.meta.secondary) && !b.isFavorite;
+        if (aSec !== bSec) return aSec ? 1 : -1;
+        if (a.mealAvailable !== b.mealAvailable) return a.mealAvailable ? -1 : 1;
         if (a.isFavorite !== b.isFavorite) return a.isFavorite ? -1 : 1;
         return 0;
       });
@@ -395,17 +402,17 @@ export function TodayView({
         </div>
       )}
 
-      {isCurrentWeek && romeNow.dayOfWeek === 7 && (
+      {isCurrentWeek && romeNow.dayOfWeek === 7 && selectedDayOfWeek !== 7 && (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
-          Domenica mense chiuse · anteprima settimana {menuPayload.weekId}.
+          Domenica le mense universitarie sono chiuse (attiva solo CONI) · anteprima settimana {menuPayload.weekId}.
         </div>
       )}
 
-      {/* Riga 1: Tutti i 6 giorni Lun–Sab comodi e ben spaziati */}
+      {/* Riga 1: Tutti i 7 giorni Lun–Dom comodi e ben spaziati */}
       <div
         role="tablist"
         aria-label="Giorni della settimana"
-        className="grid grid-cols-6 gap-1.5"
+        className="grid grid-cols-7 gap-1"
       >
         {dayTabs.map((tab) => {
           const active = tab.dayOfWeek === selectedDayOfWeek;

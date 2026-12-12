@@ -1,8 +1,8 @@
 /**
- * Parser HTML per le 4 pagine settimanali di CIMAS Ristorazione (De Lollis, Casal Bertone,
- * Sette Sale, Foro Italico). Gestisce le variazioni reali tra sedi: tag `<strong>`,
- * calorie con formati diversi (`kcal`/`ckal`), allergeni con `/` o `-`, refusi come `59`
- * al posto di `5/9`, giorni festivi chiusi e turni effettivi del sabato.
+ * Parser HTML per le pagine settimanali di CIMAS Ristorazione (sedi di Roma: De Lollis,
+ * Casal Bertone, Sette Sale, Foro Italico, Città Metropolitana, CONI). Gestisce le variazioni
+ * reali tra sedi: tag `<strong>`, apici `<sup>`, marcatore surgelato `*`, calorie con formati
+ * diversi (`kcal`/`ckal`), allergeni con `/` o `-`, refusi come `59`, giorni festivi e turni effettivi.
  */
 
 import * as cheerio from 'cheerio';
@@ -179,6 +179,14 @@ export function parseCimasDishElement($: cheerio.CheerioAPI, liEl: CheerioNode):
     }
   });
 
+  // Inserisce uno spazio prima dei tag `<sup>` foglia (usati su CONI, anche annidati)
+  // così i codici allergeni restano separati dal nome del piatto
+  $clone.find('sup').each((_, supEl) => {
+    if ($(supEl).find('sup').length === 0) {
+      $(supEl).before(' ');
+    }
+  });
+
   let working = cleanSpaces($clone.text());
   if (!working) return null;
 
@@ -198,6 +206,12 @@ export function parseCimasDishElement($: cheerio.CheerioAPI, liEl: CheerioNode):
   // Estrae gli allergeni finali (supporta 1/3/6, 1-3-6, slash finale "/", codice singolo "12")
   const { textWithoutAllergens, allergens } = extractTrailingAllergens(working);
   working = textWithoutAllergens;
+
+  // Rileva il marcatore `*` (prodotto surgelato, es. Città Metropolitana) e ripulisce il nome canonico
+  if (/\*/.test(working)) {
+    tagSet.add('surgelato');
+    working = cleanSpaces(working.replace(/\s*\*\s*/g, ' '));
+  }
 
   // Ripulisce punteggiatura residua o spazi interni alle parentesi
   working = working
@@ -248,8 +262,27 @@ function parseScheduleFromPage(
   days: DayMenu[],
   fallbackSchedule: WeekSchedule,
 ): WeekSchedule {
-  const pranzoWin = parseTimeWindowMatch(hoursText, 'pranzo');
-  const cenaWin = parseTimeWindowMatch(hoursText, 'cena');
+  let pranzoWin = parseTimeWindowMatch(hoursText, 'pranzo');
+  let cenaWin = parseTimeWindowMatch(hoursText, 'cena');
+
+  // Sedi a turno unico (es. Città Metropolitana) indicano solo "Dalle 12:30 alle 15:30" senza parola Pranzo/Cena
+  if (!pranzoWin && !cenaWin) {
+    const genericMatch = hoursText.match(
+      /\bdalle\s+(\d{1,2})[:.](\d{2})\s+alle\s+(\d{1,2})[:.](\d{2})/i,
+    );
+    if (genericMatch) {
+      const openHour = Number(genericMatch[1]);
+      const win: TimeWindow = {
+        open: `${genericMatch[1].padStart(2, '0')}:${genericMatch[2]}`,
+        close: `${genericMatch[3].padStart(2, '0')}:${genericMatch[4]}`,
+      };
+      if (openHour < 17) {
+        pranzoWin = win;
+      } else {
+        cenaWin = win;
+      }
+    }
+  }
 
   if (days.length === 0) return fallbackSchedule;
 
@@ -331,6 +364,78 @@ function parsePane($: cheerio.CheerioAPI, paneEl: CheerioNode): MealMenu {
   };
 }
 
+/**
+ * Estrae orari sintetici ed eventuali note di servizio dal blocco `.orari-mense`.
+ * Sulle pagine compatte mantiene la riga singola; su sedi estese con elenchi puntati
+ * (es. Città Metropolitana) separa gli orari dal testo descrittivo.
+ */
+function extractOrariParts(
+  $: cheerio.CheerioAPI,
+  $orari: ReturnType<cheerio.CheerioAPI>,
+): { rawHoursText: string; hoursText: string; orariNotes?: string } {
+  if ($orari.length === 0) {
+    return { rawHoursText: '', hoursText: '' };
+  }
+
+  const rawHoursText = cleanSpaces($orari.text());
+  if ($orari.find('ul').length === 0 && rawHoursText.length <= 220) {
+    const hoursText = rawHoursText
+      .replace(/\s+Pranzo\s+dalle/i, ' · Pranzo dalle')
+      .replace(/\s+Cena\s+dalle/i, ' · Cena dalle');
+    return { rawHoursText, hoursText };
+  }
+
+  let hoursIndex = -1;
+  let hoursText = '';
+  const childBlocks: Array<{ idx: number; tag: string; text: string }> = [];
+
+  $orari.children().each((idx, child) => {
+    const tag = ('tagName' in child ? child.tagName?.toLowerCase() : '') ?? '';
+    if (tag === 'ul' || tag === 'ol') {
+      const items = $(child)
+        .find('li')
+        .map((_, li) => cleanSpaces($(li).text()))
+        .get()
+        .filter(Boolean);
+      if (items.length > 0) {
+        childBlocks.push({ idx, tag, text: items.map((item) => `• ${item}`).join(' ') });
+      }
+      return;
+    }
+
+    const $clone = $(child).clone();
+    $clone.find('br').replaceWith(' · ');
+    const text = cleanSpaces($clone.text())
+      .replace(/\s*·\s*/g, ' · ')
+      .replace(/^(?:·\s*)+|(?:\s*·)+$/g, '');
+    if (!text) return;
+
+    if (
+      hoursIndex === -1 &&
+      (/\bdalle\s+\d{1,2}[:.]\d{2}/i.test(text) || /\b(?:pranzo|cena)\b/i.test(text))
+    ) {
+      hoursIndex = idx;
+      hoursText = text;
+    }
+    childBlocks.push({ idx, tag, text });
+  });
+
+  if (hoursIndex === -1 && childBlocks.length > 0) {
+    hoursIndex = childBlocks[0].idx;
+    hoursText = childBlocks[0].text;
+  }
+
+  const noteParts = childBlocks
+    .filter((b) => b.idx !== hoursIndex && !/^ci\s+trovi\s+in\b/i.test(b.text))
+    .map((b) => b.text);
+
+  return {
+    rawHoursText,
+    hoursText: hoursText || rawHoursText,
+    orariNotes: noteParts.length > 0 ? noteParts.join(' ') : undefined,
+  };
+}
+
 /** Estrae eventuali note operative dal box `.jumbotron` ignorando la legenda allergeni ripetitiva. */
 function extractNotes(jumbotronText: string, fallbackNotes?: string): string | undefined {
   if (!jumbotronText) return fallbackNotes;
@@ -368,13 +473,13 @@ export function parseCimasHtml(
     }
   });
 
-  const rawHoursText = cleanSpaces($page.find('.orari-mense').first().text());
-  const hoursText = rawHoursText
-    .replace(/\s+Pranzo\s+dalle/i, ' · Pranzo dalle')
-    .replace(/\s+Cena\s+dalle/i, ' · Cena dalle');
+  const { rawHoursText, hoursText, orariNotes } = extractOrariParts(
+    $,
+    $page.find('.orari-mense').first(),
+  );
 
   const jumbotronText = cleanSpaces($page.find('.jumbotron').first().text());
-  const notes = extractNotes(jumbotronText, canteen.defaultNotes);
+  const notes = extractNotes(jumbotronText, orariNotes ?? canteen.defaultNotes);
 
   const days: DayMenu[] = [];
   let inferredMonday: string | null = null;

@@ -1,6 +1,6 @@
 # DiSCovery — Mense DiSCo Lazio Roma
 
-Web App & PWA mobile-first per consultare i menù, gli orari di apertura, le schede nutrizionali ufficiali e il ricettario delle **6 mense universitarie DiSCo Lazio** a Roma.
+Web App & PWA mobile-first per consultare i menù, gli orari di apertura, le schede nutrizionali ufficiali e il ricettario delle **8 mense di Roma** (le **6 mense universitarie DiSCo Lazio** più le 2 sedi romane aggiuntive CIMAS in fondo all'elenco).
 
 > App online (GitHub Pages): **https://gio0203c.github.io/DiSCovery/**
 
@@ -14,14 +14,16 @@ Web App & PWA mobile-first per consultare i menù, gli orari di apertura, le sch
 | **Roma Tre** (Vasca Navale) | Vivenda | Lun–Ven 12:00–15:00 (solo pranzo) | Ciclo 4 settimane + Tabelle PDF |
 | **Sette Sale** | CIMAS | Lun–Ven 12:00–15:00 (solo pranzo) | Live da cimasristorazione.com |
 | **Foro Italico** | CIMAS | Lun–Ven 12:00–15:00 (solo pranzo) | Live da cimasristorazione.com |
+| **Città Metropolitana** *(secondaria)* | CIMAS | Lun–Gio 12:30–15:30 (solo pranzo) | Live da cimasristorazione.com |
+| **CONI · Acqua Acetosa** *(secondaria)* | CIMAS | Lun–Dom Pranzo e Cena (orari federali) | Live da cimasristorazione.com |
 
 *(Per le mense CIMAS, orari e turni effettivi vengono aggiornati dinamicamente dalle rispettive pagine web.)*
 
 ## Funzionalità principali
 
-- **Menù del giorno (`Menù`)**: swipe orizzontale centrato su una mensa alla volta, selettore giorni Lun–Sab, switch **Pranzo / Cena** a tutta larghezza, isole portate colorate, stato live (*Aperta ora / Apre alle ... / Chiusa oggi*), distinzione netta tra **`Veg`** e **`Vegano`**, filtro allergeni UE 1–14, mense preferite, tema **Chiaro / Scuro** e modalità **Liquid Glass (iOS 26)** o **Classico**.
+- **Menù del giorno (`Menù`)**: swipe orizzontale centrato su una mensa alla volta, selettore giorni Lun–Dom, switch **Pranzo / Cena** a tutta larghezza, isole portate colorate, stato live (*Aperta ora / Apre alle ... / Chiusa oggi*), distinzione netta tra **`Veg`** e **`Vegano`**, filtro allergeni UE 1–14, mense preferite, tema **Chiaro / Scuro** e modalità **Liquid Glass (iOS 26)** o **Classico**.
 - **Ricettario & Cerca (`Ricettario`)**: vista unificata con barra di ricerca locale (nessun backend né SQL), switch rapido tra **Settimana** (salto diretto a giorno/turno/mensa) e **Ricettario** completo con link a Google/YouTube, **248 tabelle dietetiche ufficiali di Castro Laurenziano** e archivio delle settimane passate.
-- **Mappa & Vicinanza (`Mappa`)**: mappa interattiva Leaflet di Roma (tema chiaro/scuro automatico) con pin di stato live delle 6 mense, geolocalizzazione manuale lato client (*privacy-first*), calcolo di distanza e minuti a piedi e indicazioni pedonali dirette.
+- **Mappa & Vicinanza (`Mappa`)**: mappa interattiva Leaflet di Roma (tema chiaro/scuro automatico) con pin di stato live delle 8 mense, geolocalizzazione manuale lato client (*privacy-first*), calcolo di distanza e minuti a piedi e indicazioni pedonali dirette.
 - **Ciclo Vivenda (`Vivenda`)**: calcola automaticamente la settimana attiva (`Sett. I–IV` su rotazione di 4 settimane) mostrando le date reali di **Castro Laurenziano** e **Roma Tre**.
 - **PWA installabile e uso Offline**:
   - Salvataggio automatico del pacchetto settimanale e del ricettario in `localStorage` + Service Worker precache (`sw.js`) con supporto offline su iPhone e Android.

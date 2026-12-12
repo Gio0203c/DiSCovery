@@ -39,6 +39,10 @@ describe('Rome timezone & live canteen status', () => {
     readFileSync(path.join(FIXTURES_DIR, 'universita-roma-1.html'), 'utf8'),
     CANTEEN_BY_ID['de-lollis'],
   );
+  const coni = parseCimasHtml(
+    readFileSync(path.join(FIXTURES_DIR, 'coni.html'), 'utf8'),
+    CANTEEN_BY_ID.coni,
+  );
 
   it('rispetta apertura alle 11:45 per Castro Laurenziano vs 12:00 per Roma Tre', () => {
     // 2026-12-09 11:40 CET = 10:40 UTC
@@ -68,9 +72,10 @@ describe('Rome timezone & live canteen status', () => {
     expect(getCanteenLiveStatus(deLollis, satEvening).kind).toBe('closed_now');
     expect(getDefaultMealForRomeTime(satEvening, 6)).toBe('pranzo');
 
-    // Domenica 13 dicembre -> chiusa
-    const sunday = getRomeNowParts(new Date('2026-12-13T12:00:00Z'));
-    expect(getCanteenLiveStatus(deLollis, sunday).kind).toBe('closed_today');
+    // Domenica 13 dicembre 12:30 CET -> De Lollis chiusa, CONI aperta per pranzo
+    const sundayLunch = getRomeNowParts(new Date('2026-12-13T11:30:00Z'));
+    expect(getCanteenLiveStatus(deLollis, sundayLunch).kind).toBe('closed_today');
+    expect(getCanteenLiveStatus(coni, sundayLunch).kind).toBe('open');
   });
 
   it("formatta correttamente le date brevi italiane includendo l'anno", () => {

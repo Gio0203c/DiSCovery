@@ -1,6 +1,6 @@
 /**
  * Vista "Mappa": mappa interattiva di Roma (Leaflet + Esri/OpenStreetMap) con
- * stato live delle 6 mense, geolocalizzazione manuale lato client (privacy-first),
+ * stato live delle 8 mense a Roma, geolocalizzazione manuale lato client (privacy-first),
  * scelta manuale di un punto su mappa e distanze reali pedonali tramite OSRM.
  */
 
@@ -215,6 +215,10 @@ export function MapView({
       if (sortMode === 'nearest' && a.distanceInfo && b.distanceInfo) {
         return a.distanceInfo.meters - b.distanceInfo.meters;
       }
+      // Le sedi secondarie restano in fondo all'elenco di default salvo aggiunta ai preferiti
+      const aSec = Boolean(a.meta.secondary) && !a.isFavorite;
+      const bSec = Boolean(b.meta.secondary) && !b.isFavorite;
+      if (aSec !== bSec) return aSec ? 1 : -1;
       const prioDiff =
         getStatusPriority(a.liveStatus) - getStatusPriority(b.liveStatus);
       if (prioDiff !== 0) return prioDiff;
@@ -306,7 +310,7 @@ export function MapView({
       markersLayerRef.current = markersLayer;
       userLayerRef.current = userLayer;
 
-      // Inquadra subito tutte e 6 le mense dentro il riquadro con margine per le label
+      // Inquadra subito tutte le mense dentro il riquadro con margine per le label
       const initialBounds = L.latLngBounds(
         CANTEENS.map((c) => [c.coords.lat, c.coords.lng] as [number, number]),
       );
