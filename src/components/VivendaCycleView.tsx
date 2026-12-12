@@ -5,7 +5,7 @@
  */
 
 import { useMemo, useRef, useState } from 'react';
-import { CalendarRange, Clock, Info, MapPin, Sprout } from 'lucide-react';
+import { CalendarRange, Clock, Info, MapPin, Salad, Soup, Sprout, Utensils } from 'lucide-react';
 import { VIVENDA_CANTEENS } from '../lib/canteens';
 import { normalizeDishKey } from '../lib/dish-db';
 import {
@@ -204,15 +204,44 @@ export function VivendaCycleView({
         className="snap-carousel no-scrollbar flex items-start overflow-x-auto"
       >
         {weekData.days.map((day) => {
-          const sections: Array<[string, string, VivendaDishSeed[]]> = [
-            ['Primi', 'bg-blue-500', day.primi],
-            ['Secondi', 'bg-red-500', day.secondi],
-            ['Contorni', 'bg-emerald-500', day.contorni],
+          const sections: Array<{
+            label: string;
+            icon: typeof Soup;
+            podClass: string;
+            headerClass: string;
+            countClass: string;
+            list: VivendaDishSeed[];
+          }> = [
+            {
+              label: 'Primi',
+              icon: Soup,
+              podClass: 'course-pod-blue bg-blue-50/85 dark:bg-blue-950/35',
+              headerClass: 'text-blue-700 dark:text-blue-300',
+              countClass: 'bg-blue-600/12 text-blue-700 dark:bg-blue-400/20 dark:text-blue-200',
+              list: day.primi,
+            },
+            {
+              label: 'Secondi',
+              icon: Utensils,
+              podClass: 'course-pod-red bg-rose-50/85 dark:bg-rose-950/30',
+              headerClass: 'text-red-700 dark:text-red-300',
+              countClass: 'bg-red-600/12 text-red-700 dark:bg-red-400/20 dark:text-red-200',
+              list: day.secondi,
+            },
+            {
+              label: 'Contorni',
+              icon: Salad,
+              podClass: 'course-pod-green bg-emerald-50/85 dark:bg-emerald-950/30',
+              headerClass: 'text-emerald-700 dark:text-emerald-300',
+              countClass:
+                'bg-emerald-600/12 text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-200',
+              list: day.contorni,
+            },
           ];
           return (
             <div key={day.dayOfWeek} className="w-full shrink-0 snap-center px-0.5">
               <article className="glass-card rounded-3xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
-                <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
+                <div className="mb-3 flex items-center justify-between px-0.5">
                   <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-50">
                     {day.dayName} · Sett. {['I', 'II', 'III', 'IV'][weekData.weekNumber - 1]}
                   </h3>
@@ -223,39 +252,54 @@ export function VivendaCycleView({
                   )}
                 </div>
 
-                <div className="space-y-3.5">
-                  {sections.map(([label, dotColor, list]) => (
-                    <div key={label}>
-                      <h4 className="mb-1.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        <span className={`h-2 w-2 rounded-full ${dotColor}`} />
-                        {label}
-                      </h4>
-                      <ul className="divide-y divide-slate-100 dark:divide-slate-800/60">
-                        {list.map((seed, idx) => (
-                          <li key={`${label}-${seed.name}-${idx}`}>
-                            <button
-                              type="button"
-                              onClick={() => handleDishClick(seed, day.vegetarianDay)}
-                              className="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-xl px-2 py-2 text-left text-[15px] font-medium leading-snug text-slate-800 transition hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-800/60"
-                            >
-                              <span className="flex min-w-0 flex-1 items-center gap-2">
-                                {seed.code && (
-                                  <span className="inline-flex shrink-0 items-center justify-center rounded-md bg-blue-50 px-1.5 py-0.5 text-[11px] font-extrabold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
-                                    {seed.code}
-                                  </span>
-                                )}
-                                <span>{seed.name}</span>
-                              </span>
-                              <Info
-                                aria-hidden="true"
-                                className="h-4 w-4 shrink-0 text-slate-400"
-                              />
-                            </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
+                <div className="space-y-2.5">
+                  {sections.map((sec) => {
+                    const SectionIcon = sec.icon;
+                    return (
+                      <section
+                        key={sec.label}
+                        className={`course-pod rounded-2xl p-2 ${sec.podClass}`}
+                      >
+                        <div className="mb-1.5 flex items-center justify-between px-1.5">
+                          <h4
+                            className={`inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider ${sec.headerClass}`}
+                          >
+                            <SectionIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                            {sec.label}
+                          </h4>
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${sec.countClass}`}
+                          >
+                            {sec.list.length}
+                          </span>
+                        </div>
+                        <ul className="course-inner-plate space-y-0.5 rounded-xl px-1.5 py-1">
+                          {sec.list.map((seed, idx) => (
+                            <li key={`${sec.label}-${seed.name}-${idx}`}>
+                              <button
+                                type="button"
+                                onClick={() => handleDishClick(seed, day.vegetarianDay)}
+                                className="flex w-full items-center justify-between gap-3 rounded-lg px-2 py-2 text-left text-[15px] font-medium leading-snug text-slate-800 transition hover:bg-slate-100/70 dark:text-slate-100 dark:hover:bg-slate-800/60"
+                              >
+                                <span className="flex min-w-0 flex-1 items-center gap-2">
+                                  {seed.code && (
+                                    <span className="inline-flex shrink-0 items-center justify-center rounded-md bg-blue-100/80 px-1.5 py-0.5 text-[11px] font-extrabold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+                                      {seed.code}
+                                    </span>
+                                  )}
+                                  <span>{seed.name}</span>
+                                </span>
+                                <Info
+                                  aria-hidden="true"
+                                  className="h-4 w-4 shrink-0 text-slate-400"
+                                />
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    );
+                  })}
                 </div>
               </article>
             </div>

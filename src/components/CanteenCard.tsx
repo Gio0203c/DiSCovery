@@ -1,20 +1,26 @@
 /**
- * Card di una singola mensa calibrata per lettura comoda su iPhone 14 Pro Max (`430×932`):
- * - Tipografia leggibile (`15px` sui piatti, `18px` sul nome mensa, `12px` sulle portate)
- * - Niente troncamenti (`truncate`) sui nomi dei piatti né numeretti allergeni invadenti
- * - Pulsanti touch comodi (`h-9 w-9` per Stella / Maps / Info mensa) e `(i)` su ogni piatto.
+ * Card di una singola mensa calibrata per lettura comoda su smartphone:
+ * - Le portate sono raggruppate in "isole morbide" colorate (Blu Primi, Rosso Secondi,
+ *   Verde Contorni, Giallo Pizza/Extra) con un pannello interno luminoso per i piatti,
+ *   così categoria ed elenco risultano subito distinti senza linee dure.
  */
 
 import { useState } from 'react';
 import {
   AlertTriangle,
+  Apple,
   ChevronDown,
   ChevronUp,
+  Coffee,
   Info,
   MapPin,
+  Pizza,
+  Salad,
+  Soup,
   Sprout,
   Star,
   Sun,
+  Utensils,
 } from 'lucide-react';
 import type { CanteenLiveStatus } from '../lib/time';
 import type {
@@ -37,13 +43,52 @@ const VIVENDA_CODE_LABELS: Record<string, string> = {
   NML: 'Normale (bianco o pomodoro)',
 };
 
-const COURSE_DOT_COLORS: Record<CourseCategory, string> = {
-  primi: 'bg-blue-500',
-  secondi: 'bg-red-500',
-  contorni: 'bg-emerald-500',
-  pizza: 'bg-amber-500',
-  extra: 'bg-amber-500',
-  a_scelta: 'bg-blue-400',
+const COURSE_STYLES: Record<
+  CourseCategory,
+  {
+    icon: typeof Soup;
+    podClass: string;
+    headerClass: string;
+    countClass: string;
+  }
+> = {
+  primi: {
+    icon: Soup,
+    podClass: 'course-pod-blue bg-blue-50/85 dark:bg-blue-950/35',
+    headerClass: 'text-blue-700 dark:text-blue-300',
+    countClass: 'bg-blue-600/12 text-blue-700 dark:bg-blue-400/20 dark:text-blue-200',
+  },
+  secondi: {
+    icon: Utensils,
+    podClass: 'course-pod-red bg-rose-50/85 dark:bg-rose-950/30',
+    headerClass: 'text-red-700 dark:text-red-300',
+    countClass: 'bg-red-600/12 text-red-700 dark:bg-red-400/20 dark:text-red-200',
+  },
+  contorni: {
+    icon: Salad,
+    podClass: 'course-pod-green bg-emerald-50/85 dark:bg-emerald-950/30',
+    headerClass: 'text-emerald-700 dark:text-emerald-300',
+    countClass:
+      'bg-emerald-600/12 text-emerald-700 dark:bg-emerald-400/20 dark:text-emerald-200',
+  },
+  pizza: {
+    icon: Pizza,
+    podClass: 'course-pod-amber bg-amber-50/90 dark:bg-amber-950/30',
+    headerClass: 'text-amber-800 dark:text-amber-300',
+    countClass: 'bg-amber-600/15 text-amber-800 dark:bg-amber-400/20 dark:text-amber-200',
+  },
+  extra: {
+    icon: Coffee,
+    podClass: 'course-pod-amber bg-amber-50/90 dark:bg-amber-950/30',
+    headerClass: 'text-amber-800 dark:text-amber-300',
+    countClass: 'bg-amber-600/15 text-amber-800 dark:bg-amber-400/20 dark:text-amber-200',
+  },
+  a_scelta: {
+    icon: Apple,
+    podClass: 'course-pod-blue bg-blue-50/85 dark:bg-blue-950/35',
+    headerClass: 'text-blue-700 dark:text-blue-300',
+    countClass: 'bg-blue-600/12 text-blue-700 dark:bg-blue-400/20 dark:text-blue-200',
+  },
 };
 
 interface CanteenCardProps {
@@ -143,8 +188,8 @@ export function CanteenCard({
 
   return (
     <article className="glass-card overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-[#111827]">
-      {/* Intestazione con titolo leggibile, stato live e bottoni comodi */}
-      <div className="flex items-center justify-between gap-3 border-b border-slate-200/50 px-4 py-3 dark:border-slate-700/40">
+      {/* Intestazione della mensa */}
+      <div className="flex items-center justify-between gap-3 px-4 pb-2.5 pt-3.5">
         <div className="min-w-0 flex-1">
           <h3 className="text-lg font-extrabold leading-tight tracking-tight text-slate-900 dark:text-slate-50">
             {meta.name}
@@ -221,8 +266,8 @@ export function CanteenCard({
         </div>
       </div>
 
-      {/* Corpo portate arioso e leggibile (senza troncamenti o numeretti) */}
-      <div className="px-4 py-3.5">
+      {/* Corpo portate: isole morbide colorate con pannello interno pulito per i piatti */}
+      <div className="px-3.5 pb-3.5 pt-1">
         {weekMenu.warning && (
           <p className="mb-3 flex items-center gap-1.5 rounded-xl bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
             <AlertTriangle className="h-4 w-4 shrink-0" />
@@ -248,24 +293,38 @@ export function CanteenCard({
             {mealMenu.closedReason || 'Mensa chiusa'}
           </div>
         ) : totalVisibleDishes === 0 ? (
-          <p className="py-3 text-sm text-slate-500 dark:text-slate-400">
+          <p className="py-3 text-center text-sm text-slate-500 dark:text-slate-400">
             Nessun piatto corrisponde ai filtri attivi.
           </p>
         ) : (
-          <div className="space-y-3.5">
+          <div className="space-y-2.5">
             {visibleCourses.map((group) => {
               const filtered = filterDishes(group.dishes);
               if (filtered.length === 0) return null;
 
+              const style = COURSE_STYLES[group.category];
+              const CourseIcon = style.icon;
+
               return (
-                <div key={group.category}>
-                  <h4 className="mb-1.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <section
+                  key={group.category}
+                  className={`course-pod rounded-2xl p-2 ${style.podClass}`}
+                >
+                  <div className="mb-1.5 flex items-center justify-between px-1.5">
+                    <h4
+                      className={`inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider ${style.headerClass}`}
+                    >
+                      <CourseIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                      {group.label}
+                    </h4>
                     <span
-                      className={`h-2 w-2 rounded-full ${COURSE_DOT_COLORS[group.category]}`}
-                    />
-                    {group.label}
-                  </h4>
-                  <ul className="divide-y divide-slate-100 dark:divide-slate-800/70">
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${style.countClass}`}
+                    >
+                      {filtered.length}
+                    </span>
+                  </div>
+
+                  <ul className="course-inner-plate space-y-0.5 rounded-xl px-1.5 py-1">
                     {filtered.map((dish, idx) => {
                       const hasExcluded = dish.allergens.some((code) =>
                         excludedAllergens.includes(code),
@@ -278,7 +337,7 @@ export function CanteenCard({
                           <button
                             type="button"
                             onClick={() => onOpenDish(dish)}
-                            className={`-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-slate-50 active:bg-slate-100 dark:hover:bg-slate-800/50 ${
+                            className={`flex w-full items-center justify-between gap-3 rounded-lg px-2 py-2 text-left transition hover:bg-slate-100/70 active:bg-slate-200/70 dark:hover:bg-slate-800/60 ${
                               hasExcluded ? 'opacity-65' : ''
                             }`}
                           >
@@ -288,7 +347,7 @@ export function CanteenCard({
                                   title={
                                     VIVENDA_CODE_LABELS[dish.vivendaCode] ?? dish.vivendaCode
                                   }
-                                  className="inline-flex shrink-0 items-center justify-center rounded-md bg-blue-50 px-1.5 py-0.5 text-[11px] font-extrabold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300"
+                                  className="inline-flex shrink-0 items-center justify-center rounded-md bg-blue-100/80 px-1.5 py-0.5 text-[11px] font-extrabold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300"
                                 >
                                   {dish.vivendaCode}
                                 </span>
@@ -333,7 +392,7 @@ export function CanteenCard({
                       );
                     })}
                   </ul>
-                </div>
+                </section>
               );
             })}
 
