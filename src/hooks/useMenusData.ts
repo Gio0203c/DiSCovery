@@ -1,12 +1,17 @@
 /**
- * Hook centrale per il caricamento dei file statici JSON generati in `public/data/`:
- * - menù della settimana corrente (`menus-current.json`)
- * - catalogo storico dei piatti (`dishes-db.json`)
- * - indice e snapshot lazy delle settimane archiviate (`weeks-index.json`, `weeks/*.json`)
- * - ciclo completo a 4 settimane Vivenda (`vivenda-cycle.json`)
+ * Hook centrale per il caricamento dei file statici JSON generati in `public/data/`
+ * con persistenza automatica in `localStorage` (`offline-cache.ts`) per avviare
+ * subito l'app e consultare i menù della settimana anche senza connessione internet.
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  readCachedWeekSnapshot,
+  readOfflineBundle,
+  writeCachedWeekSnapshot,
+  writeOfflineBundle,
+  type OfflineDataBundle,
+} from '../lib/offline-cache';
 import type {
   CurrentMenusPayload,
   DishDatabase,
@@ -26,6 +31,8 @@ export interface MenusDataState {
   weekLoading: boolean;
   error: string | null;
   isOffline: boolean;
+  cachedSavedAt: string | null;
+  usingCachedFallback: boolean;
   selectWeek: (weekId: string) => Promise<void>;
   refresh: () => Promise<void>;
 }
@@ -46,33 +53,47 @@ async function fetchJson<T>(url: string, revalidate = false): Promise<T> {
   return (await response.json()) as T;
 }
 
-/** Gestisce caricamento iniziale, stato offline/online e cambio settimana dall'archivio. */
+/** Gestisce avvio istantaneo da cache locale, sync online, stato offline e cambio settimana. */
 export function useMenusData(): MenusDataState {
-  const [currentMenus, setCurrentMenus] = useState<CurrentMenusPayload | null>(null);
-  const [dishesDb, setDishesDb] = useState<DishDatabase | null>(null);
-  const [weeksIndex, setWeeksIndex] = useState<WeeksIndex | null>(null);
-  const [vivendaCycle, setVivendaCycle] = useState<VivendaCyclePayload | null>(null);
+  const [initialBundle] = useState<OfflineDataBundle | null>(() => readOfflineBundle());
+
+  const [currentMenus, setCurrentMenus] = useState<CurrentMenusPayload | null>(
+    () => initialBundle?.currentMenus ?? null,
+  );
+  const [dishesDb, setDishesDb] = useState<DishDatabase | null>(
+    () => initialBundle?.dishesDb ?? null,
+  );
+  const [weeksIndex, setWeeksIndex] = useState<WeeksIndex | null>(
+    () => initialBundle?.weeksIndex ?? null,
+  );
+  const [vivendaCycle, setVivendaCycle] = useState<VivendaCyclePayload | null>(
+    () => initialBundle?.vivendaCycle ?? null,
+  );
   const [weekSnapshots, setWeekSnapshots] = useState<Record<string, WeekSnapshot>>({});
-  const [selectedWeekId, setSelectedWeekId] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [selectedWeekId, setSelectedWeekId] = useState<string | null>(
+    () => initialBundle?.currentMenus.weekId ?? null,
+  );
+  const [cachedSavedAt, setCachedSavedAt] = useState<string | null>(
+    () => initialBundle?.savedAt ?? null,
+  );
+  const [usingCachedFallback, setUsingCachedFallback] = useState(false);
+  const [loading, setLoading] = useState(() => !initialBundle);
   const [weekLoading, setWeekLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isOffline, setIsOffline] = useState(
     typeof navigator !== 'undefined' ? !navigator.onLine : false,
   );
 
-  useEffect(() => {
-    const onOnline = () => setIsOffline(false);
-    const onOffline = () => setIsOffline(true);
-    window.addEventListener('online', onOnline);
-    window.addEventListener('offline', onOffline);
-    return () => {
-      window.removeEventListener('online', onOnline);
-      window.removeEventListener('offline', onOffline);
-    };
-  }, []);
+  const hasDataRef = useRef<boolean>(Boolean(initialBundle));
 
   const loadAll = useCallback(async (cacheBust = false) => {
+    if (typeof navigator !== 'undefined' && !navigator.onLine && hasDataRef.current) {
+      setUsingCachedFallback(true);
+      setError(null);
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
     setError(null);
     try {
@@ -88,30 +109,75 @@ export function useMenusData(): MenusDataState {
       setWeeksIndex(index);
       setVivendaCycle(vivenda);
       setSelectedWeekId((prev) => prev ?? menus.weekId);
+      hasDataRef.current = true;
+      setUsingCachedFallback(false);
+
+      const savedAt = writeOfflineBundle({
+        currentMenus: menus,
+        dishesDb: db,
+        weeksIndex: index,
+        vivendaCycle: vivenda,
+      });
+      if (savedAt) {
+        setCachedSavedAt(savedAt);
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Errore nel caricamento dei dati');
+      if (hasDataRef.current) {
+        // Mantiene visibili i dati salvati sul dispositivo senza mostrare errori rossi offline
+        setUsingCachedFallback(true);
+        setError(null);
+      } else {
+        setError(err instanceof Error ? err.message : 'Errore nel caricamento dei dati');
+      }
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
+    const onOnline = () => {
+      setIsOffline(false);
+      void loadAll(true);
+    };
+    const onOffline = () => setIsOffline(true);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, [loadAll]);
+
+  useEffect(() => {
     void loadAll(false);
   }, [loadAll]);
 
-  /** Carica su richiesta lo snapshot di una settimana passata solo la prima volta che viene scelta. */
+  /** Carica lo snapshot di una settimana passata, leggendo prima l'eventuale copia offline. */
   const selectWeek = useCallback(
     async (weekId: string) => {
       setSelectedWeekId(weekId);
       if (currentMenus && weekId === currentMenus.weekId) return;
       if (weekSnapshots[weekId]) return;
 
-      setWeekLoading(true);
+      const cachedSnap = readCachedWeekSnapshot(weekId);
+      if (cachedSnap) {
+        setWeekSnapshots((prev) => ({ ...prev, [weekId]: cachedSnap }));
+        if (typeof navigator !== 'undefined' && !navigator.onLine) {
+          return;
+        }
+      }
+
+      setWeekLoading(!cachedSnap);
       try {
         const snapshot = await fetchJson<WeekSnapshot>(`./data/weeks/${weekId}.json`);
         setWeekSnapshots((prev) => ({ ...prev, [weekId]: snapshot }));
+        writeCachedWeekSnapshot(snapshot);
       } catch (err) {
-        setError(err instanceof Error ? err.message : `Impossibile caricare la settimana ${weekId}`);
+        if (!cachedSnap) {
+          setError(
+            err instanceof Error ? err.message : `Impossibile caricare la settimana ${weekId}`,
+          );
+        }
       } finally {
         setWeekLoading(false);
       }
@@ -158,6 +224,8 @@ export function useMenusData(): MenusDataState {
     weekLoading,
     error,
     isOffline,
+    cachedSavedAt,
+    usingCachedFallback,
     selectWeek,
     refresh,
   };

@@ -5,6 +5,7 @@
  */
 
 import { useEffect, useMemo, useState } from 'react';
+import { WifiOff } from 'lucide-react';
 import { AllergenSheet } from './components/AllergenSheet';
 import { BottomNav, type AppTab } from './components/BottomNav';
 import { CanteenInfoSheet } from './components/CanteenInfoSheet';
@@ -17,7 +18,9 @@ import { VivendaCycleView } from './components/VivendaCycleView';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useMenusData } from './hooks/useMenusData';
 import {
+  formatRelativeSyncTime,
   getDefaultMealForRomeTime,
+  getMondayOfDate,
   getRomeNowParts,
   type CanteenLiveStatus,
 } from './lib/time';
@@ -41,6 +44,8 @@ export function App() {
     weekLoading,
     error,
     isOffline,
+    cachedSavedAt,
+    usingCachedFallback,
     selectWeek,
     refresh,
   } = useMenusData();
@@ -196,7 +201,7 @@ export function App() {
       <div className="relative z-10">
         <Header
           generatedAt={activeWeekMenu?.generatedAt}
-          isOffline={isOffline}
+          isOffline={isOffline || usingCachedFallback}
           loading={loading || weekLoading}
           theme={themePref}
           resolvedDark={resolvedDark}
@@ -215,6 +220,22 @@ export function App() {
               : 'pb-[calc(5rem+env(safe-area-inset-bottom))]'
           }`}
         >
+        {(isOffline || usingCachedFallback) && activeWeekMenu && (
+          <div className="glass-control mb-3 flex items-start gap-2.5 rounded-2xl border border-amber-200/90 bg-amber-50/90 px-3.5 py-2.5 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+            <WifiOff className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+            <div className="min-w-0 leading-snug">
+              <p className="font-bold">Modalità offline · Menù salvati sul dispositivo</p>
+              <p className="mt-0.5 text-[11px] opacity-90">
+                Dati salvati{cachedSavedAt ? ` (${formatRelativeSyncTime(cachedSavedAt)})` : ''}. Si
+                aggiornano in automatico appena torni online.
+                {getMondayOfDate(romeNow.isoDate) > activeWeekMenu.mondayDate
+                  ? ' I menù CIMAS sono della settimana salvata; il ciclo Vivenda continua ad aggiornarsi da solo.'
+                  : ''}
+              </p>
+            </div>
+          </div>
+        )}
+
         {error && (
           <div className="mb-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200">
             {error}
