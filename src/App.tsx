@@ -187,7 +187,7 @@ export function App() {
 
       <BottomNav activeTab={activeTab} onChangeTab={setActiveTab} />
 
-      <main className="mx-auto max-w-5xl px-3 pb-[calc(3.75rem+env(safe-area-inset-bottom))] pt-2 sm:px-4 md:pb-6">
+      <main className="mx-auto max-w-5xl px-4 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-3 md:pb-8">
         {error && (
           <div className="mb-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200">
             {error}
@@ -257,8 +257,8 @@ export function App() {
           </>
         )}
 
-        {/* Footer discreto su 1 riga per non rubare spazio su smartphone */}
-        <footer className="mt-2 pt-2 text-center text-[10px] text-slate-400 dark:text-slate-500">
+        {/* Footer discreto */}
+        <footer className="mt-4 pt-3 text-center text-[11px] text-slate-400 dark:text-slate-500">
           DiSCovery · Open Source{' '}
           <a
             href="https://www.gnu.org/licenses/agpl-3.0.html"

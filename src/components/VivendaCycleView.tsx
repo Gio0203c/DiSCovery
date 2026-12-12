@@ -99,20 +99,20 @@ export function VivendaCycleView({
   };
 
   return (
-    <div className="space-y-2">
-      {/* Banner compatto rotazione live */}
-      <div className="flex items-center justify-between gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 px-3.5 py-2 text-white shadow-xs">
+    <div className="space-y-3">
+      {/* Banner rotazione live */}
+      <div className="flex items-center justify-between gap-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-3 text-white shadow-xs">
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-1.5 text-xs font-extrabold">
-            <CalendarRange className="h-3.5 w-3.5" />
-            Vivenda · Sett. {currentWeekNumber}/4
+          <p className="inline-flex items-center gap-1.5 text-sm font-extrabold">
+            <CalendarRange className="h-4 w-4" />
+            Vivenda · Settimana {currentWeekNumber}/4
           </p>
-          <p className="truncate text-[11px] text-blue-100">
+          <p className="mt-0.5 text-xs text-blue-100">
             Da lun {formatShortItalianDate(nextMondayIso)}: <strong className="text-amber-300">Sett. {nextWeekNumber}</strong>
           </p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 text-[10px] font-bold">
+        <div className="flex shrink-0 items-center gap-1.5 text-[11px] font-bold">
           {VIVENDA_CANTEENS.map((c) => (
             <a
               key={c.id}
@@ -120,9 +120,9 @@ export function VivendaCycleView({
               target="_blank"
               rel="noopener noreferrer"
               title={`${c.name} · ${c.defaultHoursSummary}`}
-              className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2 py-1 text-white hover:bg-white/25"
+              className="inline-flex items-center gap-1 rounded-xl bg-white/15 px-2.5 py-1.5 text-white hover:bg-white/25"
             >
-              <MapPin className="h-3 w-3 text-amber-300" />
+              <MapPin className="h-3.5 w-3.5 text-amber-300" />
               <span>{c.shortName}</span>
             </a>
           ))}
@@ -130,17 +130,17 @@ export function VivendaCycleView({
       </div>
 
       {/* Orari compatti su una riga */}
-      <div className="flex items-center justify-between px-1 text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+      <div className="flex items-center justify-between px-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
         {VIVENDA_CANTEENS.map((c) => (
           <span key={c.id} className="inline-flex items-center gap-1">
-            <Clock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+            <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             {c.shortName}: {c.defaultSchedule[1]?.pranzo?.open}–{c.defaultSchedule[1]?.pranzo?.close}
           </span>
         ))}
       </div>
 
       {/* Selettore settimane I..IV */}
-      <div className="grid grid-cols-4 gap-1 rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
+      <div className="grid grid-cols-4 gap-1.5 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
         {([1, 2, 3, 4] as const).map((num) => {
           const active = num === activeWeekNum;
           const isCurrent = num === currentWeekNumber;
@@ -149,7 +149,7 @@ export function VivendaCycleView({
               key={num}
               type="button"
               onClick={() => setSelectedWeek(num)}
-              className={`flex items-center justify-center gap-1 rounded-lg py-1.5 text-xs font-bold transition ${
+              className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-[13px] font-bold transition ${
                 active
                   ? 'bg-blue-600 text-white shadow-2xs'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
@@ -159,7 +159,7 @@ export function VivendaCycleView({
               {isCurrent && (
                 <span
                   title="Settimana in corso"
-                  className={`h-1.5 w-1.5 rounded-full ${
+                  className={`h-2 w-2 rounded-full ${
                     active ? 'bg-amber-300' : 'bg-emerald-500'
                   }`}
                 />
@@ -170,7 +170,7 @@ export function VivendaCycleView({
       </div>
 
       {/* Selettore compatto Lun–Ven sincronizzato con swipe su mobile */}
-      <div className="grid grid-cols-5 gap-1">
+      <div className="grid grid-cols-5 gap-1.5">
         {weekData.days.map((d, idx) => {
           const active = idx === selectedDayIdx;
           return (
@@ -178,7 +178,7 @@ export function VivendaCycleView({
               key={d.dayOfWeek}
               type="button"
               onClick={() => scrollToDay(idx)}
-              className={`flex items-center justify-center gap-1 rounded-xl border py-1.5 text-xs font-bold transition ${
+              className={`flex items-center justify-center gap-1 rounded-2xl border py-2 text-[13px] font-bold transition ${
                 active
                   ? 'border-blue-600 bg-blue-600 text-white'
                   : 'border-slate-200 bg-white text-slate-700 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200'
@@ -187,7 +187,7 @@ export function VivendaCycleView({
               <span>{d.dayName.slice(0, 3)}</span>
               {d.vegetarianDay && (
                 <Sprout
-                  className={`h-3 w-3 ${
+                  className={`h-3.5 w-3.5 ${
                     active ? 'text-emerald-200' : 'text-emerald-600'
                   }`}
                 />
@@ -211,23 +211,23 @@ export function VivendaCycleView({
           ];
           return (
             <div key={day.dayOfWeek} className="w-full shrink-0 snap-center px-0.5">
-              <article className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-[#111827]">
-                <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-1.5 dark:border-slate-800">
-                  <h3 className="text-sm font-extrabold text-slate-900 dark:text-slate-50">
+              <article className="rounded-3xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-[#111827]">
+                <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
+                  <h3 className="text-base font-extrabold text-slate-900 dark:text-slate-50">
                     {day.dayName} · Sett. {['I', 'II', 'III', 'IV'][weekData.weekNumber - 1]}
                   </h3>
                   {day.vegetarianDay && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                      <Sprout className="h-3 w-3" /> Veg Day
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                      <Sprout className="h-3.5 w-3.5" /> Veg Day
                     </span>
                   )}
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-3.5">
                   {sections.map(([label, dotColor, list]) => (
                     <div key={label}>
-                      <h4 className="mb-0.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        <span className={`h-1.5 w-1.5 rounded-full ${dotColor}`} />
+                      <h4 className="mb-1.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <span className={`h-2 w-2 rounded-full ${dotColor}`} />
                         {label}
                       </h4>
                       <ul className="divide-y divide-slate-100 dark:divide-slate-800/60">
@@ -236,19 +236,19 @@ export function VivendaCycleView({
                             <button
                               type="button"
                               onClick={() => handleDishClick(seed, day.vegetarianDay)}
-                              className="-mx-1.5 flex w-[calc(100%+0.75rem)] items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left text-[13px] font-medium text-slate-800 transition hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-800/60"
+                              className="-mx-2 flex w-[calc(100%+1rem)] items-center justify-between gap-3 rounded-xl px-2 py-2 text-left text-[15px] font-medium leading-snug text-slate-800 transition hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-800/60"
                             >
-                              <span className="flex min-w-0 flex-1 items-center gap-1.5">
+                              <span className="flex min-w-0 flex-1 items-center gap-2">
                                 {seed.code && (
-                                  <span className="inline-flex h-4 min-w-5 shrink-0 items-center justify-center rounded bg-blue-50 px-1 text-[9px] font-extrabold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+                                  <span className="inline-flex shrink-0 items-center justify-center rounded-md bg-blue-50 px-1.5 py-0.5 text-[11px] font-extrabold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
                                     {seed.code}
                                   </span>
                                 )}
-                                <span className="truncate">{seed.name}</span>
+                                <span>{seed.name}</span>
                               </span>
                               <Info
                                 aria-hidden="true"
-                                className="h-3.5 w-3.5 shrink-0 text-slate-400"
+                                className="h-4 w-4 shrink-0 text-slate-400"
                               />
                             </button>
                           </li>
@@ -263,9 +263,9 @@ export function VivendaCycleView({
         })}
       </div>
 
-      {/* Legenda compatta */}
-      <div className="flex items-start gap-2 rounded-xl border border-slate-200 bg-white p-2.5 text-[11px] text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300">
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600" />
+      {/* Legenda */}
+      <div className="flex items-start gap-2 rounded-2xl border border-slate-200 bg-white p-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
         <p>{vivendaCycle.dataset.note}</p>
       </div>
     </div>

@@ -57,27 +57,27 @@ export function CanteenInfoSheet({
         className="flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-3xl bg-[#F8FAFC] shadow-2xl dark:bg-[#0F172A] md:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               {canteen.provider === 'vivenda' ? (
-                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
                   Vivenda · Settimana {weekMenu.vivendaWeekNumber ?? '?'} di 4
                 </span>
               ) : (
-                <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+                <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
                   CIMAS · Live
                 </span>
               )}
               {liveStatus && (
-                <span className="rounded-full bg-slate-200/80 px-2 py-0.5 text-[10px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-[11px] font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
                   {liveStatus.label}
                 </span>
               )}
             </div>
             <h2
               id="canteen-info-title"
-              className="mt-1 text-base font-extrabold text-slate-900 dark:text-slate-50"
+              className="mt-1.5 text-lg font-extrabold text-slate-900 dark:text-slate-50"
             >
               {canteen.name}
             </h2>

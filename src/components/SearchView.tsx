@@ -135,35 +135,35 @@ export function SearchView({
 
   return (
     <div className="space-y-3">
-      <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs dark:border-slate-800 dark:bg-[#111827]">
-        {/* Campo ricerca */}
+      <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-[#111827]">
+        {/* Campo ricerca (text-base 16px evita lo zoom automatico di Safari iOS) */}
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cerca un piatto (es. carbonara, merluzzo...)"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pl-9 pr-8 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-10 text-base font-medium text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Svuota ricerca"
-              className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+              className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </button>
           )}
         </div>
 
         {/* Switch ambito */}
-        <div className="mt-2.5 grid grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="mt-3 grid grid-cols-2 rounded-2xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
           <button
             type="button"
             onClick={() => setScope('week')}
-            className={`rounded-lg py-1.5 text-xs font-bold transition ${
+            className={`rounded-xl py-2 text-[13px] font-bold transition ${
               scope === 'week'
                 ? 'bg-blue-600 text-white shadow-2xs'
                 : 'text-slate-500 dark:text-slate-400'
@@ -174,25 +174,25 @@ export function SearchView({
           <button
             type="button"
             onClick={() => setScope('db')}
-            className={`inline-flex items-center justify-center gap-1 rounded-lg py-1.5 text-xs font-bold transition ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-xl py-2 text-[13px] font-bold transition ${
               scope === 'db'
                 ? 'bg-blue-600 text-white shadow-2xs'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
-            <Database className="h-3.5 w-3.5" />
+            <Database className="h-4 w-4" />
             Storico DB
           </button>
         </div>
 
         {/* Suggerimenti rapidi */}
-        <div className="no-scrollbar mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5">
+        <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-0.5">
           {QUICK_SUGGESTIONS.map((term) => (
             <button
               key={term}
               type="button"
               onClick={() => setQuery(term)}
-              className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+              className="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600 hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
             >
               {term}
             </button>
@@ -200,12 +200,12 @@ export function SearchView({
         </div>
 
         {/* Filtri mensa e dieta */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <select
             aria-label="Filtra per mensa"
             value={canteenFilter}
             onChange={(e) => setCanteenFilter(e.target.value as CanteenId | 'all')}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-[13px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           >
             <option value="all">Tutte le 6 mense</option>
             {CANTEENS.map((c) => (
@@ -220,39 +220,39 @@ export function SearchView({
             onClick={() =>
               setDietFilter((p) => (p === 'vegetariano' ? 'all' : 'vegetariano'))
             }
-            className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-semibold ${
+            className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-bold ${
               dietFilter === 'vegetariano'
                 ? 'border-green-500 bg-green-100 text-green-900 dark:border-green-700 dark:bg-green-950/60 dark:text-green-200'
                 : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
             }`}
           >
-            <Sprout className="h-3 w-3 text-green-600" /> Veg
+            <Sprout className="h-3.5 w-3.5 text-green-600" /> Veg
           </button>
 
           <button
             type="button"
             onClick={() => setDietFilter((p) => (p === 'vegano' ? 'all' : 'vegano'))}
-            className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-semibold ${
+            className={`inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-bold ${
               dietFilter === 'vegano'
                 ? 'border-emerald-600 bg-emerald-100 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
                 : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
             }`}
           >
-            <Sprout className="h-3 w-3 text-emerald-600" /> Vegano
+            <Sprout className="h-3.5 w-3.5 text-emerald-600" /> Vegano
           </button>
         </div>
       </div>
 
       {/* Risultati */}
       {scope === 'week' ? (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <p className="px-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
             {weeklyMatches.length}{' '}
             {weeklyMatches.length === 1 ? 'risultato' : 'risultati'} nella settimana
           </p>
 
           {weeklyMatches.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-400">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-400">
               Nessun piatto trovato questa settimana. Prova in{' '}
               <button
                 type="button"
@@ -264,7 +264,7 @@ export function SearchView({
               !
             </div>
           ) : (
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               {weeklyMatches.slice(0, 100).map((m, idx) => {
                 const canteen = CANTEEN_BY_ID[m.canteenId];
                 return (
@@ -279,15 +279,15 @@ export function SearchView({
                         onOpenDish(m.dish);
                       }
                     }}
-                    className="flex cursor-pointer items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-white p-3 transition hover:border-blue-400 dark:border-slate-800 dark:bg-[#111827]"
+                    className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 transition hover:border-blue-400 dark:border-slate-800 dark:bg-[#111827]"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="text-[13px] font-bold text-slate-900 dark:text-slate-50">
+                      <p className="text-[15px] font-semibold leading-snug text-slate-900 dark:text-slate-50">
                         {m.dish.name}
                       </p>
-                      <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                      <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400">
                         <span className="inline-flex items-center gap-0.5 font-bold text-blue-600 dark:text-blue-400">
-                          <MapPin className="h-3 w-3" />
+                          <MapPin className="h-3.5 w-3.5" />
                           {canteen.name}
                         </span>
                         <span>·</span>
@@ -308,9 +308,9 @@ export function SearchView({
                         onJumpToMenu(m.dayOfWeek, m.meal);
                       }}
                       title="Vai al menù del giorno"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-blue-50 px-2.5 py-1.5 text-[11px] font-bold text-blue-700 hover:bg-blue-600 hover:text-white dark:bg-blue-950/60 dark:text-blue-300"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-600 hover:text-white dark:bg-blue-950/60 dark:text-blue-300"
                     >
-                      Apri <ArrowRight className="h-3 w-3" />
+                      Apri <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 );
@@ -319,7 +319,7 @@ export function SearchView({
           )}
         </div>
       ) : (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <p className="px-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
             {dbMatches.length} {dbMatches.length === 1 ? 'piatto' : 'piatti'} nello storico
           </p>
@@ -329,17 +329,17 @@ export function SearchView({
               key={record.id}
               type="button"
               onClick={() => onOpenRecord(record)}
-              className="flex w-full items-center justify-between gap-2.5 rounded-2xl border border-slate-200 bg-white p-3 text-left transition hover:border-blue-400 dark:border-slate-800 dark:bg-[#111827]"
+              className="flex w-full items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 text-left transition hover:border-blue-400 dark:border-slate-800 dark:bg-[#111827]"
             >
               <div className="min-w-0 flex-1">
-                <p className="text-[13px] font-bold text-slate-900 dark:text-slate-50">
+                <p className="text-[15px] font-semibold leading-snug text-slate-900 dark:text-slate-50">
                   {record.name}
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   {record.canteens.map((id) => CANTEEN_BY_ID[id]?.shortName ?? id).join(', ')}
                 </p>
               </div>
-              <span className="shrink-0 rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-800 dark:bg-blue-950/70 dark:text-blue-300">
+              <span className="shrink-0 rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-800 dark:bg-blue-950/70 dark:text-blue-300">
                 {record.totalCount > 0 ? `${record.totalCount}×` : 'Vivenda'}
               </span>
             </button>

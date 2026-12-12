@@ -53,11 +53,11 @@ export function AllergenSheet({
         className="flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-3xl bg-[#F8FAFC] shadow-2xl dark:bg-[#0F172A] md:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
           <div>
             <h2
               id="allergen-sheet-title"
-              className="text-base font-bold text-slate-900 dark:text-slate-50"
+              className="text-lg font-bold text-slate-900 dark:text-slate-50"
             >
               Legenda e Filtro Allergeni (UE 1–14)
             </h2>
@@ -104,7 +104,7 @@ export function AllergenSheet({
           </p>
         </div>
 
-        <div className="flex-1 space-y-1.5 overflow-y-auto px-4 py-3 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+        <div className="flex-1 space-y-2 overflow-y-auto px-5 py-3.5 pb-[calc(1rem+env(safe-area-inset-bottom))]">
           {list.map((item) => {
             const selected = excludedAllergens.includes(item.code);
             const highlighted = highlightedCode === item.code;
@@ -113,7 +113,7 @@ export function AllergenSheet({
                 key={item.code}
                 type="button"
                 onClick={() => onToggleAllergen(item.code)}
-                className={`flex w-full items-start gap-2.5 rounded-2xl border p-2.5 text-left transition ${
+                className={`flex w-full items-start gap-3 rounded-2xl border p-3 text-left transition ${
                   selected
                     ? 'border-red-500 bg-red-50/90 dark:border-red-600 dark:bg-red-950/35'
                     : highlighted
@@ -122,7 +122,7 @@ export function AllergenSheet({
                 }`}
               >
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
                     selected
                       ? 'bg-red-600 text-white'
                       : 'bg-blue-50 text-blue-700 dark:bg-slate-800 dark:text-blue-300'
@@ -132,16 +132,16 @@ export function AllergenSheet({
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                    <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
                       {item.name}
                     </span>
                     {selected && (
-                      <span className="inline-flex items-center gap-0.5 rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-700 dark:bg-red-950/70 dark:text-red-300">
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-bold text-red-700 dark:bg-red-950/70 dark:text-red-300">
                         <Check className="h-3 w-3" /> Escluso
                       </span>
                     )}
                   </div>
-                  <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     {item.description}
                   </p>
                 </div>

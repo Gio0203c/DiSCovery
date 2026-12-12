@@ -1,9 +1,8 @@
 /**
- * Vista principale "Menù" ottimizzata per entrare nello schermo di uno smartphone:
- * - controlli compatti in 2 righe (giorni Lun–Sab + switch Pranzo/Cena + filtri rapidi)
- * - barra rapida delle 6 mense con stato colorato (Verde=aperta, Giallo=apre presto, Blu=disponibile, Rosso=chiusa)
- * - carosello centrale centrato su UNA mensa alla volta con swipe fluido (scroll-snap)
- *   e paginazione compatta con frecce `<` / `>` ai lati dei pallini sotto la card.
+ * Vista principale "Menù" con proporzioni iOS comode (pensata per iPhone 14 Pro Max):
+ * - barra giorni Lun–Sab ben spaziata e leggibile
+ * - switch Pranzo/Cena e filtri touch-friendly
+ * - pill mense sincronizzate con il carosello swipeable centrato su 1 mensa alla volta.
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -232,10 +231,10 @@ export function TodayView({
   };
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-3">
       {weeksIndex && weeksIndex.weeks.length > 1 && (
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
             Vivenda Sett. {menuPayload.vivendaWeekNumber}/4
           </span>
           <div className="relative">
@@ -243,7 +242,7 @@ export function TodayView({
               aria-label="Seleziona settimana"
               value={selectedWeekId ?? menuPayload.weekId}
               onChange={(e) => onSelectWeek(e.target.value)}
-              className="appearance-none rounded-lg border border-slate-200 bg-white py-0.5 pl-2 pr-6 text-[10px] font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="appearance-none rounded-xl border border-slate-200 bg-white py-1 pl-2.5 pr-7 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               {weeksIndex.weeks.map((w) => (
                 <option key={w.weekId} value={w.weekId}>
@@ -251,22 +250,22 @@ export function TodayView({
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-1.5 top-1 h-3 w-3 text-slate-400" />
+            <ChevronDown className="pointer-events-none absolute right-2 top-1.5 h-3.5 w-3.5 text-slate-400" />
           </div>
         </div>
       )}
 
       {isCurrentWeek && romeNow.dayOfWeek === 7 && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
           Domenica mense chiuse · anteprima settimana {menuPayload.weekId}.
         </div>
       )}
 
-      {/* Riga 1: Tutti i 6 giorni Lun–Sab compatti in 1 riga */}
+      {/* Riga 1: Tutti i 6 giorni Lun–Sab comodi e ben spaziati */}
       <div
         role="tablist"
         aria-label="Giorni della settimana"
-        className="grid grid-cols-6 gap-1"
+        className="grid grid-cols-6 gap-1.5"
       >
         {dayTabs.map((tab) => {
           const active = tab.dayOfWeek === selectedDayOfWeek;
@@ -277,15 +276,17 @@ export function TodayView({
               role="tab"
               aria-selected={active}
               onClick={() => onSelectDay(tab.dayOfWeek)}
-              className={`relative flex items-center justify-center gap-1 rounded-xl border py-1.5 transition active:scale-95 ${
+              className={`relative flex flex-col items-center justify-center rounded-2xl border py-1.5 transition active:scale-95 ${
                 active
                   ? 'border-blue-600 bg-blue-600 text-white shadow-xs shadow-blue-600/20'
                   : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200'
               }`}
             >
-              <span className="text-[10px] font-bold uppercase">{tab.short}</span>
+              <span className="text-[11px] font-bold uppercase leading-tight">
+                {tab.short}
+              </span>
               <span
-                className={`text-[11px] font-extrabold ${
+                className={`text-sm font-extrabold leading-tight ${
                   active ? 'text-white' : 'text-slate-900 dark:text-slate-100'
                 }`}
               >
@@ -294,7 +295,7 @@ export function TodayView({
               {tab.isToday && (
                 <span
                   title="Oggi"
-                  className={`absolute right-1 top-1 h-1.5 w-1.5 rounded-full ${
+                  className={`absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full ${
                     active ? 'bg-amber-300' : 'bg-blue-600'
                   }`}
                 />
@@ -304,88 +305,88 @@ export function TodayView({
         })}
       </div>
 
-      {/* Riga 2: Switch Pranzo/Cena + chip filtri */}
-      <div className="flex items-center gap-1.5">
-        <div className="grid shrink-0 grid-cols-2 rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900">
+      {/* Riga 2: Switch Pranzo/Cena + chip filtri leggibili */}
+      <div className="flex items-center gap-2">
+        <div className="grid shrink-0 grid-cols-2 rounded-2xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-800 dark:bg-slate-900">
           <button
             type="button"
             onClick={() => onSelectMeal('pranzo')}
-            className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition ${
               selectedMeal === 'pranzo'
                 ? 'bg-white text-slate-900 shadow-2xs dark:bg-slate-800 dark:text-white'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
-            <Sun className="h-3 w-3 text-amber-500" />
+            <Sun className="h-4 w-4 text-amber-500" />
             <span>Pranzo</span>
-            <span className="text-[10px] text-slate-400">{mealCounts.pranzo}</span>
+            <span className="text-[11px] text-slate-400">{mealCounts.pranzo}</span>
           </button>
 
           <button
             type="button"
             onClick={() => onSelectMeal('cena')}
-            className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition ${
               selectedMeal === 'cena'
                 ? 'bg-white text-slate-900 shadow-2xs dark:bg-slate-800 dark:text-white'
                 : 'text-slate-500 dark:text-slate-400'
             }`}
           >
-            <Moon className="h-3 w-3 text-blue-600 dark:text-blue-400" />
+            <Moon className="h-4 w-4 text-blue-600 dark:text-blue-400" />
             <span>Cena</span>
-            <span className="text-[10px] text-slate-400">{mealCounts.cena}</span>
+            <span className="text-[11px] text-slate-400">{mealCounts.cena}</span>
           </button>
         </div>
 
-        <div className="no-scrollbar flex flex-1 items-center gap-1 overflow-x-auto">
+        <div className="no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto py-0.5">
           <button
             type="button"
             onClick={() => setOnlyFavorites((p) => !p)}
             title="Solo mense preferite"
-            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2 py-1 text-[11px] font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
               onlyFavorites
                 ? 'border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-700 dark:bg-amber-950/60 dark:text-amber-200'
                 : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
             }`}
           >
-            <Star className={`h-3 w-3 text-amber-500 ${onlyFavorites ? 'fill-current' : ''}`} />
+            <Star className={`h-3.5 w-3.5 text-amber-500 ${onlyFavorites ? 'fill-current' : ''}`} />
           </button>
 
           <button
             type="button"
             onClick={() => setOnlyOpenNow((p) => !p)}
-            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2 py-1 text-[11px] font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
               onlyOpenNow
                 ? 'border-emerald-500 bg-emerald-100 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
                 : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
             }`}
           >
-            <Clock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+            <Clock className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             Aperte
           </button>
 
           <button
             type="button"
             onClick={() => toggleDiet('vegetariano')}
-            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2 py-1 text-[11px] font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
               dietFilter === 'vegetariano'
                 ? 'border-green-500 bg-green-100 text-green-900 dark:border-green-700 dark:bg-green-950/60 dark:text-green-200'
                 : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
             }`}
           >
-            <Sprout className="h-3 w-3 text-green-600 dark:text-green-400" />
+            <Sprout className="h-3.5 w-3.5 text-green-600 dark:text-green-400" />
             Veg
           </button>
 
           <button
             type="button"
             onClick={() => toggleDiet('vegano')}
-            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2 py-1 text-[11px] font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
               dietFilter === 'vegano'
                 ? 'border-emerald-600 bg-emerald-100 text-emerald-900 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
                 : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
             }`}
           >
-            <Sprout className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+            <Sprout className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             Vegano
           </button>
 
@@ -393,13 +394,13 @@ export function TodayView({
             type="button"
             onClick={() => onOpenAllergenSheet()}
             title="Filtra allergeni"
-            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2 py-1 text-[11px] font-bold transition ${
+            className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
               excludedAllergens.length > 0
                 ? 'border-red-400 bg-red-100 text-red-900 dark:border-red-700 dark:bg-red-950/60 dark:text-red-200'
                 : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300'
             }`}
           >
-            <ShieldAlert className="h-3 w-3 text-red-600 dark:text-red-400" />
+            <ShieldAlert className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
             {excludedAllergens.length > 0 ? excludedAllergens.length : ''}
           </button>
         </div>
@@ -407,8 +408,8 @@ export function TodayView({
 
       {/* Contenuto: Carosello Swipe centrato su 1 mensa alla volta */}
       {orderedCards.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 text-center dark:border-slate-800 dark:bg-[#111827]">
-          <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-[#111827]">
+          <p className="text-base font-bold text-slate-800 dark:text-slate-100">
             {onlyFavorites && favorites.length === 0
               ? 'Nessuna mensa preferita salvata.'
               : onlyOpenNow
@@ -421,7 +422,7 @@ export function TodayView({
               setOnlyFavorites(false);
               setOnlyOpenNow(false);
             }}
-            className="mt-2.5 rounded-xl bg-blue-600 px-4 py-1.5 text-xs font-bold text-white"
+            className="mt-3 rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white"
           >
             Mostra tutte le mense
           </button>
@@ -429,8 +430,8 @@ export function TodayView({
       ) : (
         <>
           {/* Barra pill mense sincronizzata con lo swipe */}
-          <div className="flex items-center gap-1.5">
-            <div className="no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto py-0.5">
+          <div className="flex items-center gap-2">
+            <div className="no-scrollbar flex flex-1 items-center gap-2 overflow-x-auto py-0.5">
               {orderedCards.map((item, idx) => {
                 const selected = viewMode === 'swipe' && idx === safeIndex;
                 const dotColor = getPillDotColor(item.liveStatus, item.mealAvailable);
@@ -445,21 +446,21 @@ export function TodayView({
                       if (viewMode === 'grid') setViewMode('swipe');
                       scrollToSlide(idx);
                     }}
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition active:scale-95 ${
+                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-bold transition active:scale-95 ${
                       selected
                         ? 'border-blue-600 bg-blue-600 text-white shadow-xs shadow-blue-600/20'
                         : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-200'
                     }`}
                   >
                     <span
-                      className={`h-1.5 w-1.5 rounded-full ${
+                      className={`h-2 w-2 rounded-full ${
                         selected ? 'bg-white' : dotColor
                       }`}
                     />
                     <span>{item.meta.shortName}</span>
                     {item.isFavorite && (
                       <Star
-                        className={`h-2.5 w-2.5 fill-current ${
+                        className={`h-3 w-3 fill-current ${
                           selected ? 'text-amber-300' : 'text-amber-500'
                         }`}
                       />
@@ -477,23 +478,23 @@ export function TodayView({
                   ? 'Mostra tutte le mense in griglia'
                   : 'Torna alla vista swipe (1 mensa)'
               }
-              className="hidden shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 hover:border-blue-300 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300 sm:inline-flex"
+              className="hidden shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600 hover:border-blue-300 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300 sm:inline-flex"
             >
               {viewMode === 'swipe' ? (
                 <>
-                  <LayoutGrid className="h-3.5 w-3.5 text-blue-600" /> Tutte
+                  <LayoutGrid className="h-4 w-4 text-blue-600" /> Tutte
                 </>
               ) : (
                 <>
-                  <Smartphone className="h-3.5 w-3.5 text-blue-600" /> Swipe
+                  <Smartphone className="h-4 w-4 text-blue-600" /> Swipe
                 </>
               )}
             </button>
           </div>
 
           {viewMode === 'swipe' ? (
-            <div className="space-y-1.5">
-              {/* Carosello orizzontale swipeable direttamente sotto le pill mense */}
+            <div className="space-y-2.5">
+              {/* Carosello orizzontale swipeable */}
               <div
                 ref={carouselRef}
                 onScroll={handleCarouselScroll}
@@ -530,19 +531,19 @@ export function TodayView({
                 ))}
               </div>
 
-              {/* Paginazione compatta sotto la card con frecce < > e pallini */}
-              <div className="flex items-center justify-center gap-3 pt-0.5">
+              {/* Paginazione con frecce comode e pallini */}
+              <div className="flex items-center justify-center gap-4 pt-0.5">
                 <button
                   type="button"
                   onClick={() => scrollToSlide(safeIndex - 1)}
                   disabled={safeIndex === 0}
                   aria-label="Mensa precedente"
-                  className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-blue-400 disabled:opacity-30 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-blue-400 disabled:opacity-30 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300"
                 >
-                  <ChevronLeft className="h-3.5 w-3.5" />
+                  <ChevronLeft className="h-4 w-4" />
                 </button>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   {orderedCards.map((item, idx) => {
                     const active = idx === safeIndex;
                     return (
@@ -551,12 +552,12 @@ export function TodayView({
                         type="button"
                         onClick={() => scrollToSlide(idx)}
                         aria-label={`Vai a ${item.meta.name}`}
-                        className={`h-1.5 rounded-full transition-all ${
+                        className={`h-2 rounded-full transition-all ${
                           active
-                            ? 'w-5 bg-blue-600'
+                            ? 'w-6 bg-blue-600'
                             : item.mealAvailable
-                              ? 'w-1.5 bg-slate-300 hover:bg-blue-400 dark:bg-slate-700'
-                              : 'w-1.5 bg-red-300 dark:bg-red-900/70'
+                              ? 'w-2 bg-slate-300 hover:bg-blue-400 dark:bg-slate-700'
+                              : 'w-2 bg-red-300 dark:bg-red-900/70'
                         }`}
                       />
                     );
@@ -568,14 +569,14 @@ export function TodayView({
                   onClick={() => scrollToSlide(safeIndex + 1)}
                   disabled={safeIndex >= orderedCards.length - 1}
                   aria-label="Mensa successiva"
-                  className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-blue-400 disabled:opacity-30 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-blue-400 disabled:opacity-30 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300"
                 >
-                  <ChevronRight className="h-3.5 w-3.5" />
+                  <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
           ) : (
-            <div className="grid gap-3 lg:grid-cols-2">
+            <div className="grid gap-4 lg:grid-cols-2">
               {orderedCards.map(({ meta, weekMenu, day, liveStatus, isFavorite }) => (
                 <CanteenCard
                   key={meta.id}

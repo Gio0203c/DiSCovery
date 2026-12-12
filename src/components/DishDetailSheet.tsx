@@ -59,18 +59,18 @@ export function DishDetailSheet({
         className="flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-3xl bg-[#F8FAFC] shadow-2xl dark:bg-[#0F172A] md:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               {dish?.vivendaCode && (
-                <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
+                <span className="rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">
                   Vivenda · {dish.vivendaCode}
                 </span>
               )}
               {record?.courses.map((c) => (
                 <span
                   key={c}
-                  className="rounded-md bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300"
+                  className="rounded-md bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300"
                 >
                   {COURSE_LABELS[c]}
                 </span>
@@ -78,7 +78,7 @@ export function DishDetailSheet({
             </div>
             <h2
               id="dish-detail-title"
-              className="mt-1 text-base font-extrabold leading-snug text-slate-900 dark:text-slate-50"
+              className="mt-1.5 text-lg font-extrabold leading-snug text-slate-900 dark:text-slate-50"
             >
               {title}
             </h2>
