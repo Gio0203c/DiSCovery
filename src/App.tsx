@@ -21,7 +21,6 @@ import { useUserLocation } from './hooks/useUserLocation';
 import { buildDieteticsIndex, findDieteticSheet } from './lib/dietetics';
 import {
   createFavoriteDish,
-  findMatchingFavorite,
   isFavoriteDish,
   type FavoriteDishItem,
 } from './lib/favorites';
@@ -174,14 +173,6 @@ export function App() {
     );
   };
 
-  const handleAddFavoriteDish = (label: string) => {
-    const created = createFavoriteDish(label);
-    if (!created) return;
-    setFavoriteDishes((prev) =>
-      prev.some((f) => f.key === created.key) ? prev : [created, ...prev],
-    );
-  };
-
   const handleRemoveFavoriteDish = (key: string) => {
     setFavoriteDishes((prev) => prev.filter((f) => f.key !== key));
   };
@@ -189,16 +180,11 @@ export function App() {
   const handleToggleFavoriteDish = (label: string) => {
     const created = createFavoriteDish(label);
     if (!created) return;
-    setFavoriteDishes((prev) => {
-      if (prev.some((f) => f.key === created.key)) {
-        return prev.filter((f) => f.key !== created.key);
-      }
-      const matched = findMatchingFavorite(label, prev);
-      if (matched) {
-        return prev.filter((f) => f.key !== matched.key);
-      }
-      return [created, ...prev];
-    });
+    setFavoriteDishes((prev) =>
+      prev.some((f) => f.key === created.key)
+        ? prev.filter((f) => f.key !== created.key)
+        : [created, ...prev],
+    );
   };
 
   const handleToggleAllergen = (code: number) => {
@@ -359,7 +345,6 @@ export function App() {
                 dieteticsIndex={dieteticsIndex}
                 favoriteDishes={favoriteDishes}
                 onToggleFavoriteDish={handleToggleFavoriteDish}
-                onAddFavoriteDish={handleAddFavoriteDish}
                 onRemoveFavoriteDish={handleRemoveFavoriteDish}
                 onJumpToMenu={handleJumpToMenu}
                 onOpenDish={handleOpenDish}

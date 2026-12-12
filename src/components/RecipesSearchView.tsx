@@ -18,7 +18,6 @@ import {
   History,
   Leaf,
   MapPin,
-  Plus,
   Search,
   Sprout,
   Trash2,
@@ -27,6 +26,7 @@ import {
 } from 'lucide-react';
 import { CANTEENS, CANTEEN_BY_ID, COURSE_LABELS } from '../lib/canteens';
 import { findDieteticSheet } from '../lib/dietetics';
+import { normalizeDishKey } from '../lib/dish-db';
 import {
   findFavoriteMatchesInWeek,
   isFavoriteDish,
@@ -60,18 +60,16 @@ const QUICK_SUGGESTIONS = [
   'Pollo',
 ];
 
-const HEART_SUGGESTIONS = [
-  'Carbonara',
-  'Pesto',
-  'Lasagna',
-  'Frittata',
-  'Merluzzo',
-  'Tofu',
-  'Polpette',
-];
-
 type SearchScope = 'week' | 'db' | 'favorites';
 type SortMode = 'frequency' | 'recent' | 'alpha' | 'kcal';
+
+interface CatalogDishOption {
+  key: string;
+  name: string;
+  totalCount: number;
+  canteensCount: number;
+  record?: DishRecord;
+}
 
 interface RecipesSearchViewProps {
   menuPayload: CurrentMenusPayload;
@@ -80,7 +78,6 @@ interface RecipesSearchViewProps {
   dieteticsIndex: Map<string, DieteticSheet>;
   favoriteDishes: FavoriteDishItem[];
   onToggleFavoriteDish: (label: string) => void;
-  onAddFavoriteDish: (label: string) => void;
   onRemoveFavoriteDish: (key: string) => void;
   onJumpToMenu: (dayOfWeek: number, meal: MealType, canteenId?: CanteenId) => void;
   onOpenDish: (dish: Dish) => void;
@@ -107,7 +104,6 @@ export function RecipesSearchView({
   dieteticsIndex,
   favoriteDishes,
   onToggleFavoriteDish,
-  onAddFavoriteDish,
   onRemoveFavoriteDish,
   onJumpToMenu,
   onOpenDish,
@@ -115,7 +111,7 @@ export function RecipesSearchView({
   onOpenArchivedWeek,
 }: RecipesSearchViewProps) {
   const [query, setQuery] = useState('');
-  const [favoriteInput, setFavoriteInput] = useState('');
+  const [catalogPickerQuery, setCatalogPickerQuery] = useState('');
   const [scope, setScope] = useState<SearchScope>('week');
   const [canteenFilter, setCanteenFilter] = useState<CanteenId | 'all'>('all');
   const [dietFilter, setDietFilter] = useState<DietFilter>('all');
@@ -231,6 +227,83 @@ export function RecipesSearchView({
     [dbMatches, dbLimit],
   );
 
+  // Elenco deduplicato di soli piatti reali comparsi almeno una volta nel ricettario o nei menù settimanali
+  const { catalogDishes, recordsByKey } = useMemo(() => {
+    const byKey = new Map<string, CatalogDishOption>();
+    const recMap = new Map<string, DishRecord>();
+
+    if (dishesDb) {
+      for (const record of dishesDb.dishes) {
+        if (record.isGeneric) continue;
+        const key = normalizeDishKey(record.name) || record.id;
+        recMap.set(key, record);
+        byKey.set(key, {
+          key,
+          name: record.name,
+          totalCount: record.totalCount,
+          canteensCount: record.canteens.length,
+          record,
+        });
+      }
+    }
+
+    for (const canteen of CANTEENS) {
+      const weekMenu = menuPayload.canteens[canteen.id];
+      if (!weekMenu) continue;
+      for (const day of weekMenu.days) {
+        for (const meal of ['pranzo', 'cena'] as const satisfies MealType[]) {
+          const mealMenu = day.meals[meal];
+          if (!mealMenu?.available) continue;
+          for (const group of mealMenu.courses) {
+            for (const dish of group.dishes) {
+              if (dish.isGeneric) continue;
+              const key = normalizeDishKey(dish.name) || dish.normalizedKey;
+              if (!key || byKey.has(key)) continue;
+              byKey.set(key, {
+                key,
+                name: dish.name,
+                totalCount: 1,
+                canteensCount: 1,
+              });
+            }
+          }
+        }
+      }
+    }
+
+    const list = Array.from(byKey.values()).sort(
+      (a, b) =>
+        b.totalCount - a.totalCount || a.name.localeCompare(b.name, 'it'),
+    );
+    return { catalogDishes: list, recordsByKey: recMap };
+  }, [dishesDb, menuPayload]);
+
+  const normalizedPickerQuery = catalogPickerQuery.trim().toLowerCase();
+
+  const catalogPickerMatches = useMemo(() => {
+    if (!normalizedPickerQuery) return [];
+    return catalogDishes
+      .filter(
+        (item) =>
+          item.name.toLowerCase().includes(normalizedPickerQuery) ||
+          item.key.includes(normalizedPickerQuery) ||
+          Boolean(
+            item.record?.variants.some((v) =>
+              v.toLowerCase().includes(normalizedPickerQuery),
+            ),
+          ),
+      )
+      .slice(0, 12);
+  }, [catalogDishes, normalizedPickerQuery]);
+
+  const popularUnsavedDishes = useMemo(
+    () =>
+      catalogDishes
+        .filter((item) => !isFavoriteDish(item.name, favoriteDishes))
+        .slice(0, 6),
+    [catalogDishes, favoriteDishes],
+  );
+
   // Calcoliamo sempre le occorrenze settimanali dei piatti del cuore per la scheda "Cuore"
   const favoriteWeekMatches = useMemo(
     () => findFavoriteMatchesInWeek(menuPayload, favoriteDishes),
@@ -247,13 +320,6 @@ export function RecipesSearchView({
     }
     return counts;
   }, [favoriteWeekMatches]);
-
-  const handleAddFavoriteSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!favoriteInput.trim()) return;
-    onAddFavoriteDish(favoriteInput);
-    setFavoriteInput('');
-  };
 
   const handleResetFilters = () => {
     setQuery('');
@@ -844,69 +910,151 @@ export function RecipesSearchView({
         </section>
       )}
 
-      {/* Sezione "Piatti del cuore": lista salvata + occorrenze nei menù di questa settimana */}
+      {/* Sezione "Piatti del cuore": scelta esclusiva tra i piatti reali del ricettario / menù */}
       {scope === 'favorites' && (
         <section className="space-y-3">
-          {/* Form aggiunta manuale piatto o ingrediente preferito */}
+          {/* Ricerca guidata nel catalogo reale delle mense (nessun inserimento libero arbitrario) */}
           <div className="glass-card space-y-2.5 rounded-3xl border border-slate-200 bg-white p-4 shadow-2xs dark:border-slate-800 dark:bg-[#111827]">
             <div>
               <h2 className="text-base font-extrabold text-slate-900 dark:text-slate-100">
                 Piatti del cuore
               </h2>
               <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">
-                Salva un piatto o ingrediente: ti avvisiamo in <strong>Menù</strong> appena torna disponibile.
+                Scegli tra i piatti effettivamente serviti nelle mense: ti avvisiamo in <strong>Menù</strong> appena tornano disponibili.
               </p>
             </div>
 
-            <form onSubmit={handleAddFavoriteSubmit} className="flex gap-2">
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-slate-400" />
               <input
-                type="text"
-                value={favoriteInput}
-                onChange={(e) => setFavoriteInput(e.target.value)}
-                placeholder="Es. carbonara, pesto, seppie..."
-                aria-label="Aggiungi piatto del cuore"
-                className="min-w-0 flex-1 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-base font-medium text-slate-900 placeholder:text-slate-400 focus:border-rose-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                type="search"
+                value={catalogPickerQuery}
+                onChange={(e) => setCatalogPickerQuery(e.target.value)}
+                placeholder="Cerca tra i piatti delle mense..."
+                aria-label="Cerca nel catalogo dei piatti delle mense"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-10 text-base font-medium text-slate-900 placeholder:text-slate-400 focus:border-rose-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
               />
-              <button
-                type="submit"
-                disabled={favoriteInput.trim().length < 2}
-                className="inline-flex shrink-0 items-center gap-1 rounded-2xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition active:scale-[0.98] disabled:opacity-45"
-              >
-                <Plus className="h-4 w-4" />
-                Aggiungi
-              </button>
-            </form>
+              {catalogPickerQuery && (
+                <button
+                  type="button"
+                  onClick={() => setCatalogPickerQuery('')}
+                  aria-label="Svuota ricerca catalogo"
+                  className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-slate-200 text-slate-700 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
 
-            {HEART_SUGGESTIONS.some(
-              (s) => !isFavoriteDish(s, favoriteDishes),
-            ) && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
-                {HEART_SUGGESTIONS.filter(
-                  (s) => !isFavoriteDish(s, favoriteDishes),
-                ).map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => onAddFavoriteDish(s)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-300"
-                  >
-                    <Plus className="h-3 w-3" />
-                    {s}
-                  </button>
-                ))}
+            {normalizedPickerQuery && (
+              <div className="space-y-1.5 pt-0.5">
+                {catalogPickerMatches.length === 0 ? (
+                  <p className="rounded-2xl bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-500 dark:bg-slate-900/70 dark:text-slate-400">
+                    Nessun piatto del ricettario corrisponde a «{catalogPickerQuery.trim()}».
+                  </p>
+                ) : (
+                  catalogPickerMatches.map((item) => {
+                    const saved = isFavoriteDish(item.name, favoriteDishes);
+                    return (
+                      <div
+                        key={`picker-${item.key}`}
+                        className="flex items-center justify-between gap-2.5 rounded-2xl border border-slate-100 bg-slate-50/90 px-3 py-2 dark:border-slate-800 dark:bg-slate-900/70"
+                      >
+                        <button
+                          type="button"
+                          onClick={() =>
+                            item.record ? onOpenRecord(item.record) : undefined
+                          }
+                          className="min-w-0 flex-1 text-left"
+                        >
+                          <p className="truncate text-sm font-bold text-slate-900 dark:text-slate-100">
+                            {item.name}
+                          </p>
+                          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                            {item.record
+                              ? `${item.totalCount}× nei menù · ${item.canteensCount} ${item.canteensCount === 1 ? 'mensa' : 'mense'}`
+                              : 'Presente nei menù della settimana'}
+                          </p>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onToggleFavoriteDish(item.name)}
+                          aria-label={
+                            saved
+                              ? `Rimuovi ${item.name} dai piatti del cuore`
+                              : `Salva ${item.name} tra i piatti del cuore`
+                          }
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
+                            saved
+                              ? 'border-rose-300 bg-rose-600 text-white'
+                              : 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300'
+                          }`}
+                        >
+                          <Heart
+                            className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`}
+                          />
+                          <span>{saved ? 'Salvato' : 'Salva'}</span>
+                        </button>
+                      </div>
+                    );
+                  })
+                )}
               </div>
             )}
           </div>
 
           {favoriteDishes.length === 0 ? (
-            <div className="glass-card rounded-3xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-[#111827]">
-              <Heart className="mx-auto mb-2 h-8 w-8 text-rose-400" />
-              <p className="text-base font-bold text-slate-900 dark:text-slate-100">
-                Nessun piatto del cuore salvato
-              </p>
-              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Aggiungine uno qui sopra oppure tocca il cuore accanto a qualsiasi piatto nei menù o nel ricettario.
-              </p>
+            <div className="glass-card space-y-3 rounded-3xl border border-slate-200 bg-white p-5 text-center dark:border-slate-800 dark:bg-[#111827]">
+              <Heart className="mx-auto h-8 w-8 text-rose-400" />
+              <div>
+                <p className="text-base font-bold text-slate-900 dark:text-slate-100">
+                  Nessun piatto del cuore salvato
+                </p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                  Cerca qui sopra un piatto già uscito alle mense oppure tocca il cuore accanto a qualsiasi piatto in{' '}
+                  <strong>Sett.</strong>, <strong>Piatti</strong> o <strong>Menù</strong>.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setScope('db')}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-bold text-white"
+                >
+                  <BookOpen className="h-3.5 w-3.5" />
+                  Sfoglia Piatti
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScope('week')}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                >
+                  <Calendar className="h-3.5 w-3.5" />
+                  Menù settimana
+                </button>
+              </div>
+
+              {popularUnsavedDishes.length > 0 && (
+                <div className="space-y-1.5 border-t border-slate-100 pt-3 text-left dark:border-slate-800">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                    Piatti frequenti nelle mense
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {popularUnsavedDishes.map((item) => (
+                      <button
+                        key={`pop-${item.key}`}
+                        type="button"
+                        onClick={() => onToggleFavoriteDish(item.name)}
+                        className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-300"
+                      >
+                        <Heart className="h-3 w-3" />
+                        {item.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <>
@@ -978,17 +1126,31 @@ export function RecipesSearchView({
                 )}
               </div>
 
-              {/* Blocco 2: Elenco completo dei piatti del cuore salvati sul dispositivo */}
+              {/* Blocco 2: Elenco completo dei piatti del cuore salvati dal ricettario */}
               <div className="space-y-2">
                 <h3 className="px-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Salvati ({favoriteDishes.length})
                 </h3>
                 {favoriteDishes.map((fav) => {
                   const weekCount = favoriteCountByKey.get(fav.key) ?? 0;
+                  const record = recordsByKey.get(fav.key) ?? null;
                   return (
                     <div
                       key={fav.key}
-                      className="glass-card flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs dark:border-slate-800 dark:bg-[#111827]"
+                      role={record ? 'button' : undefined}
+                      tabIndex={record ? 0 : undefined}
+                      onClick={() => {
+                        if (record) onOpenRecord(record);
+                      }}
+                      onKeyDown={(e) => {
+                        if (record && (e.key === 'Enter' || e.key === ' ')) {
+                          e.preventDefault();
+                          onOpenRecord(record);
+                        }
+                      }}
+                      className={`glass-card flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs dark:border-slate-800 dark:bg-[#111827] ${
+                        record ? 'cursor-pointer transition active:scale-[0.99]' : ''
+                      }`}
                     >
                       <div className="min-w-0 flex-1 space-y-1">
                         <p className="truncate text-[15px] font-bold text-slate-900 dark:text-slate-100">
@@ -1010,6 +1172,7 @@ export function RecipesSearchView({
                           href={buildGoogleRecipeUrl(fav.label)}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
                           className="inline-flex items-center gap-1 rounded-xl border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-xs font-bold text-blue-800 hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300"
                         >
                           Ricetta
@@ -1017,7 +1180,10 @@ export function RecipesSearchView({
                         </a>
                         <button
                           type="button"
-                          onClick={() => onRemoveFavoriteDish(fav.key)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onRemoveFavoriteDish(fav.key);
+                          }}
                           aria-label={`Elimina ${fav.label} dai piatti del cuore`}
                           className="flex h-8 w-8 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500 hover:bg-red-50 hover:text-red-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400"
                         >

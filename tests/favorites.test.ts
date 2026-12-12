@@ -42,11 +42,10 @@ function makeMockPayload(): CurrentMenusPayload {
                   allergens: [1, 3, 7],
                 },
                 {
-                  name: 'Piatto dello chef',
-                  normalizedKey: 'piatto dello chef',
-                  tags: [],
-                  allergens: [],
-                  isGeneric: true,
+                  name: 'Frittata di verdure',
+                  normalizedKey: 'frittata di verdure',
+                  tags: ['vegetariano'],
+                  allergens: [3],
                 },
               ],
             },
@@ -60,9 +59,9 @@ function makeMockPayload(): CurrentMenusPayload {
               label: 'Secondi',
               dishes: [
                 {
-                  name: 'Frittata con patate',
+                  name: 'Frittata con patate (uova BIO)',
                   normalizedKey: 'frittata con patate',
-                  tags: ['vegetariano'],
+                  tags: ['bio', 'vegetariano'],
                   allergens: [3],
                 },
               ],
@@ -111,43 +110,49 @@ function makeMockPayload(): CurrentMenusPayload {
   };
 }
 
-describe('piatti del cuore', () => {
-  it('normalizza e valida etichette in fase di creazione', () => {
+describe('piatti del cuore da ricettario', () => {
+  it('normalizza e valida etichette dei piatti', () => {
     expect(createFavoriteDish('  a ')).toBeNull();
     expect(createFavoriteDish('')).toBeNull();
 
-    expect(createFavoriteDish('  Ragù BIO  ')).toEqual({
-      key: 'ragu',
-      label: 'Ragù BIO',
+    expect(createFavoriteDish('  Frittata con patate BIO  ')).toEqual({
+      key: 'frittata con patate',
+      label: 'Frittata con patate BIO',
     });
   });
 
-  it('abbina per chiave esatta o sottostringa senza falsi positivi inversi', () => {
+  it('abbina varianti canoniche dello stesso piatto senza falsi abbinamenti su piatti diversi', () => {
     const favorites = [
-      createFavoriteDish('Carbonara')!,
+      createFavoriteDish('Frittata con patate')!,
       createFavoriteDish('Pasta al pesto')!,
     ];
 
-    expect(isFavoriteDish('Spaghetti alla carbonara BIO', favorites)).toBe(true);
+    expect(isFavoriteDish('Frittata con patate (uova BIO)', favorites)).toBe(
+      true,
+    );
     expect(isFavoriteDish('Pasta al Pesto', favorites)).toBe(true);
-    // "Pasta" da sola NON deve abbinarsi a "Pasta al pesto"
+
+    // Piatti diversi con parola comune NON devono abbinarsi
+    expect(isFavoriteDish('Frittata di verdure', favorites)).toBe(false);
     expect(isFavoriteDish('Pasta', favorites)).toBe(false);
-    expect(findMatchingFavorite('Zuppa di farro', favorites)).toBeNull();
+    expect(findMatchingFavorite('Carbonara', favorites)).toBeNull();
   });
 
-  it('trova le occorrenze nella settimana completa o filtrate per giorno e turno', () => {
+  it('trova solo le occorrenze esatte nella settimana e per giorno/turno', () => {
     const payload = makeMockPayload();
     const favorites = [
-      createFavoriteDish('Carbonara')!,
-      createFavoriteDish('Pesto')!,
+      createFavoriteDish('Spaghetti alla carbonara')!,
+      createFavoriteDish('Pasta al pesto')!,
+      createFavoriteDish('Frittata con patate')!,
     ];
 
     const allMatches = findFavoriteMatchesInWeek(payload, favorites);
-    expect(allMatches).toHaveLength(2);
-    expect(allMatches[0].canteenId).toBe('de-lollis');
-    expect(allMatches[0].date).toBe('2026-12-07');
-    expect(allMatches[1].canteenId).toBe('casal-bertone');
-    expect(allMatches[1].date).toBe('2026-12-09');
+    expect(allMatches).toHaveLength(3);
+    expect(allMatches.map((m) => m.dish.normalizedKey)).toEqual([
+      'spaghetti alla carbonara',
+      'frittata con patate',
+      'pasta al pesto',
+    ]);
 
     const mondayLunch = findFavoriteMatchesInWeek(payload, favorites, {
       dayOfWeek: 1,
@@ -160,6 +165,7 @@ describe('piatti del cuore', () => {
       dayOfWeek: 1,
       meal: 'cena',
     });
-    expect(mondayDinner).toHaveLength(0);
+    expect(mondayDinner).toHaveLength(1);
+    expect(mondayDinner[0].dish.normalizedKey).toBe('frittata con patate');
   });
 });

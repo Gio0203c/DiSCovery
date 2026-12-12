@@ -10,15 +10,19 @@ import {
   Crosshair,
   ExternalLink,
   Footprints,
+  Layers,
   LocateFixed,
+  Map as MapIcon,
   MapPin,
   Maximize2,
   Navigation,
+  Satellite,
   UtensilsCrossed,
   WifiOff,
   X,
 } from 'lucide-react';
 import type * as LeafletNS from 'leaflet';
+import { useLocalStorage } from '../hooks/useLocalStorage';
 import {
   PUBLIC_HTTPS_URL,
   type GpsState,
@@ -76,9 +80,30 @@ interface CanteenMapEntry {
 
 const ROME_CENTER: [number, number] = [41.896, 12.498];
 
-// Mappa topografica pulita (bianco/grigio freddo e verde menta) con supporto CSS anche in modalità scura
-const TOPO_TILES_URL =
+type MapStyle = 'standard' | 'satellite' | 'clean';
+
+// Mappa stradale OpenStreetMap ricca di verde e dettagli urbani
+const STANDARD_TILES_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+// Fotografia aerea satellitare + strade e nomi di piazze/quartieri in sovraimpressione
+const SATELLITE_TILES_URL =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const SATELLITE_ROADS_URL =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}';
+const SATELLITE_LABELS_URL =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+// Mappa topografica minimale (bianco/grigio freddo e verde menta)
+const CLEAN_TILES_URL =
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}';
+
+const MAP_STYLE_OPTIONS: Array<{
+  id: MapStyle;
+  label: string;
+  icon: typeof MapIcon;
+}> = [
+  { id: 'standard', label: 'Stradale', icon: MapIcon },
+  { id: 'satellite', label: 'Satellitare', icon: Satellite },
+  { id: 'clean', label: 'Pulita', icon: Layers },
+];
 
 function getPinDotHex(liveStatus: CanteenLiveStatus): string {
   if (liveStatus.kind === 'open') return '#10b981';
@@ -127,6 +152,10 @@ export function MapView({
 }: MapViewProps) {
   const [browserOffline, setBrowserOffline] = useState<boolean>(
     typeof navigator !== 'undefined' ? !navigator.onLine : false,
+  );
+  const [mapStyle, setMapStyle] = useLocalStorage<MapStyle>(
+    'discovery:map-style',
+    'standard',
   );
   const [pickOnMapMode, setPickOnMapMode] = useState(false);
   const [onlyOpenNow, setOnlyOpenNow] = useState(false);
@@ -353,23 +382,59 @@ export function MapView({
     }
   }, [userPos, mapReady]);
 
-  // Carica una sola volta le tile ad alta leggibilità (il passaggio Chiaro/Scuro è gestito via filtro CSS)
+  // Aggiorna dinamicamente i layer della mappa al cambio tra Stradale, Satellitare e Pulita
   useEffect(() => {
     const map = mapRef.current;
     const L = leafletRef.current;
-    if (!mapReady || !map || !L || tileLayerRef.current) return;
+    if (!mapReady || !map || !L) return;
+
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+      tileLayerRef.current = null;
+    }
 
     setTileError(false);
-    const layer = L.tileLayer(TOPO_TILES_URL, {
-      maxZoom: 19,
-      attribution: '&copy; Esri, OpenStreetMap contributors',
-    });
-    layer.on('tileerror', () => {
-      setTileError(true);
-    });
-    layer.addTo(map);
-    tileLayerRef.current = layer;
-  }, [mapReady]);
+    let nextLayer: LeafletNS.Layer;
+
+    if (mapStyle === 'satellite') {
+      const imagery = L.tileLayer(SATELLITE_TILES_URL, {
+        maxZoom: 19,
+        attribution: '&copy; Esri, Maxar, Earthstar Geographics',
+      });
+      const roads = L.tileLayer(SATELLITE_ROADS_URL, {
+        maxZoom: 19,
+        opacity: 0.72,
+      });
+      const labels = L.tileLayer(SATELLITE_LABELS_URL, {
+        maxZoom: 19,
+      });
+      imagery.on('tileerror', () => {
+        setTileError(true);
+      });
+      nextLayer = L.layerGroup([imagery, roads, labels]);
+    } else if (mapStyle === 'clean') {
+      const cleanLayer = L.tileLayer(CLEAN_TILES_URL, {
+        maxZoom: 19,
+        attribution: '&copy; Esri, OpenStreetMap contributors',
+      });
+      cleanLayer.on('tileerror', () => {
+        setTileError(true);
+      });
+      nextLayer = cleanLayer;
+    } else {
+      const standardLayer = L.tileLayer(STANDARD_TILES_URL, {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors',
+      });
+      standardLayer.on('tileerror', () => {
+        setTileError(true);
+      });
+      nextLayer = standardLayer;
+    }
+
+    nextLayer.addTo(map);
+    tileLayerRef.current = nextLayer;
+  }, [mapReady, mapStyle]);
 
   // Centra la mappa su tutti i marker visibili (e sull'eventuale posizione utente)
   const fitAllMarkers = useCallback(() => {
@@ -664,8 +729,37 @@ export function MapView({
       <div
         className={`glass-card relative z-0 isolate overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-2xs dark:border-slate-800 dark:bg-slate-900 ${
           pickOnMapMode ? 'cursor-crosshair' : ''
-        } ${resolvedDark ? 'discovery-map-dark-tiles' : ''}`}
+        } ${resolvedDark && mapStyle !== 'satellite' ? 'discovery-map-dark-tiles' : ''}`}
       >
+        {/* Selettore stile mappa sopra la canvas così resta sempre accessibile senza coprire i pin */}
+        <div
+          role="tablist"
+          aria-label="Stile della mappa"
+          className="grid grid-cols-3 gap-1 border-b border-slate-200/80 bg-white/95 p-1.5 dark:border-slate-800 dark:bg-[#111827]/95"
+        >
+          {MAP_STYLE_OPTIONS.map((opt) => {
+            const Icon = opt.icon;
+            const active = mapStyle === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setMapStyle(opt.id)}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2 py-1.5 text-xs font-bold transition ${
+                  active
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span>{opt.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
         <div
           ref={mapContainerRef}
           aria-label="Mappa delle mense DiSCo a Roma"

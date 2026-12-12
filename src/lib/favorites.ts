@@ -1,6 +1,6 @@
 /**
- * Gestione dei "Piatti del cuore": normalizzazione delle chiavi, matching per
- * parola chiave o piatto esatto e ricerca delle occorrenze nei menù settimanali.
+ * Gestione dei "Piatti del cuore" scelti dal ricettario ufficiale o dai menù delle mense:
+ * normalizzazione della chiave canonica del piatto e ricerca delle occorrenze settimanali.
  */
 
 import { CANTEENS } from './canteens';
@@ -30,7 +30,7 @@ export interface FavoriteWeekMatch {
 }
 
 /**
- * Crea un elemento "Piatto del cuore" normalizzando il testo inserito.
+ * Crea un elemento "Piatto del cuore" partendo dal nome di un piatto reale del ricettario o menù.
  * Scarta stringhe vuote o troppo corte (< 2 caratteri utili).
  */
 export function createFavoriteDish(rawLabel: string): FavoriteDishItem | null {
@@ -41,8 +41,8 @@ export function createFavoriteDish(rawLabel: string): FavoriteDishItem | null {
 }
 
 /**
- * Restituisce il preferito che corrisponde al piatto indicato (corrispondenza esatta
- * oppure contenimento della parola chiave preferita nel nome del piatto).
+ * Restituisce il piatto del cuore corrispondente esclusivamente tramite chiave canonica esatta
+ * (unificando varianti di maiuscole, accenti, "BIO" e "(uova BIO)" tramite `normalizeDishKey`).
  */
 export function findMatchingFavorite(
   dishNameOrKey: string,
@@ -56,16 +56,10 @@ export function findMatchingFavorite(
     if (normalized === fav.key) return fav;
   }
 
-  for (const fav of favorites) {
-    if (fav.key.length >= 3 && normalized.includes(fav.key)) {
-      return fav;
-    }
-  }
-
   return null;
 }
 
-/** Verifica rapidamente se un piatto rientra nei piatti del cuore dell'utente. */
+/** Verifica rapidamente se il piatto selezionato appartiene ai piatti del cuore salvati. */
 export function isFavoriteDish(
   dishNameOrKey: string,
   favorites: ReadonlyArray<FavoriteDishItem>,
@@ -109,12 +103,6 @@ export function findFavoriteMatchesInWeek(
           for (const dish of group.dishes) {
             const matched = findMatchingFavorite(dish.name, favorites);
             if (!matched) continue;
-            if (
-              dish.isGeneric &&
-              normalizeDishKey(dish.name) !== matched.key
-            ) {
-              continue;
-            }
             matches.push({
               canteenId: canteen.id,
               dayOfWeek: day.dayOfWeek,
