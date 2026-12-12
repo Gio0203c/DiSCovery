@@ -1,12 +1,14 @@
 /**
- * Vista "Mappa": mappa interattiva di Roma (Leaflet + OpenStreetMap/CARTO) con
- * stato live delle 6 mense, geolocalizzazione manuale lato client (privacy-first)
- * e calcolo di distanza e minuti a piedi dalla posizione dell'utente.
+ * Vista "Mappa": mappa interattiva di Roma (Leaflet + Esri/OpenStreetMap) con
+ * stato live delle 6 mense, geolocalizzazione manuale lato client (privacy-first),
+ * scelta manuale di un punto su mappa e distanze reali pedonali tramite OSRM.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Compass,
+  Crosshair,
+  ExternalLink,
   Footprints,
   LocateFixed,
   MapPin,
@@ -14,14 +16,21 @@ import {
   Navigation,
   UtensilsCrossed,
   WifiOff,
+  X,
 } from 'lucide-react';
 import type * as LeafletNS from 'leaflet';
+import {
+  PUBLIC_HTTPS_URL,
+  type GpsState,
+  type UserLocation,
+} from '../hooks/useUserLocation';
 import { CANTEENS } from '../lib/canteens';
 import {
   buildWalkingDirectionsUrl,
-  estimateWalkMinutes,
   formatDistance,
+  formatWalkDuration,
   haversineDistanceMeters,
+  type CanteenDistanceInfo,
   type GeoPoint,
 } from '../lib/geo';
 import {
@@ -45,14 +54,16 @@ interface MapViewProps {
   favorites: CanteenId[];
   resolvedDark: boolean;
   isOffline?: boolean;
+  userPos: UserLocation | null;
+  distances: Partial<Record<CanteenId, CanteenDistanceInfo>>;
+  distancesLoading: boolean;
+  gpsState: GpsState;
+  gpsMessage: string | null;
+  onRequestGpsLocation: () => void;
+  onSetManualLocation: (point: GeoPoint) => void;
+  onClearLocation: () => void;
   onSelectCanteen: (id: CanteenId) => void;
 }
-
-interface UserLocation extends GeoPoint {
-  accuracy?: number;
-}
-
-type GpsState = 'idle' | 'locating' | 'ready' | 'denied' | 'error';
 
 interface CanteenMapEntry {
   meta: CanteenMetadata;
@@ -60,8 +71,7 @@ interface CanteenMapEntry {
   liveStatus: CanteenLiveStatus;
   mealAvailableOnSelectedDay: boolean;
   isFavorite: boolean;
-  distanceMeters: number | null;
-  walkMinutes: number | null;
+  distanceInfo: CanteenDistanceInfo | null;
 }
 
 const ROME_CENTER: [number, number] = [41.896, 12.498];
@@ -108,16 +118,24 @@ export function MapView({
   favorites,
   resolvedDark,
   isOffline = false,
+  userPos,
+  distances,
+  distancesLoading,
+  gpsState,
+  gpsMessage,
+  onRequestGpsLocation,
+  onSetManualLocation,
+  onClearLocation,
   onSelectCanteen,
 }: MapViewProps) {
-  const [userPos, setUserPos] = useState<UserLocation | null>(null);
   const [browserOffline, setBrowserOffline] = useState<boolean>(
     typeof navigator !== 'undefined' ? !navigator.onLine : false,
   );
-  const [gpsState, setGpsState] = useState<GpsState>('idle');
-  const [gpsMessage, setGpsMessage] = useState<string | null>(null);
+  const [pickOnMapMode, setPickOnMapMode] = useState(false);
   const [onlyOpenNow, setOnlyOpenNow] = useState(false);
-  const [sortMode, setSortMode] = useState<'status' | 'nearest'>('status');
+  const [sortMode, setSortMode] = useState<'status' | 'nearest'>(
+    userPos ? 'nearest' : 'status',
+  );
   const [selectedId, setSelectedId] = useState<CanteenId | null>(null);
   const [mapReady, setMapReady] = useState(false);
   const [tileError, setTileError] = useState(false);
@@ -130,7 +148,13 @@ export function MapView({
   const userLayerRef = useRef<LeafletNS.LayerGroup | null>(null);
   const cardRefs = useRef<Partial<Record<CanteenId, HTMLDivElement | null>>>({});
 
-  // Calcoliamo stato live e distanza per tutte le mense in un'unica lista derivata
+  const pickOnMapRef = useRef(pickOnMapMode);
+  pickOnMapRef.current = pickOnMapMode;
+  const onSetManualRef = useRef(onSetManualLocation);
+  onSetManualRef.current = onSetManualLocation;
+  const prevUserPosKeyRef = useRef<string | null>(null);
+
+  // Calcoliamo stato live e distanza (pedonale reale o stima offline) per tutte le mense
   const entries = useMemo<CanteenMapEntry[]>(() => {
     const base = CANTEENS.map((meta) => {
       const weekMenu = menuPayload.canteens[meta.id];
@@ -143,11 +167,7 @@ export function MapView({
       const mealAvailableOnSelectedDay = Boolean(
         dayMenu?.meals[selectedMeal]?.available,
       );
-      const distanceMeters = userPos
-        ? haversineDistanceMeters(userPos, meta.coords)
-        : null;
-      const walkMinutes =
-        distanceMeters !== null ? estimateWalkMinutes(distanceMeters) : null;
+      const distanceInfo = distances[meta.id] ?? null;
 
       return {
         meta,
@@ -155,8 +175,7 @@ export function MapView({
         liveStatus,
         mealAvailableOnSelectedDay,
         isFavorite: favorites.includes(meta.id),
-        distanceMeters,
-        walkMinutes,
+        distanceInfo,
       };
     }).filter((entry) => {
       if (!onlyOpenNow) return true;
@@ -167,18 +186,14 @@ export function MapView({
     });
 
     base.sort((a, b) => {
-      if (
-        sortMode === 'nearest' &&
-        a.distanceMeters !== null &&
-        b.distanceMeters !== null
-      ) {
-        return a.distanceMeters - b.distanceMeters;
+      if (sortMode === 'nearest' && a.distanceInfo && b.distanceInfo) {
+        return a.distanceInfo.meters - b.distanceInfo.meters;
       }
       const prioDiff =
         getStatusPriority(a.liveStatus) - getStatusPriority(b.liveStatus);
       if (prioDiff !== 0) return prioDiff;
-      if (a.distanceMeters !== null && b.distanceMeters !== null) {
-        return a.distanceMeters - b.distanceMeters;
+      if (a.distanceInfo && b.distanceInfo) {
+        return a.distanceInfo.meters - b.distanceInfo.meters;
       }
       if (a.isFavorite !== b.isFavorite) return a.isFavorite ? -1 : 1;
       return 0;
@@ -191,18 +206,26 @@ export function MapView({
     selectedDayOfWeek,
     selectedMeal,
     favorites,
-    userPos,
+    distances,
     onlyOpenNow,
     sortMode,
   ]);
 
-  // Identifica la mensa più vicina in assoluto tra quelle visibili quando il GPS è attivo
+  const anyRouteDistance = useMemo(
+    () => entries.some((e) => e.distanceInfo?.source === 'route'),
+    [entries],
+  );
+
+  // Identifica la mensa più vicina in assoluto tra quelle visibili
   const nearestCanteenId = useMemo<CanteenId | null>(() => {
     if (!userPos || entries.length === 0) return null;
     let best: CanteenMapEntry | null = null;
     for (const item of entries) {
-      if (item.distanceMeters === null) continue;
-      if (!best || (best.distanceMeters ?? Infinity) > item.distanceMeters) {
+      if (!item.distanceInfo) continue;
+      if (
+        !best ||
+        (best.distanceInfo?.meters ?? Infinity) > item.distanceInfo.meters
+      ) {
         best = item;
       }
     }
@@ -245,6 +268,14 @@ export function MapView({
       const markersLayer = L.layerGroup().addTo(map);
       const userLayer = L.layerGroup().addTo(map);
 
+      // Consente di toccare un punto sulla mappa quando "Scegli su mappa" è attivo
+      map.on('click', (e: LeafletNS.LeafletMouseEvent) => {
+        if (!pickOnMapRef.current) return;
+        onSetManualRef.current({ lat: e.latlng.lat, lng: e.latlng.lng });
+        setPickOnMapMode(false);
+        setSortMode('nearest');
+      });
+
       mapRef.current = map;
       markersLayerRef.current = markersLayer;
       userLayerRef.current = userLayer;
@@ -260,7 +291,7 @@ export function MapView({
       });
 
       resizeTimer = window.setTimeout(() => {
-        if (!cancelled) {
+        if (!cancelled && !prevUserPosKeyRef.current) {
           map.invalidateSize();
           map.fitBounds(initialBounds, {
             paddingTopLeft: [46, 36],
@@ -288,6 +319,42 @@ export function MapView({
       }
     };
   }, []);
+
+  // Quando arriva una nuova posizione utente (GPS o pin manuale), ordina per vicinanza e inquadra la mensa più vicina
+  useEffect(() => {
+    const key = userPos
+      ? `${userPos.lat.toFixed(6)},${userPos.lng.toFixed(6)}`
+      : null;
+    if (!userPos || !key) {
+      prevUserPosKeyRef.current = null;
+      return;
+    }
+    if (!mapReady || key === prevUserPosKeyRef.current) return;
+    prevUserPosKeyRef.current = key;
+
+    setSortMode('nearest');
+    const closest = [...CANTEENS].sort(
+      (a, b) =>
+        haversineDistanceMeters(userPos, a.coords) -
+        haversineDistanceMeters(userPos, b.coords),
+    )[0];
+    if (closest) {
+      setSelectedId(closest.id);
+      const map = mapRef.current;
+      const L = leafletRef.current;
+      if (map && L) {
+        const bounds = L.latLngBounds([
+          [userPos.lat, userPos.lng],
+          [closest.coords.lat, closest.coords.lng],
+        ]);
+        map.fitBounds(bounds, {
+          padding: [48, 48],
+          maxZoom: 15,
+          animate: true,
+        });
+      }
+    }
+  }, [userPos, mapReady]);
 
   // Sincronizza il tema delle tile (Chiaro vs Scuro)
   useEffect(() => {
@@ -352,7 +419,7 @@ export function MapView({
       return;
     }
     const bounds = L.latLngBounds(points);
-    map.fitBounds(bounds, { padding: [38, 38], maxZoom: 14, animate: true });
+    map.fitBounds(bounds, { padding: [42, 42], maxZoom: 14, animate: true });
   }, [entries, userPos]);
 
   // Disegna e aggiorna i marker delle mense sulla mappa
@@ -365,13 +432,12 @@ export function MapView({
     markersLayer.clearLayers();
 
     for (const entry of entries) {
-      const { meta, liveStatus, distanceMeters } = entry;
+      const { meta, liveStatus, distanceInfo } = entry;
       const isSelected = selectedId === meta.id;
       const dotHex = getPinDotHex(liveStatus);
-      const distBadge =
-        distanceMeters !== null
-          ? `<span class="discovery-pin-dist">${formatDistance(distanceMeters)}</span>`
-          : '';
+      const distBadge = distanceInfo
+        ? `<span class="discovery-pin-dist">${formatDistance(distanceInfo.meters)}</span>`
+        : '';
 
       const html = `
         <div class="discovery-map-pin ${isSelected ? 'discovery-map-pin-selected' : ''}">
@@ -395,6 +461,7 @@ export function MapView({
       });
 
       marker.on('click', () => {
+        if (pickOnMapRef.current) return;
         setSelectedId(meta.id);
         map.panTo([meta.coords.lat, meta.coords.lng], { animate: true });
         cardRefs.current[meta.id]?.scrollIntoView({
@@ -407,7 +474,7 @@ export function MapView({
     }
   }, [mapReady, entries, selectedId, nearestCanteenId]);
 
-  // Disegna il cursore blu e il raggio di precisione quando il GPS è attivo
+  // Disegna il cursore blu e il raggio di precisione quando il GPS o pin manuale è attivo
   useEffect(() => {
     const map = mapRef.current;
     const L = leafletRef.current;
@@ -418,7 +485,9 @@ export function MapView({
     if (!userPos) return;
 
     L.circle([userPos.lat, userPos.lng], {
-      radius: Math.min(Math.max(userPos.accuracy ?? 45, 25), 250),
+      radius: userPos.accuracy
+        ? Math.min(Math.max(userPos.accuracy, 25), 250)
+        : 35,
       color: '#2563eb',
       weight: 1.5,
       fillColor: '#3b82f6',
@@ -427,7 +496,7 @@ export function MapView({
 
     const userIcon = L.divIcon({
       className: 'discovery-pin-host',
-      html: '<div class="discovery-user-dot" title="La tua posizione"></div>',
+      html: `<div class="discovery-user-dot" title="${userPos.isManual ? 'Punto scelto su mappa' : 'La tua posizione'}"></div>`,
       iconSize: [18, 18],
       iconAnchor: [9, 9],
     });
@@ -450,75 +519,6 @@ export function MapView({
     };
   }, []);
 
-  // Richiede la posizione SOLO su azione esplicita dell'utente (privacy-first)
-  const handleRequestLocation = () => {
-    if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
-      setGpsState('error');
-      setGpsMessage('Geolocalizzazione non supportata da questo browser.');
-      return;
-    }
-
-    setGpsState('locating');
-    setGpsMessage(null);
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const nextPos: UserLocation = {
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-          accuracy: position.coords.accuracy,
-        };
-        setUserPos(nextPos);
-        setGpsState('ready');
-        setSortMode('nearest');
-
-        // Calcola la mensa più vicina e inquadra utente + mensa sulla mappa
-        const closest = [...CANTEENS].sort(
-          (a, b) =>
-            haversineDistanceMeters(nextPos, a.coords) -
-            haversineDistanceMeters(nextPos, b.coords),
-        )[0];
-        if (closest) {
-          setSelectedId(closest.id);
-          const map = mapRef.current;
-          const L = leafletRef.current;
-          if (map && L) {
-            const bounds = L.latLngBounds([
-              [nextPos.lat, nextPos.lng],
-              [closest.coords.lat, closest.coords.lng],
-            ]);
-            map.fitBounds(bounds, {
-              padding: [48, 48],
-              maxZoom: 15,
-              animate: true,
-            });
-          }
-        }
-      },
-      (err) => {
-        if (err.code === 1) {
-          setGpsState('denied');
-          setGpsMessage(
-            'Permesso posizione negato: puoi comunque consultare tutte le mense e aprire Google Maps.',
-          );
-        } else if (err.code === 3) {
-          setGpsState('error');
-          setGpsMessage(
-            'Tempo scaduto nel rilevamento della posizione. Riprova tra qualche secondo.',
-          );
-        } else {
-          setGpsState('error');
-          setGpsMessage('Posizione GPS al momento non disponibile.');
-        }
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 10_000,
-        maximumAge: 60_000,
-      },
-    );
-  };
-
   const focusCanteenOnMap = (canteen: CanteenMetadata) => {
     setSelectedId(canteen.id);
     const map = mapRef.current;
@@ -533,14 +533,17 @@ export function MapView({
 
   return (
     <div className="space-y-3">
-      {/* Barra controlli mappa + geolocalizzazione */}
+      {/* Barra controlli mappa + geolocalizzazione + punto manuale */}
       <section className="glass-card space-y-2.5 rounded-3xl border border-slate-200 bg-white p-3.5 shadow-2xs dark:border-slate-800 dark:bg-[#111827]">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={handleRequestLocation}
+            onClick={() => {
+              setPickOnMapMode(false);
+              onRequestGpsLocation();
+            }}
             disabled={gpsState === 'locating'}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white shadow-xs transition active:scale-[0.99] disabled:opacity-60 sm:flex-none"
+            className="inline-flex min-w-[165px] flex-1 items-center justify-center gap-2 rounded-2xl bg-blue-600 px-3.5 py-2.5 text-sm font-bold text-white shadow-xs transition active:scale-[0.99] disabled:opacity-60"
           >
             <LocateFixed
               className={`h-4 w-4 ${gpsState === 'locating' ? 'animate-spin' : ''}`}
@@ -548,20 +551,51 @@ export function MapView({
             <span>
               {gpsState === 'locating'
                 ? 'Rilevamento GPS...'
-                : userPos
-                  ? 'Aggiorna posizione'
+                : userPos && !userPos.isManual
+                  ? 'Aggiorna GPS'
                   : 'Usa la mia posizione'}
             </span>
           </button>
 
           <button
             type="button"
+            onClick={() => setPickOnMapMode((v) => !v)}
+            className={`inline-flex items-center gap-1.5 rounded-2xl border px-3 py-2.5 text-xs font-bold transition ${
+              pickOnMapMode
+                ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
+            }`}
+          >
+            <Crosshair className="h-3.5 w-3.5" />
+            {pickOnMapMode ? 'Tocca la mappa' : 'Scegli su mappa'}
+          </button>
+
+          <button
+            type="button"
             onClick={fitAllMarkers}
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            title="Mostra tutte le mense"
+            aria-label="Mostra tutte le mense"
+            className="inline-flex items-center gap-1 rounded-2xl border border-slate-200 bg-slate-50 px-2.5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           >
             <Maximize2 className="h-3.5 w-3.5" />
-            Mostra tutte
+            <span className="hidden sm:inline">Tutte</span>
           </button>
+
+          {userPos && (
+            <button
+              type="button"
+              onClick={() => {
+                setPickOnMapMode(false);
+                setSortMode('status');
+                onClearLocation();
+              }}
+              aria-label="Rimuovi posizione"
+              title="Rimuovi posizione"
+              className="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 p-2.5 text-slate-500 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
@@ -610,10 +644,37 @@ export function MapView({
           )}
         </div>
 
-        {gpsMessage && (
-          <p className="rounded-2xl border border-amber-200 bg-amber-50/90 px-3 py-2 text-xs font-semibold text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
-            {gpsMessage}
+        {pickOnMapMode && (
+          <p className="rounded-2xl border border-blue-200 bg-blue-50/90 px-3 py-2 text-xs font-semibold text-blue-900 dark:border-blue-900/60 dark:bg-blue-950/50 dark:text-blue-200">
+            Tocca un punto qualsiasi sulla mappa per impostare la tua posizione e calcolare le distanze reali a piedi.
           </p>
+        )}
+
+        {gpsMessage && (
+          <div className="space-y-2 rounded-2xl border border-amber-200 bg-amber-50/95 px-3 py-2.5 text-xs font-semibold text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+            <p>{gpsMessage}</p>
+            <div className="flex flex-wrap items-center gap-2">
+              {gpsState === 'insecure' && (
+                <a
+                  href={PUBLIC_HTTPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-xl bg-amber-700 px-2.5 py-1.5 text-[11px] font-bold text-white"
+                >
+                  Apri versione HTTPS
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => setPickOnMapMode(true)}
+                className="inline-flex items-center gap-1 rounded-xl bg-blue-600 px-2.5 py-1.5 text-[11px] font-bold text-white"
+              >
+                <Crosshair className="h-3 w-3" />
+                Scegli punto su mappa
+              </button>
+            </div>
+          </div>
         )}
 
         {(isOffline || browserOffline || tileError) && (
@@ -628,7 +689,11 @@ export function MapView({
       </section>
 
       {/* Container mappa interattiva isolato su z-0 per non sovrapporsi ad header e dock */}
-      <div className="glass-card relative z-0 isolate overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-2xs dark:border-slate-800 dark:bg-slate-900">
+      <div
+        className={`glass-card relative z-0 isolate overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-2xs dark:border-slate-800 dark:bg-slate-900 ${
+          pickOnMapMode ? 'cursor-crosshair' : ''
+        }`}
+      >
         <div
           ref={mapContainerRef}
           aria-label="Mappa delle mense DiSCo a Roma"
@@ -655,21 +720,29 @@ export function MapView({
             </span>
           </div>
           <span className="text-[10px] font-semibold text-slate-400">
-            Tocca un pin
+            {pickOnMapMode ? 'Tocca un punto' : 'Tocca un pin'}
           </span>
         </div>
       </div>
 
       {/* Elenco mense ordinate per distanza o apertura */}
       <section className="space-y-2.5">
-        <div className="flex items-center justify-between px-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        <div className="flex items-center justify-between gap-2 px-1 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5">
             <Compass className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
             {userPos && sortMode === 'nearest'
               ? 'Ordinate per vicinanza'
               : 'Mense DiSCo a Roma'}
           </span>
-          <span>{entries.length} sedi</span>
+          <span className="text-[11px] normal-case tracking-normal">
+            {userPos
+              ? distancesLoading
+                ? 'Calcolo percorsi...'
+                : anyRouteDistance
+                  ? 'Distanza reale a piedi'
+                  : 'Stima in linea d’aria'
+              : `${entries.length} sedi`}
+          </span>
         </div>
 
         {entries.length === 0 ? (
@@ -691,8 +764,7 @@ export function MapView({
             const {
               meta,
               liveStatus,
-              distanceMeters,
-              walkMinutes,
+              distanceInfo,
               mealAvailableOnSelectedDay,
             } = entry;
             const isSelected = selectedId === meta.id;
@@ -748,17 +820,16 @@ export function MapView({
                     </p>
                   </button>
 
-                  {distanceMeters !== null && (
-                    <div className="shrink-0 rounded-2xl bg-blue-50 px-2.5 py-1.5 text-right dark:bg-blue-950/60">
+                  {distanceInfo && (
+                    <div className="shrink-0 rounded-2xl bg-blue-50 px-3 py-1.5 text-right dark:bg-blue-950/60">
                       <p className="text-sm font-extrabold text-blue-700 dark:text-blue-300">
-                        {formatDistance(distanceMeters)}
+                        {formatDistance(distanceInfo.meters)}
                       </p>
-                      {walkMinutes !== null && (
-                        <p className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-blue-600/90 dark:text-blue-300/80">
-                          <Footprints className="h-3 w-3" />
-                          ~{walkMinutes} min
-                        </p>
-                      )}
+                      <p className="inline-flex items-center justify-end gap-0.5 text-[11px] font-semibold text-blue-600/90 dark:text-blue-300/80">
+                        <Footprints className="h-3 w-3" />
+                        {formatWalkDuration(distanceInfo.walkMinutes)}
+                        {distanceInfo.source === 'straight' ? ' stima' : ' a piedi'}
+                      </p>
                     </div>
                   )}
                 </div>

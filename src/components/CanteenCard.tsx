@@ -12,6 +12,7 @@ import {
   ChevronDown,
   ChevronUp,
   Coffee,
+  Footprints,
   Info,
   Leaf,
   MapPin,
@@ -23,6 +24,11 @@ import {
   Sun,
   Utensils,
 } from 'lucide-react';
+import {
+  formatDistance,
+  formatWalkDuration,
+  type CanteenDistanceInfo,
+} from '../lib/geo';
 import type { CanteenLiveStatus } from '../lib/time';
 import type {
   CanteenMetadata,
@@ -102,6 +108,7 @@ interface CanteenCardProps {
   dietFilter: DietFilter;
   excludedAllergens: number[];
   hideIncompatible: boolean;
+  distanceInfo?: CanteenDistanceInfo | null;
   onToggleFavorite: (id: CanteenMetadata['id']) => void;
   onOpenDish: (dish: Dish) => void;
   onOpenCanteenInfo: (
@@ -143,6 +150,7 @@ export function CanteenCard({
   dietFilter,
   excludedAllergens,
   hideIncompatible,
+  distanceInfo,
   onToggleFavorite,
   onOpenDish,
   onOpenCanteenInfo,
@@ -220,6 +228,20 @@ export function CanteenCard({
                 className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
               >
                 <Sprout className="h-3 w-3" /> Veg Day
+              </span>
+            )}
+            {distanceInfo && (
+              <span
+                title={
+                  distanceInfo.source === 'route'
+                    ? 'Distanza reale a piedi'
+                    : 'Stima in linea d’aria'
+                }
+                className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-bold text-blue-800 dark:bg-blue-950/60 dark:text-blue-300"
+              >
+                <Footprints className="h-3 w-3" />
+                {formatDistance(distanceInfo.meters)} ·{' '}
+                {formatWalkDuration(distanceInfo.walkMinutes)}
               </span>
             )}
           </div>

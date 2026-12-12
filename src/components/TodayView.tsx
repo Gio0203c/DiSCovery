@@ -13,6 +13,8 @@ import {
   Clock,
   LayoutGrid,
   Leaf,
+  LocateFixed,
+  MapPin,
   Moon,
   Quote,
   ShieldAlert,
@@ -20,8 +22,11 @@ import {
   Sprout,
   Star,
   Sun,
+  X,
 } from 'lucide-react';
+import type { GpsState, UserLocation } from '../hooks/useUserLocation';
 import { CANTEENS } from '../lib/canteens';
+import { formatDistance, type CanteenDistanceInfo } from '../lib/geo';
 import {
   addDaysToIso,
   formatDayMonth,
@@ -61,6 +66,13 @@ interface TodayViewProps {
   excludedAllergens: number[];
   hideIncompatible: boolean;
   focusTarget?: { canteenId: CanteenId; seq: number } | null;
+  userPos: UserLocation | null;
+  distances: Partial<Record<CanteenId, CanteenDistanceInfo>>;
+  gpsState: GpsState;
+  gpsMessage: string | null;
+  onRequestGpsLocation: () => void;
+  onDismissGpsMessage: () => void;
+  onOpenMapTab: () => void;
   onFocusConsumed?: () => void;
   onSelectWeek: (weekId: string) => void;
   onSelectDay: (dayOfWeek: number) => void;
@@ -96,6 +108,13 @@ export function TodayView({
   excludedAllergens,
   hideIncompatible,
   focusTarget,
+  userPos,
+  distances,
+  gpsState,
+  gpsMessage,
+  onRequestGpsLocation,
+  onDismissGpsMessage,
+  onOpenMapTab,
   onFocusConsumed,
   onSelectWeek,
   onSelectDay,
@@ -107,7 +126,19 @@ export function TodayView({
 }: TodayViewProps) {
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [onlyOpenNow, setOnlyOpenNow] = useState(false);
+  const [sortByNearest, setSortByNearest] = useState(Boolean(userPos));
   const [dietFilter, setDietFilter] = useState<DietFilter>('all');
+
+  const prevHasPosRef = useRef(Boolean(userPos));
+  useEffect(() => {
+    const hasPos = Boolean(userPos);
+    if (hasPos && !prevHasPosRef.current) {
+      setSortByNearest(true);
+    } else if (!hasPos && prevHasPosRef.current) {
+      setSortByNearest(false);
+    }
+    prevHasPosRef.current = hasPos;
+  }, [userPos]);
   const [viewMode, setViewMode] = useState<'swipe' | 'grid'>('swipe');
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -185,6 +216,11 @@ export function TodayView({
       })
       .sort((a, b) => {
         if (a.mealAvailable !== b.mealAvailable) return a.mealAvailable ? -1 : 1;
+        if (sortByNearest && userPos) {
+          const da = distances[a.meta.id]?.meters ?? Number.POSITIVE_INFINITY;
+          const db = distances[b.meta.id]?.meters ?? Number.POSITIVE_INFINITY;
+          if (da !== db) return da - db;
+        }
         if (a.isFavorite !== b.isFavorite) return a.isFavorite ? -1 : 1;
         return 0;
       });
@@ -197,6 +233,9 @@ export function TodayView({
     favorites,
     onlyFavorites,
     onlyOpenNow,
+    sortByNearest,
+    userPos,
+    distances,
   ]);
 
   const safeIndex = Math.min(activeIndex, Math.max(0, orderedCards.length - 1));
@@ -441,6 +480,34 @@ export function TodayView({
 
         <button
           type="button"
+          onClick={() => {
+            if (!userPos) {
+              onRequestGpsLocation();
+            } else {
+              setSortByNearest((p) => !p);
+            }
+          }}
+          title={
+            userPos
+              ? 'Ordina per vicinanza'
+              : 'Calcola la distanza dalla tua posizione'
+          }
+          className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
+            sortByNearest && userPos
+              ? 'border-blue-600 bg-blue-100/90 text-blue-900 dark:border-blue-500 dark:bg-blue-950/70 dark:text-blue-200'
+              : 'glass-control border-slate-200 bg-white text-slate-700 ring-1 ring-blue-300/60 dark:border-slate-800 dark:bg-[#111827] dark:text-slate-300 dark:ring-0'
+          }`}
+        >
+          <LocateFixed
+            className={`h-3.5 w-3.5 text-blue-600 dark:text-blue-400 ${
+              gpsState === 'locating' ? 'animate-spin' : ''
+            }`}
+          />
+          <span>{gpsState === 'locating' ? 'GPS...' : 'Vicino'}</span>
+        </button>
+
+        <button
+          type="button"
           onClick={() => toggleDiet('vegetariano')}
           className={`inline-flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-1.5 text-xs font-bold transition ${
             dietFilter === 'vegetariano'
@@ -486,6 +553,30 @@ export function TodayView({
         </button>
       </div>
 
+      {gpsMessage && (
+        <div className="flex items-start justify-between gap-2 rounded-2xl border border-amber-200 bg-amber-50/95 px-3 py-2 text-xs font-semibold text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
+          <div className="space-y-1.5">
+            <p>{gpsMessage}</p>
+            <button
+              type="button"
+              onClick={onOpenMapTab}
+              className="inline-flex items-center gap-1 rounded-xl bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white"
+            >
+              <MapPin className="h-3 w-3" />
+              Apri Mappa
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={onDismissGpsMessage}
+            aria-label="Chiudi avviso posizione"
+            className="rounded-lg p-1 text-amber-700 hover:bg-amber-100 dark:text-amber-300"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
+
       {/* Contenuto: Carosello Swipe centrato su 1 mensa alla volta */}
       {orderedCards.length === 0 ? (
         <div className="glass-card rounded-3xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-[#111827]">
@@ -515,6 +606,7 @@ export function TodayView({
               {orderedCards.map((item, idx) => {
                 const selected = viewMode === 'swipe' && idx === safeIndex;
                 const dotColor = getPillDotColor(item.liveStatus, item.mealAvailable);
+                const dist = distances[item.meta.id];
                 return (
                   <button
                     key={item.meta.id}
@@ -538,6 +630,17 @@ export function TodayView({
                       }`}
                     />
                     <span>{item.meta.shortName}</span>
+                    {dist && (
+                      <span
+                        className={`text-[11px] font-semibold ${
+                          selected
+                            ? 'text-blue-100'
+                            : 'text-blue-600 dark:text-blue-400'
+                        }`}
+                      >
+                        {formatDistance(dist.meters)}
+                      </span>
+                    )}
                     {item.isFavorite && (
                       <Star
                         className={`h-3 w-3 fill-current ${
@@ -602,6 +705,7 @@ export function TodayView({
                       dietFilter={dietFilter}
                       excludedAllergens={excludedAllergens}
                       hideIncompatible={hideIncompatible}
+                      distanceInfo={distances[meta.id] ?? null}
                       onToggleFavorite={onToggleFavorite}
                       onOpenDish={onOpenDish}
                       onOpenCanteenInfo={onOpenCanteenInfo}
@@ -669,6 +773,7 @@ export function TodayView({
                   dietFilter={dietFilter}
                   excludedAllergens={excludedAllergens}
                   hideIncompatible={hideIncompatible}
+                  distanceInfo={distances[meta.id] ?? null}
                   onToggleFavorite={onToggleFavorite}
                   onOpenDish={onOpenDish}
                   onOpenCanteenInfo={onOpenCanteenInfo}

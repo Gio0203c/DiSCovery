@@ -17,6 +17,7 @@ import { TodayView } from './components/TodayView';
 import { VivendaCycleView } from './components/VivendaCycleView';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useMenusData } from './hooks/useMenusData';
+import { useUserLocation } from './hooks/useUserLocation';
 import { buildDieteticsIndex, findDieteticSheet } from './lib/dietetics';
 import {
   formatRelativeSyncTime,
@@ -51,6 +52,8 @@ export function App() {
     selectWeek,
     refresh,
   } = useMenusData();
+
+  const userLocation = useUserLocation();
 
   // Aggiorna l'orario di riferimento di Roma ogni minuto così i badge "Aperta ora" restano sempre precisi
   const [romeNow, setRomeNow] = useState(() => getRomeNowParts());
@@ -291,6 +294,13 @@ export function App() {
                 excludedAllergens={excludedAllergens}
                 hideIncompatible={hideIncompatible}
                 focusTarget={focusTarget}
+                userPos={userLocation.userPos}
+                distances={userLocation.distances}
+                gpsState={userLocation.gpsState}
+                gpsMessage={userLocation.gpsMessage}
+                onRequestGpsLocation={userLocation.requestGpsLocation}
+                onDismissGpsMessage={userLocation.dismissGpsMessage}
+                onOpenMapTab={() => setActiveTab('map')}
                 onFocusConsumed={() => setFocusTarget(null)}
                 onSelectWeek={(weekId) => void selectWeek(weekId)}
                 onSelectDay={handleSelectDay}
@@ -327,6 +337,15 @@ export function App() {
                 selectedMeal={selectedMeal}
                 favorites={favorites}
                 resolvedDark={resolvedDark}
+                isOffline={isOffline}
+                userPos={userLocation.userPos}
+                distances={userLocation.distances}
+                distancesLoading={userLocation.distancesLoading}
+                gpsState={userLocation.gpsState}
+                gpsMessage={userLocation.gpsMessage}
+                onRequestGpsLocation={userLocation.requestGpsLocation}
+                onSetManualLocation={userLocation.setManualLocation}
+                onClearLocation={userLocation.clearLocation}
                 onSelectCanteen={handleSelectCanteenFromMap}
               />
             )}
