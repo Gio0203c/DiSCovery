@@ -1,11 +1,11 @@
 /**
- * Vista "Vivenda" con palette Blu/Verde/Giallo/Rosso e layout mobile a swipe:
- * mostra la settimana attiva nel ciclo a 4 settimane e permette di consultare
- * giorno per giorno (Lun–Ven) con swipe orizzontale o tap rapido.
+ * Vista "Vivenda" ultra-compatta a schermata singola su smartphone:
+ * banner settimana attiva + orari compatti + selettore settimane I–IV +
+ * selettore giorni Lun–Ven con swipe orizzontale e icona Info `(i)` sui piatti.
  */
 
 import { useMemo, useRef, useState } from 'react';
-import { CalendarRange, Clock, Info, MapPin, Snowflake, Sprout } from 'lucide-react';
+import { CalendarRange, Clock, Info, MapPin, Sprout } from 'lucide-react';
 import { VIVENDA_CANTEENS } from '../lib/canteens';
 import { normalizeDishKey } from '../lib/dish-db';
 import {
@@ -99,49 +99,43 @@ export function VivendaCycleView({
   };
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-2">
       {/* Banner compatto rotazione live */}
-      <div className="rounded-2xl bg-gradient-to-br from-blue-600 to-blue-800 p-3.5 text-white shadow-xs">
-        <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-blue-100">
-          <span className="inline-flex items-center gap-1.5">
+      <div className="flex items-center justify-between gap-2 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 px-3.5 py-2 text-white shadow-xs">
+        <div className="min-w-0">
+          <p className="inline-flex items-center gap-1.5 text-xs font-extrabold">
             <CalendarRange className="h-3.5 w-3.5" />
-            Vivenda · {vivendaCycle.config.season}
-          </span>
-          <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold text-slate-950">
-            Sett. {currentWeekNumber}/4
-          </span>
+            Vivenda · Sett. {currentWeekNumber}/4
+          </p>
+          <p className="truncate text-[11px] text-blue-100">
+            Da lun {formatShortItalianDate(nextMondayIso)}: <strong className="text-amber-300">Sett. {nextWeekNumber}</strong>
+          </p>
         </div>
-        <p className="mt-1 text-xs text-blue-50">
-          Da lunedì <strong>{formatShortItalianDate(nextMondayIso)}</strong> inizia la{' '}
-          <strong className="text-amber-300">Settimana {nextWeekNumber}</strong>.
-        </p>
+
+        <div className="flex shrink-0 items-center gap-1.5 text-[10px] font-bold">
+          {VIVENDA_CANTEENS.map((c) => (
+            <a
+              key={c.id}
+              href={c.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`${c.name} · ${c.defaultHoursSummary}`}
+              className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2 py-1 text-white hover:bg-white/25"
+            >
+              <MapPin className="h-3 w-3 text-amber-300" />
+              <span>{c.shortName}</span>
+            </a>
+          ))}
+        </div>
       </div>
 
-      {/* Orari compatti delle 2 mense Vivenda */}
-      <div className="grid grid-cols-2 gap-2">
+      {/* Orari compatti su una riga */}
+      <div className="flex items-center justify-between px-1 text-[10px] font-semibold text-slate-500 dark:text-slate-400">
         {VIVENDA_CANTEENS.map((c) => (
-          <div
-            key={c.id}
-            className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-[#111827]"
-          >
-            <div className="flex items-start justify-between gap-1">
-              <h3 className="text-xs font-extrabold text-slate-900 dark:text-slate-50">
-                {c.name}
-              </h3>
-              <a
-                href={c.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-bold text-blue-600 hover:underline dark:text-blue-400"
-              >
-                <MapPin className="h-3 w-3" /> Maps
-              </a>
-            </div>
-            <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-              <Clock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-              {c.defaultSchedule[1]?.pranzo?.open}–{c.defaultSchedule[1]?.pranzo?.close}
-            </p>
-          </div>
+          <span key={c.id} className="inline-flex items-center gap-1">
+            <Clock className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+            {c.shortName}: {c.defaultSchedule[1]?.pranzo?.open}–{c.defaultSchedule[1]?.pranzo?.close}
+          </span>
         ))}
       </div>
 
@@ -217,10 +211,10 @@ export function VivendaCycleView({
           ];
           return (
             <div key={day.dayOfWeek} className="w-full shrink-0 snap-center px-0.5">
-              <article className="rounded-2xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#111827]">
-                <div className="mb-2.5 flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
+              <article className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-[#111827]">
+                <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-1.5 dark:border-slate-800">
                   <h3 className="text-sm font-extrabold text-slate-900 dark:text-slate-50">
-                    {day.dayName} · Settimana {['I', 'II', 'III', 'IV'][weekData.weekNumber - 1]}
+                    {day.dayName} · Sett. {['I', 'II', 'III', 'IV'][weekData.weekNumber - 1]}
                   </h3>
                   {day.vegetarianDay && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
@@ -229,10 +223,10 @@ export function VivendaCycleView({
                   )}
                 </div>
 
-                <div className="space-y-2.5">
+                <div className="space-y-2">
                   {sections.map(([label, dotColor, list]) => (
                     <div key={label}>
-                      <h4 className="mb-1 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      <h4 className="mb-0.5 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         <span className={`h-1.5 w-1.5 rounded-full ${dotColor}`} />
                         {label}
                       </h4>
@@ -242,24 +236,20 @@ export function VivendaCycleView({
                             <button
                               type="button"
                               onClick={() => handleDishClick(seed, day.vegetarianDay)}
-                              className="flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1.5 text-left text-[13px] font-semibold text-slate-800 transition hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-800/60"
+                              className="-mx-1.5 flex w-[calc(100%+0.75rem)] items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left text-[13px] font-medium text-slate-800 transition hover:bg-slate-50 dark:text-slate-100 dark:hover:bg-slate-800/60"
                             >
-                              <span className="flex items-center gap-1.5">
+                              <span className="flex min-w-0 flex-1 items-center gap-1.5">
                                 {seed.code && (
-                                  <span className="inline-flex h-4 min-w-5 items-center justify-center rounded bg-blue-50 px-1 text-[9px] font-extrabold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+                                  <span className="inline-flex h-4 min-w-5 shrink-0 items-center justify-center rounded bg-blue-50 px-1 text-[9px] font-extrabold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
                                     {seed.code}
                                   </span>
                                 )}
-                                <span>{seed.name}</span>
+                                <span className="truncate">{seed.name}</span>
                               </span>
-                              {seed.frozen && (
-                                <span
-                                  title="Può contenere prodotti surgelati"
-                                  className="inline-flex shrink-0 items-center gap-0.5 rounded bg-blue-50 px-1 py-0.5 text-[9px] font-bold text-blue-700 dark:bg-blue-950/50 dark:text-blue-300"
-                                >
-                                  <Snowflake className="h-2.5 w-2.5" />*
-                                </span>
-                              )}
+                              <Info
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5 shrink-0 text-slate-400"
+                              />
                             </button>
                           </li>
                         ))}

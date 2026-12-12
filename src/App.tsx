@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AllergenSheet } from './components/AllergenSheet';
 import { BottomNav, type AppTab } from './components/BottomNav';
+import { CanteenInfoSheet } from './components/CanteenInfoSheet';
 import { DishDetailSheet } from './components/DishDetailSheet';
 import { Header, type ThemePreference } from './components/Header';
 import { HistoryDbView } from './components/HistoryDbView';
@@ -15,8 +16,19 @@ import { TodayView } from './components/TodayView';
 import { VivendaCycleView } from './components/VivendaCycleView';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useMenusData } from './hooks/useMenusData';
-import { getDefaultMealForRomeTime, getRomeNowParts } from './lib/time';
-import type { CanteenId, Dish, DishRecord, MealType } from './lib/types';
+import {
+  getDefaultMealForRomeTime,
+  getRomeNowParts,
+  type CanteenLiveStatus,
+} from './lib/time';
+import type {
+  CanteenId,
+  CanteenMetadata,
+  CanteenWeekMenu,
+  Dish,
+  DishRecord,
+  MealType,
+} from './lib/types';
 
 export function App() {
   const {
@@ -100,6 +112,11 @@ export function App() {
   );
   const [inspectedDish, setInspectedDish] = useState<Dish | null>(null);
   const [inspectedRecord, setInspectedRecord] = useState<DishRecord | null>(null);
+  const [inspectedCanteenInfo, setInspectedCanteenInfo] = useState<{
+    meta: CanteenMetadata;
+    weekMenu: CanteenWeekMenu;
+    liveStatus: CanteenLiveStatus;
+  } | null>(null);
 
   const dishesById = useMemo(() => {
     const map = new Map<string, DishRecord>();
@@ -170,7 +187,7 @@ export function App() {
 
       <BottomNav activeTab={activeTab} onChangeTab={setActiveTab} />
 
-      <main className="mx-auto max-w-5xl px-3 pb-[calc(4.75rem+env(safe-area-inset-bottom))] pt-2.5 sm:px-4 md:pb-8">
+      <main className="mx-auto max-w-5xl px-3 pb-[calc(3.75rem+env(safe-area-inset-bottom))] pt-2 sm:px-4 md:pb-6">
         {error && (
           <div className="mb-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200">
             {error}
@@ -204,8 +221,10 @@ export function App() {
                 onSelectMeal={setSelectedMeal}
                 onToggleFavorite={handleToggleFavorite}
                 onOpenDish={handleOpenDish}
+                onOpenCanteenInfo={(meta, weekMenu, liveStatus) =>
+                  setInspectedCanteenInfo({ meta, weekMenu, liveStatus })
+                }
                 onOpenAllergenSheet={handleOpenAllergenSheet}
-                onOpenVivendaCycle={() => setActiveTab('vivenda')}
               />
             )}
 
@@ -238,21 +257,18 @@ export function App() {
           </>
         )}
 
-        {/* Footer informativo e disclaimer compatto di non-affiliazione */}
-        <footer className="mt-5 border-t border-slate-200/80 pt-3 text-center text-[10px] leading-relaxed text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
-          <p>
-            <strong>DiSCovery</strong> è un progetto studentesco indipendente (licenza{' '}
-            <a
-              href="https://www.gnu.org/licenses/agpl-3.0.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-blue-600 underline dark:text-blue-400"
-            >
-              GNU AGPLv3
-            </a>
-            ), non affiliato a DiSCo Lazio, CIMAS o Vivenda. Verifica allergeni e variazioni
-            sempre con il personale di mensa.
-          </p>
+        {/* Footer discreto su 1 riga per non rubare spazio su smartphone */}
+        <footer className="mt-2 pt-2 text-center text-[10px] text-slate-400 dark:text-slate-500">
+          DiSCovery · Open Source{' '}
+          <a
+            href="https://www.gnu.org/licenses/agpl-3.0.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-blue-600 underline dark:text-blue-400"
+          >
+            AGPLv3
+          </a>{' '}
+          · Non affiliato a DiSCo Lazio, CIMAS o Vivenda
         </footer>
       </main>
 
@@ -265,6 +281,15 @@ export function App() {
         hideIncompatible={hideIncompatible}
         onToggleHideIncompatible={() => setHideIncompatible((p) => !p)}
         highlightedCode={highlightedAllergen}
+      />
+
+      <CanteenInfoSheet
+        canteen={inspectedCanteenInfo?.meta ?? null}
+        weekMenu={inspectedCanteenInfo?.weekMenu ?? null}
+        liveStatus={inspectedCanteenInfo?.liveStatus ?? null}
+        onClose={() => setInspectedCanteenInfo(null)}
+        onOpenAllergens={() => handleOpenAllergenSheet()}
+        onOpenVivendaCycle={() => setActiveTab('vivenda')}
       />
 
       <DishDetailSheet
