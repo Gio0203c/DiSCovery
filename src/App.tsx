@@ -43,12 +43,12 @@ import type {
 
 export function App() {
   const {
+    currentMenus,
     activeWeekMenu,
     dishesDb,
     weeksIndex,
     vivendaCycle,
     dietetics,
-    selectedWeekId,
     loading,
     weekLoading,
     error,
@@ -312,7 +312,7 @@ export function App() {
               <TodayView
                 menuPayload={activeWeekMenu}
                 weeksIndex={weeksIndex}
-                selectedWeekId={selectedWeekId}
+                currentMondayDate={currentMenus?.mondayDate}
                 romeNow={romeNow}
                 selectedDayOfWeek={selectedDayOfWeek}
                 selectedMeal={selectedMeal}

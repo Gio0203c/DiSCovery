@@ -66,7 +66,9 @@ export function CanteenInfoSheet({
                 </span>
               ) : (
                 <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
-                  CIMAS · Live
+                  {weekMenu.sourceStatus === 'unpublished'
+                    ? 'CIMAS · In attesa'
+                    : 'CIMAS · Live'}
                 </span>
               )}
               {canteen.secondary && (

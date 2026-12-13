@@ -11,6 +11,7 @@ import {
   Apple,
   ChevronDown,
   ChevronUp,
+  Clock,
   Coffee,
   Footprints,
   Heart,
@@ -104,9 +105,11 @@ interface CanteenCardProps {
   meta: CanteenMetadata;
   weekMenu: CanteenWeekMenu;
   day?: DayMenu;
+  selectedDayOfWeek: number;
   selectedMeal: MealType;
   liveStatus: CanteenLiveStatus;
   isFavorite: boolean;
+  menuNotPublished?: boolean;
   dietFilter: DietFilter;
   excludedAllergens: number[];
   hideIncompatible: boolean;
@@ -147,9 +150,11 @@ export function CanteenCard({
   meta,
   weekMenu,
   day,
+  selectedDayOfWeek,
   selectedMeal,
   liveStatus,
   isFavorite,
+  menuNotPublished = false,
   dietFilter,
   excludedAllergens,
   hideIncompatible,
@@ -163,10 +168,12 @@ export function CanteenCard({
   const [showSecondary, setShowSecondary] = useState(false);
 
   const mealMenu = day?.meals[selectedMeal];
-  const scheduleForDay = day ? weekMenu.schedule[day.dayOfWeek] : undefined;
+  const scheduleForDay = weekMenu.schedule[day?.dayOfWeek ?? selectedDayOfWeek];
   const mealWindow = scheduleForDay?.[selectedMeal];
   const canSwitchToLunch =
-    selectedMeal === 'cena' && Boolean(day?.meals.pranzo?.available) && Boolean(onSwitchMeal);
+    selectedMeal === 'cena' &&
+    Boolean(day ? day.meals.pranzo?.available : scheduleForDay?.pranzo) &&
+    Boolean(onSwitchMeal);
 
   const primaryCourses =
     mealMenu?.courses.filter((c) => PRIMARY_CATEGORIES.includes(c.category)) ?? [];
@@ -295,7 +302,7 @@ export function CanteenCard({
 
       {/* Corpo portate: isole morbide colorate con pannello interno pulito per i piatti */}
       <div className="px-3.5 pb-3.5 pt-1">
-        {weekMenu.warning && (
+        {weekMenu.warning && !menuNotPublished && (
           <p className="mb-3 flex items-center gap-1.5 rounded-xl bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>
@@ -305,7 +312,18 @@ export function CanteenCard({
           </p>
         )}
 
-        {!day || !mealMenu ? (
+        {menuNotPublished && mealWindow ? (
+          <div className="rounded-2xl border border-amber-200/80 bg-amber-50/80 px-3.5 py-3 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+            <p className="flex items-center gap-2 font-bold">
+              <Clock className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+              <span>Menù non ancora pubblicato</span>
+            </p>
+            <p className="mt-1 text-xs opacity-85">
+              {weekMenu.warning ||
+                'Il gestore non ha ancora pubblicato il menù per questa settimana.'}
+            </p>
+          </div>
+        ) : !day || !mealMenu ? (
           <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-2xl bg-red-50/80 px-3.5 py-3 text-sm font-semibold text-red-800 dark:bg-red-950/35 dark:text-red-200">
             <span>Mensa chiusa per {selectedMeal} in questo giorno.</span>
             {canSwitchToLunch && (

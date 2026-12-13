@@ -7,7 +7,6 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Clock,
@@ -40,6 +39,10 @@ import {
   type CanteenLiveStatus,
   type RomeNowParts,
 } from '../lib/time';
+import {
+  getWeekNavigationState,
+  isCanteenMenuUnpublishedForWeek,
+} from '../lib/weeks';
 import type {
   CanteenId,
   CanteenMetadata,
@@ -64,7 +67,7 @@ const DAY_LABELS = [
 interface TodayViewProps {
   menuPayload: CurrentMenusPayload;
   weeksIndex: WeeksIndex | null;
-  selectedWeekId: string | null;
+  currentMondayDate?: string;
   romeNow: RomeNowParts;
   selectedDayOfWeek: number;
   selectedMeal: MealType;
@@ -97,7 +100,10 @@ interface TodayViewProps {
 function getPillDotColor(
   liveStatus: CanteenLiveStatus,
   mealAvailable: boolean,
+  menuNotPublished = false,
+  expectedOpen = false,
 ): string {
+  if (menuNotPublished && expectedOpen) return 'bg-amber-400';
   if (!mealAvailable) return 'bg-red-500';
   if (liveStatus.kind === 'open') return 'bg-emerald-500';
   if (liveStatus.kind === 'opening_soon') return 'bg-amber-400';
@@ -107,7 +113,7 @@ function getPillDotColor(
 export function TodayView({
   menuPayload,
   weeksIndex,
-  selectedWeekId,
+  currentMondayDate,
   romeNow,
   selectedDayOfWeek,
   selectedMeal,
@@ -189,12 +195,26 @@ export function TodayView({
     [menuPayload.mondayDate, romeNow.isoDate],
   );
 
+  const weekNav = useMemo(
+    () =>
+      getWeekNavigationState(
+        menuPayload.weekId,
+        menuPayload.mondayDate,
+        weeksIndex,
+        currentMondayDate,
+      ),
+    [menuPayload.weekId, menuPayload.mondayDate, weeksIndex, currentMondayDate],
+  );
+
   const mealCounts = useMemo(() => {
     let pranzo = 0;
     let cena = 0;
     for (const c of CANTEENS) {
       const weekMenu = menuPayload.canteens[c.id];
-      const day = weekMenu?.days.find(
+      if (!weekMenu || isCanteenMenuUnpublishedForWeek(weekMenu, menuPayload.mondayDate)) {
+        continue;
+      }
+      const day = weekMenu.days.find(
         (d) => d.dayOfWeek === selectedDayOfWeek || d.date === selectedIsoDate,
       );
       if (day?.meals.pranzo?.available) pranzo += 1;
@@ -203,19 +223,35 @@ export function TodayView({
     return { pranzo, cena };
   }, [menuPayload, selectedDayOfWeek, selectedIsoDate]);
 
-  // Ordine intelligente: Preferite aperte -> Altre aperte -> Chiuse nel turno selezionato
+  // Ordine intelligente: Preferite aperte -> Altre aperte -> Chiuse/non pubblicate nel turno selezionato
   const orderedCards = useMemo(() => {
     return CANTEENS.map((meta) => {
       const weekMenu = menuPayload.canteens[meta.id];
-      const day = weekMenu?.days.find(
-        (d) => d.dayOfWeek === selectedDayOfWeek || d.date === selectedIsoDate,
+      const menuNotPublished = isCanteenMenuUnpublishedForWeek(
+        weekMenu,
+        menuPayload.mondayDate,
       );
+      const day = menuNotPublished
+        ? undefined
+        : weekMenu?.days.find(
+            (d) => d.dayOfWeek === selectedDayOfWeek || d.date === selectedIsoDate,
+          );
       const liveStatus = weekMenu
         ? getCanteenLiveStatus(weekMenu, romeNow)
         : { kind: 'closed_today' as const, label: 'Non disponibile' };
       const mealAvailable = Boolean(day?.meals[selectedMeal]?.available);
+      const expectedOpen = Boolean(weekMenu?.schedule[selectedDayOfWeek]?.[selectedMeal]);
       const isFavorite = favorites.includes(meta.id);
-      return { meta, weekMenu, day, liveStatus, mealAvailable, isFavorite };
+      return {
+        meta,
+        weekMenu,
+        day,
+        liveStatus,
+        mealAvailable,
+        menuNotPublished,
+        expectedOpen,
+        isFavorite,
+      };
     })
       .filter((item) => {
         if (!item.weekMenu) return false;
@@ -379,28 +415,55 @@ export function TodayView({
         </div>
       </figure>
 
-      {weeksIndex && weeksIndex.weeks.length > 1 && (
-        <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
           <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
             Vivenda Sett. {menuPayload.vivendaWeekNumber}/4
           </span>
-          <div className="relative">
-            <select
-              aria-label="Seleziona settimana"
-              value={selectedWeekId ?? menuPayload.weekId}
-              onChange={(e) => onSelectWeek(e.target.value)}
-              className="glass-control appearance-none rounded-xl border border-slate-200 bg-white py-1 pl-2.5 pr-7 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-            >
-              {weeksIndex.weeks.map((w) => (
-                <option key={w.weekId} value={w.weekId}>
-                  {w.weekId} ({formatDayMonth(w.mondayDate)}–{formatDayMonth(w.sundayDate)})
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-2 top-1.5 h-3.5 w-3.5 text-slate-400" />
-          </div>
+          {weekNav.isFutureWeek && (
+            <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+              Anteprima
+            </span>
+          )}
         </div>
-      )}
+
+        <div className="glass-control inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-900">
+          <button
+            type="button"
+            onClick={() => weekNav.prevWeekId && onSelectWeek(weekNav.prevWeekId)}
+            disabled={!weekNav.prevWeekId}
+            aria-label="Settimana precedente"
+            title={
+              weekNav.prevWeekId
+                ? `Settimana precedente (${weekNav.prevWeekId})`
+                : 'Nessuna settimana precedente'
+            }
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 active:scale-95 disabled:pointer-events-none disabled:opacity-35 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+
+          <span className="px-1.5 text-xs font-bold tabular-nums text-slate-700 dark:text-slate-200">
+            {menuPayload.weekId} · {formatDayMonth(menuPayload.mondayDate)}–
+            {formatDayMonth(menuPayload.sundayDate)}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => weekNav.nextWeekId && onSelectWeek(weekNav.nextWeekId)}
+            disabled={!weekNav.nextWeekId}
+            aria-label="Settimana successiva"
+            title={
+              weekNav.nextWeekId
+                ? `Settimana successiva (${weekNav.nextWeekId})`
+                : 'Limite anteprima settimane raggiunto'
+            }
+            className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 active:scale-95 disabled:pointer-events-none disabled:opacity-35 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
 
       {isCurrentWeek && romeNow.dayOfWeek === 7 && selectedDayOfWeek !== 7 && (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
@@ -693,7 +756,12 @@ export function TodayView({
             <div className="no-scrollbar flex flex-1 items-center gap-2 overflow-x-auto py-0.5">
               {orderedCards.map((item, idx) => {
                 const selected = viewMode === 'swipe' && idx === safeIndex;
-                const dotColor = getPillDotColor(item.liveStatus, item.mealAvailable);
+                const dotColor = getPillDotColor(
+                  item.liveStatus,
+                  item.mealAvailable,
+                  item.menuNotPublished,
+                  item.expectedOpen,
+                );
                 const dist = distances[item.meta.id];
                 return (
                   <button
@@ -784,30 +852,41 @@ export function TodayView({
                 aria-label="Mense DiSCo"
                 className="snap-carousel no-scrollbar flex items-start overflow-x-auto focus:outline-none"
               >
-                {orderedCards.map(({ meta, weekMenu, day, liveStatus, isFavorite }) => (
-                  <div
-                    key={meta.id}
-                    className="w-full shrink-0 snap-center px-0.5"
-                  >
-                    <CanteenCard
-                      meta={meta}
-                      weekMenu={weekMenu!}
-                      day={day}
-                      selectedMeal={selectedMeal}
-                      liveStatus={liveStatus}
-                      isFavorite={isFavorite}
-                      dietFilter={dietFilter}
-                      excludedAllergens={excludedAllergens}
-                      hideIncompatible={hideIncompatible}
-                      distanceInfo={distances[meta.id] ?? null}
-                      favoriteDishes={favoriteDishes}
-                      onToggleFavorite={onToggleFavorite}
-                      onOpenDish={onOpenDish}
-                      onOpenCanteenInfo={onOpenCanteenInfo}
-                      onSwitchMeal={onSelectMeal}
-                    />
-                  </div>
-                ))}
+                {orderedCards.map(
+                  ({
+                    meta,
+                    weekMenu,
+                    day,
+                    liveStatus,
+                    isFavorite,
+                    menuNotPublished,
+                  }) => (
+                    <div
+                      key={meta.id}
+                      className="w-full shrink-0 snap-center px-0.5"
+                    >
+                      <CanteenCard
+                        meta={meta}
+                        weekMenu={weekMenu!}
+                        day={day}
+                        selectedDayOfWeek={selectedDayOfWeek}
+                        selectedMeal={selectedMeal}
+                        liveStatus={liveStatus}
+                        isFavorite={isFavorite}
+                        menuNotPublished={menuNotPublished}
+                        dietFilter={dietFilter}
+                        excludedAllergens={excludedAllergens}
+                        hideIncompatible={hideIncompatible}
+                        distanceInfo={distances[meta.id] ?? null}
+                        favoriteDishes={favoriteDishes}
+                        onToggleFavorite={onToggleFavorite}
+                        onOpenDish={onOpenDish}
+                        onOpenCanteenInfo={onOpenCanteenInfo}
+                        onSwitchMeal={onSelectMeal}
+                      />
+                    </div>
+                  ),
+                )}
               </div>
 
               {/* Paginazione con frecce comode e pallini */}
@@ -836,7 +915,9 @@ export function TodayView({
                             ? 'w-6 bg-blue-600'
                             : item.mealAvailable
                               ? 'w-2 bg-slate-300 hover:bg-blue-400 dark:bg-slate-700'
-                              : 'w-2 bg-red-300 dark:bg-red-900/70'
+                              : item.menuNotPublished && item.expectedOpen
+                                ? 'w-2 bg-amber-300 dark:bg-amber-800/80'
+                                : 'w-2 bg-red-300 dark:bg-red-900/70'
                         }`}
                       />
                     );
@@ -856,26 +937,37 @@ export function TodayView({
             </div>
           ) : (
             <div className="grid gap-4 lg:grid-cols-2">
-              {orderedCards.map(({ meta, weekMenu, day, liveStatus, isFavorite }) => (
-                <CanteenCard
-                  key={meta.id}
-                  meta={meta}
-                  weekMenu={weekMenu!}
-                  day={day}
-                  selectedMeal={selectedMeal}
-                  liveStatus={liveStatus}
-                  isFavorite={isFavorite}
-                  dietFilter={dietFilter}
-                  excludedAllergens={excludedAllergens}
-                  hideIncompatible={hideIncompatible}
-                  distanceInfo={distances[meta.id] ?? null}
-                  favoriteDishes={favoriteDishes}
-                  onToggleFavorite={onToggleFavorite}
-                  onOpenDish={onOpenDish}
-                  onOpenCanteenInfo={onOpenCanteenInfo}
-                  onSwitchMeal={onSelectMeal}
-                />
-              ))}
+              {orderedCards.map(
+                ({
+                  meta,
+                  weekMenu,
+                  day,
+                  liveStatus,
+                  isFavorite,
+                  menuNotPublished,
+                }) => (
+                  <CanteenCard
+                    key={meta.id}
+                    meta={meta}
+                    weekMenu={weekMenu!}
+                    day={day}
+                    selectedDayOfWeek={selectedDayOfWeek}
+                    selectedMeal={selectedMeal}
+                    liveStatus={liveStatus}
+                    isFavorite={isFavorite}
+                    menuNotPublished={menuNotPublished}
+                    dietFilter={dietFilter}
+                    excludedAllergens={excludedAllergens}
+                    hideIncompatible={hideIncompatible}
+                    distanceInfo={distances[meta.id] ?? null}
+                    favoriteDishes={favoriteDishes}
+                    onToggleFavorite={onToggleFavorite}
+                    onOpenDish={onOpenDish}
+                    onOpenCanteenInfo={onOpenCanteenInfo}
+                    onSwitchMeal={onSelectMeal}
+                  />
+                ),
+              )}
             </div>
           )}
         </>

@@ -5,6 +5,7 @@
 
 import { CANTEENS } from './canteens';
 import { normalizeDishKey } from './dish-db';
+import { isCanteenMenuUnpublishedForWeek } from './weeks';
 import type {
   CanteenId,
   CourseCategory,
@@ -85,7 +86,9 @@ export function findFavoriteMatchesInWeek(
 
   for (const canteen of CANTEENS) {
     const weekMenu = menuPayload.canteens[canteen.id];
-    if (!weekMenu) continue;
+    if (!weekMenu || isCanteenMenuUnpublishedForWeek(weekMenu, menuPayload.mondayDate)) {
+      continue;
+    }
 
     for (const day of weekMenu.days) {
       if (

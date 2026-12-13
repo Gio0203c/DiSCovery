@@ -4,7 +4,7 @@
  * subito l'app e consultare i menù della settimana anche senza connessione internet.
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   readCachedWeekSnapshot,
   readOfflineBundle,
@@ -12,6 +12,7 @@ import {
   writeOfflineBundle,
   type OfflineDataBundle,
 } from '../lib/offline-cache';
+import { buildFutureWeekPayload, getMondayFromIsoWeekId } from '../lib/weeks';
 import type {
   CurrentMenusPayload,
   DieteticDataset,
@@ -198,11 +199,24 @@ export function useMenusData(): MenusDataState {
     void loadAll(false);
   }, [loadAll]);
 
-  /** Carica lo snapshot di una settimana passata, leggendo prima l'eventuale copia offline. */
+  /** Carica lo snapshot di una settimana passata o prepara la vista di una settimana futura. */
   const selectWeek = useCallback(
     async (weekId: string) => {
       setSelectedWeekId(weekId);
+      setError(null);
       if (currentMenus && weekId === currentMenus.weekId) return;
+
+      const isKnownArchived = Boolean(weeksIndex?.weeks.some((w) => w.weekId === weekId));
+      const targetMonday = getMondayFromIsoWeekId(weekId);
+      if (
+        !isKnownArchived &&
+        currentMenus &&
+        targetMonday &&
+        targetMonday > currentMenus.mondayDate
+      ) {
+        return;
+      }
+
       if (weekSnapshots[weekId]) return;
 
       const cachedSnap = readCachedWeekSnapshot(weekId);
@@ -228,24 +242,36 @@ export function useMenusData(): MenusDataState {
         setWeekLoading(false);
       }
     },
-    [currentMenus, weekSnapshots],
+    [currentMenus, weeksIndex, weekSnapshots],
   );
 
-  const activeWeekMenu: CurrentMenusPayload | null = (() => {
+  const activeWeekMenu: CurrentMenusPayload | null = useMemo(() => {
     if (!currentMenus) return null;
     if (!selectedWeekId || selectedWeekId === currentMenus.weekId) return currentMenus;
+
     const snap = weekSnapshots[selectedWeekId];
-    if (!snap) return currentMenus;
-    return {
-      generatedAt: snap.scrapedAt,
-      weekId: snap.weekId,
-      mondayDate: snap.mondayDate,
-      sundayDate: snap.sundayDate,
-      vivendaWeekNumber: snap.vivendaWeekNumber,
-      warnings: {},
-      canteens: snap.canteens as CurrentMenusPayload['canteens'],
-    };
-  })();
+    if (snap) {
+      return {
+        generatedAt: snap.scrapedAt,
+        weekId: snap.weekId,
+        mondayDate: snap.mondayDate,
+        sundayDate: snap.sundayDate,
+        vivendaWeekNumber: snap.vivendaWeekNumber,
+        warnings: {},
+        canteens: snap.canteens as CurrentMenusPayload['canteens'],
+      };
+    }
+
+    const targetMonday = getMondayFromIsoWeekId(selectedWeekId);
+    if (targetMonday && targetMonday > currentMenus.mondayDate) {
+      return (
+        buildFutureWeekPayload(selectedWeekId, currentMenus, vivendaCycle, dietetics) ??
+        currentMenus
+      );
+    }
+
+    return currentMenus;
+  }, [currentMenus, selectedWeekId, weekSnapshots, vivendaCycle, dietetics]);
 
   const lastRefreshAtRef = useRef<number>(0);
 

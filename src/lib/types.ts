@@ -130,8 +130,8 @@ export interface CanteenWeekMenu {
   notes?: string;
   vivendaWeekNumber?: 1 | 2 | 3 | 4;
   days: DayMenu[];
-  /** Indica se i dati arrivano dal sito live, da cache di fallback o dal ciclo statico Vivenda. */
-  sourceStatus: 'live' | 'cached_fallback' | 'static_cycle';
+  /** Indica se i dati arrivano dal sito live, da cache di fallback, dal ciclo statico Vivenda o se non sono ancora pubblicati. */
+  sourceStatus: 'live' | 'cached_fallback' | 'static_cycle' | 'unpublished';
   warning?: string;
 }
 
