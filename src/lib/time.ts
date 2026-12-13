@@ -182,6 +182,18 @@ export function formatDayMonth(isoDate: string): string {
   return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
 }
 
+/** Formatta l'intervallo lunedì–domenica in forma leggibile senza codici ISO (es. `14–20 dic` o `28 dic – 3 gen`). */
+export function formatWeekDateRange(mondayDate: string, sundayDate: string): string {
+  const [y1, m1, d1] = mondayDate.split('-').map(Number);
+  const [y2, m2, d2] = sundayDate.split('-').map(Number);
+  const month1 = ITALIAN_MONTHS_SHORT[m1 - 1] ?? '';
+  const month2 = ITALIAN_MONTHS_SHORT[m2 - 1] ?? '';
+  if (y1 === y2 && m1 === m2) {
+    return `${d1}–${d2} ${month1}`.trim();
+  }
+  return `${d1} ${month1} – ${d2} ${month2}`.trim();
+}
+
 /** Restituisce una stringa relativa leggibile rispetto all'ultimo aggiornamento (es. `5 min fa`). */
 export function formatRelativeSyncTime(isoTimestamp: string, now: Date = new Date()): string {
   const parsed = new Date(isoTimestamp);

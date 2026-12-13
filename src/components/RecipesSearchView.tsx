@@ -889,7 +889,7 @@ export function RecipesSearchView({
                           {formatShortItalianDateWithYear(week.sundayDate)}
                         </p>
                         <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                          {week.weekId} · Vivenda Sett. {week.vivendaWeekNumber} ·{' '}
+                          Vivenda Sett. {week.vivendaWeekNumber} ·{' '}
                           {week.canteenCount} mense
                         </p>
                       </div>

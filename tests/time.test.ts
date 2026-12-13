@@ -5,6 +5,7 @@ import { CANTEEN_BY_ID } from '../src/lib/canteens';
 import { parseCimasHtml } from '../src/lib/cimas-parser';
 import {
   formatShortItalianDateWithYear,
+  formatWeekDateRange,
   getCanteenLiveStatus,
   getDefaultMealForRomeTime,
   getRomeNowParts,
@@ -81,5 +82,7 @@ describe('Rome timezone & live canteen status', () => {
   it("formatta correttamente le date brevi italiane includendo l'anno", () => {
     expect(formatShortItalianDateWithYear('2026-12-12')).toBe('12 dic 2026');
     expect(formatShortItalianDateWithYear('2027-01-05')).toBe('5 gen 2027');
+    expect(formatWeekDateRange('2026-12-14', '2026-12-20')).toBe('14–20 dic');
+    expect(formatWeekDateRange('2026-12-28', '2027-01-03')).toBe('28 dic – 3 gen');
   });
 });
