@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { resolveNextSelectedWeekId } from '../src/hooks/useMenusData';
 import {
   BUNDLE_STORAGE_KEY,
   MAX_CACHED_WEEKS,
@@ -132,5 +133,11 @@ describe('offline-cache', () => {
     expect(readCachedWeekSnapshot('2026-W46', storage)).toBeNull();
     expect(readCachedWeekSnapshot('2026-W47', storage)?.weekId).toBe('2026-W47');
     expect(readCachedWeekSnapshot('2026-W50', storage)?.weekId).toBe('2026-W50');
+  });
+
+  it('aggiorna selectedWeekId alla nuova settimana corrente preservando eventuali selezioni archiviate', () => {
+    expect(resolveNextSelectedWeekId(null, null, '2026-W51')).toBe('2026-W51');
+    expect(resolveNextSelectedWeekId('2026-W50', '2026-W50', '2026-W51')).toBe('2026-W51');
+    expect(resolveNextSelectedWeekId('2026-W49', '2026-W50', '2026-W51')).toBe('2026-W49');
   });
 });

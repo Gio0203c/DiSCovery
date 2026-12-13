@@ -217,15 +217,21 @@ async function main(): Promise<void> {
     }),
   );
 
-  // Determina il lunedì della settimana target dalle date pubblicate dalle sedi CIMAS principali
+  // Determina il lunedì della settimana target scegliendo la settimana più recente pubblicata dalle sedi CIMAS
   let mondayDate = getMondayOfDate(romeNow.isoDate);
+  let latestCimasMonday: string | null = null;
   for (const canteen of CIMAS_CANTEENS) {
     const menu = cimasResults.get(canteen.id);
     const firstValidDay = menu?.days.find((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date));
     if (firstValidDay) {
-      mondayDate = getMondayOfDate(firstValidDay.date);
-      break;
+      const candidateMonday = getMondayOfDate(firstValidDay.date);
+      if (!latestCimasMonday || candidateMonday > latestCimasMonday) {
+        latestCimasMonday = candidateMonday;
+      }
     }
+  }
+  if (latestCimasMonday) {
+    mondayDate = latestCimasMonday;
   }
 
   const sundayDate = addDaysToIso(mondayDate, 6);
@@ -237,7 +243,18 @@ async function main(): Promise<void> {
   for (const canteen of CIMAS_CANTEENS) {
     const live = cimasResults.get(canteen.id);
     if (live) {
-      canteens[canteen.id] = live;
+      const firstValidDay = live.days.find((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date));
+      const canteenMonday = firstValidDay ? getMondayOfDate(firstValidDay.date) : null;
+      if (canteenMonday && canteenMonday < mondayDate) {
+        const staleMsg = `CIMAS mostra ancora la settimana precedente (${live.weekLabel}): nuovo menù non ancora pubblicato.`;
+        warnings[canteen.id] = staleMsg;
+        canteens[canteen.id] = {
+          ...live,
+          warning: staleMsg,
+        };
+      } else {
+        canteens[canteen.id] = live;
+      }
     } else {
       const warnMsg = warnings[canteen.id] ?? 'Sorgente non raggiungibile';
       canteens[canteen.id] = findFallbackCanteenMenu(

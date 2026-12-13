@@ -2,8 +2,8 @@ name: Aggiorna Menù e Deploy
 
 on:
   schedule:
-    # Ogni 3 ore nella fascia diurna (07, 10, 13, 16, 19 CET / +1h CEST), Lun–Sab
-    - cron: '0 6,9,12,15,18 * * 1-6'
+    # Ogni 3 ore dalle 07 alle 22 CET (+1h CEST), tutti i giorni (inclusa la domenica quando CIMAS pubblica i nuovi menù)
+    - cron: '0 6,9,12,15,18,21 * * *'
   workflow_dispatch:
   push:
     branches:

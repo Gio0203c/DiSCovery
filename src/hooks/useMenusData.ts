@@ -40,6 +40,22 @@ export interface MenusDataState {
 }
 
 const REFRESH_COOLDOWN_MS = 10_000;
+const FOREGROUND_SYNC_INTERVAL_MS = 60_000;
+
+/**
+ * Aggiorna la settimana selezionata quando viene pubblicata una nuova settimana corrente,
+ * preservando invece un'eventuale settimana archiviata scelta manualmente dall'utente.
+ */
+export function resolveNextSelectedWeekId(
+  prevSelectedWeekId: string | null,
+  prevCurrentWeekId: string | null,
+  nextCurrentWeekId: string,
+): string {
+  if (!prevSelectedWeekId || prevSelectedWeekId === prevCurrentWeekId) {
+    return nextCurrentWeekId;
+  }
+  return prevSelectedWeekId;
+}
 
 /**
  * Esegue il fetch di un file JSON statico dalla cache locale/CDN.
@@ -90,6 +106,10 @@ export function useMenusData(): MenusDataState {
   );
 
   const hasDataRef = useRef<boolean>(Boolean(initialBundle));
+  const currentWeekIdRef = useRef<string | null>(
+    initialBundle?.currentMenus.weekId ?? null,
+  );
+  const lastSyncAtRef = useRef<number>(0);
 
   const loadAll = useCallback(async (cacheBust = false) => {
     if (typeof navigator !== 'undefined' && !navigator.onLine && hasDataRef.current) {
@@ -99,16 +119,20 @@ export function useMenusData(): MenusDataState {
       return;
     }
 
+    lastSyncAtRef.current = Date.now();
     setLoading(true);
     setError(null);
     try {
       const [menus, db, index, vivenda, dieteticsData] = await Promise.all([
-        fetchJson<CurrentMenusPayload>('./data/menus-current.json', cacheBust),
-        fetchJson<DishDatabase>('./data/dishes-db.json', cacheBust),
-        fetchJson<WeeksIndex>('./data/weeks-index.json', cacheBust),
+        fetchJson<CurrentMenusPayload>('./data/menus-current.json', true),
+        fetchJson<DishDatabase>('./data/dishes-db.json', true),
+        fetchJson<WeeksIndex>('./data/weeks-index.json', true),
         fetchJson<VivendaCyclePayload>('./data/vivenda-cycle.json', cacheBust),
         fetchJson<DieteticDataset>('./data/castro-dietetics.json', cacheBust).catch(() => null),
       ]);
+
+      const prevCurrentWeekId = currentWeekIdRef.current;
+      currentWeekIdRef.current = menus.weekId;
 
       setCurrentMenus(menus);
       setDishesDb(db);
@@ -117,7 +141,9 @@ export function useMenusData(): MenusDataState {
       if (dieteticsData) {
         setDietetics(dieteticsData);
       }
-      setSelectedWeekId((prev) => prev ?? menus.weekId);
+      setSelectedWeekId((prev) =>
+        resolveNextSelectedWeekId(prev, prevCurrentWeekId, menus.weekId),
+      );
       hasDataRef.current = true;
       setUsingCachedFallback(false);
 
@@ -150,11 +176,21 @@ export function useMenusData(): MenusDataState {
       void loadAll(true);
     };
     const onOffline = () => setIsOffline(true);
+    const onVisibilityChange = () => {
+      if (
+        document.visibilityState === 'visible' &&
+        Date.now() - lastSyncAtRef.current >= FOREGROUND_SYNC_INTERVAL_MS
+      ) {
+        void loadAll(false);
+      }
+    };
     window.addEventListener('online', onOnline);
     window.addEventListener('offline', onOffline);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, [loadAll]);
 

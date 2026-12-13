@@ -6,7 +6,7 @@
  * - Strategia cache-first sui bundle immutabili `/assets/` e `/icons/`.
  */
 
-const CACHE_NAME = 'discovery-v13';
+const CACHE_NAME = 'discovery-v14';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -134,10 +134,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Dati JSON dei menù: rete con timeout rapido, fallback alla cache locale se offline
+  // 2. Dati JSON dei menù: rete con timeout rapido e validazione ETag, fallback alla cache locale se offline
   if (url.pathname.includes('/data/') || url.pathname.endsWith('.json')) {
     event.respondWith(
-      fetchWithTimeout(request, 4000)
+      fetchWithTimeout(request, 4000, { cache: 'no-cache' })
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();

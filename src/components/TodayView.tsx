@@ -172,7 +172,7 @@ export function TodayView({
   );
 
   const isCurrentWeek =
-    getMondayOfDate(romeNow.isoDate) === menuPayload.mondayDate;
+    menuPayload.mondayDate >= getMondayOfDate(romeNow.isoDate);
 
   const dayTabs = useMemo(
     () =>

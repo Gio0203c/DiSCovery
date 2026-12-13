@@ -298,7 +298,10 @@ export function CanteenCard({
         {weekMenu.warning && (
           <p className="mb-3 flex items-center gap-1.5 rounded-xl bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
             <AlertTriangle className="h-4 w-4 shrink-0" />
-            <span>Cache: {weekMenu.warning}</span>
+            <span>
+              {weekMenu.sourceStatus === 'cached_fallback' ? 'Cache: ' : ''}
+              {weekMenu.warning}
+            </span>
           </p>
         )}
 
