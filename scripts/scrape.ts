@@ -119,10 +119,12 @@ async function fetchCimasHtml(
   }
 
   const response = await fetch(canteen.sourceUrl, {
+    cache: 'no-store',
     headers: {
       'User-Agent':
         'DiSCovery-MenuBot/1.0 (+https://github.com/Gio0203c/DiSCovery)',
       Accept: 'text/html,application/xhtml+xml',
+      'Cache-Control': 'no-cache',
     },
     signal: AbortSignal.timeout(15000),
   });

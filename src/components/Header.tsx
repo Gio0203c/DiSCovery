@@ -94,8 +94,8 @@ export function Header({
             aria-label="Aggiorna dalla cache"
             title={
               generatedAt
-                ? `Aggiorna dalla cache (sincronizzata ogni 3 ore · ultimo agg. ${formatRelativeSyncTime(generatedAt)})`
-                : 'Aggiorna dalla cache (sincronizzata ogni 3 ore)'
+                ? `Aggiorna dalla cache (sincronizzata ogni 2 ore · ultimo agg. ${formatRelativeSyncTime(generatedAt)})`
+                : 'Aggiorna dalla cache (sincronizzata ogni 2 ore)'
             }
             className="glass-control flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 active:scale-95 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
           >
