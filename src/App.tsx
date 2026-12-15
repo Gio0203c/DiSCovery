@@ -311,6 +311,7 @@ export function App() {
             {activeTab === 'today' && (
               <TodayView
                 menuPayload={activeWeekMenu}
+                dishesById={dishesById}
                 weeksIndex={weeksIndex}
                 currentMondayDate={currentMenus?.mondayDate}
                 romeNow={romeNow}

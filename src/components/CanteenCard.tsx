@@ -39,6 +39,7 @@ import type {
   CourseCategory,
   DayMenu,
   Dish,
+  DishRecord,
   MealType,
 } from '../lib/types';
 
@@ -105,6 +106,7 @@ interface CanteenCardProps {
   meta: CanteenMetadata;
   weekMenu: CanteenWeekMenu;
   day?: DayMenu;
+  dishesById?: Map<string, DishRecord>;
   selectedDayOfWeek: number;
   selectedMeal: MealType;
   liveStatus: CanteenLiveStatus;
@@ -125,10 +127,16 @@ interface CanteenCardProps {
   onSwitchMeal?: (meal: MealType) => void;
 }
 
-function matchesDietFilter(dish: Dish, filter: DietFilter): boolean {
+function matchesDietFilter(
+  dish: Dish,
+  filter: DietFilter,
+  record?: DishRecord,
+): boolean {
   if (filter === 'all') return true;
-  if (filter === 'vegano') return dish.tags.includes('vegano');
-  return dish.tags.includes('vegetariano') || dish.tags.includes('vegano');
+  const hasTag = (tag: 'vegano' | 'vegetariano') =>
+    dish.tags.includes(tag) || Boolean(record?.tags.includes(tag));
+  if (filter === 'vegano') return hasTag('vegano');
+  return hasTag('vegetariano') || hasTag('vegano');
 }
 
 function statusPillClasses(kind: CanteenLiveStatus['kind']): string {
@@ -150,6 +158,7 @@ export function CanteenCard({
   meta,
   weekMenu,
   day,
+  dishesById,
   selectedDayOfWeek,
   selectedMeal,
   liveStatus,
@@ -182,7 +191,8 @@ export function CanteenCard({
 
   const filterDishes = (dishes: Dish[]) =>
     dishes.filter((dish) => {
-      if (!matchesDietFilter(dish, dietFilter)) return false;
+      const record = dishesById?.get(dish.normalizedKey);
+      if (!matchesDietFilter(dish, dietFilter, record)) return false;
       if (hideIncompatible && excludedAllergens.length > 0) {
         const hit = dish.allergens.some((code) => excludedAllergens.includes(code));
         if (hit) return false;
@@ -377,8 +387,14 @@ export function CanteenCard({
                       const hasExcluded = dish.allergens.some((code) =>
                         excludedAllergens.includes(code),
                       );
-                      const isVegan = dish.tags.includes('vegano');
-                      const isVegetarianOnly = !isVegan && dish.tags.includes('vegetariano');
+                      const record = dishesById?.get(dish.normalizedKey);
+                      const isVegan =
+                        dish.tags.includes('vegano') ||
+                        Boolean(record?.tags.includes('vegano'));
+                      const isVegetarianOnly =
+                        !isVegan &&
+                        (dish.tags.includes('vegetariano') ||
+                          Boolean(record?.tags.includes('vegetariano')));
                       const isFavDish = favoriteDishes
                         ? isFavoriteDish(dish.name, favoriteDishes)
                         : false;

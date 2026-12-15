@@ -49,6 +49,7 @@ import type {
   CanteenWeekMenu,
   CurrentMenusPayload,
   Dish,
+  DishRecord,
   MealType,
   WeeksIndex,
 } from '../lib/types';
@@ -66,6 +67,7 @@ const DAY_LABELS = [
 
 interface TodayViewProps {
   menuPayload: CurrentMenusPayload;
+  dishesById?: Map<string, DishRecord>;
   weeksIndex: WeeksIndex | null;
   currentMondayDate?: string;
   romeNow: RomeNowParts;
@@ -112,6 +114,7 @@ function getPillDotColor(
 
 export function TodayView({
   menuPayload,
+  dishesById,
   weeksIndex,
   currentMondayDate,
   romeNow,
@@ -901,6 +904,7 @@ export function TodayView({
                         meta={meta}
                         weekMenu={weekMenu!}
                         day={day}
+                        dishesById={dishesById}
                         selectedDayOfWeek={selectedDayOfWeek}
                         selectedMeal={selectedMeal}
                         liveStatus={liveStatus}
@@ -983,6 +987,7 @@ export function TodayView({
                     meta={meta}
                     weekMenu={weekMenu!}
                     day={day}
+                    dishesById={dishesById}
                     selectedDayOfWeek={selectedDayOfWeek}
                     selectedMeal={selectedMeal}
                     liveStatus={liveStatus}
