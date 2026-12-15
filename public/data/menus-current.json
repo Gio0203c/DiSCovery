@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:49:31.691Z",
+  "generatedAt": "2026-12-15T17:37:18.137Z",
   "weekId": "2026-W51",
   "mondayDate": "2026-12-14",
   "sundayDate": "2026-12-20",
@@ -10,7 +10,7 @@
       "canteenId": "de-lollis",
       "provider": "cimas",
       "weekLabel": "Settimana dal 14 Dicembre 2026 al 19 Dicembre 2026",
-      "hoursText": "Siamo aperti dal lunedì al venerdì, sabato solo pranzo · Pranzo dalle 11:45 alle 15:00 · Cena dalle 18:45 alle 21:00",
+      "hoursText": "Siamo aperti dal lunedì al venerdì, sabato solo pranzo",
       "schedule": {
         "1": {
           "pranzo": {
@@ -2201,7 +2201,7 @@
       "canteenId": "casal-bertone",
       "provider": "cimas",
       "weekLabel": "Settimana dal 14 Dicembre 2026 al 19 Dicembre 2026",
-      "hoursText": "Siamo aperti dal lunedì al sabato · Pranzo dalle 12:00 alle 15:00 · Cena dalle 19:00 alle 21:00",
+      "hoursText": "Pranzo dalle 12:00 alle 15:00 · Cena dalle 19:00 alle 21:00",
       "schedule": {
         "1": {
           "pranzo": {
@@ -4126,7 +4126,7 @@
       "canteenId": "sette-sale",
       "provider": "cimas",
       "weekLabel": "Settimana dal 14 Dicembre 2026 al 18 Dicembre 2026",
-      "hoursText": "Siamo aperti dal lunedì al venerdì · Pranzo dalle 12.00 alle 15:00",
+      "hoursText": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi. Vi auguriamo buone feste! 🎄 Siamo aperti dal lunedì al venerdì · Pranzo dalle 12.00 alle 15:00",
       "schedule": {
         "1": {
           "pranzo": {
@@ -5075,7 +5075,7 @@
       "canteenId": "foro-italico",
       "provider": "cimas",
       "weekLabel": "Settimana dal 14 Dicembre 2026 al 18 Dicembre 2026",
-      "hoursText": "Siamo aperti dal lunedì al venerdì · Pranzo dalle 12.00 alle 15:00",
+      "hoursText": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi. Vi auguriamo buone feste! 🎄 Siamo aperti dal lunedì al venerdì · Pranzo dalle 12.00 alle 15:00",
       "schedule": {
         "1": {
           "pranzo": {
@@ -5932,7 +5932,7 @@
           }
         }
       },
-      "notes": "Ogni giorno saranno disponibili: • Pasta/Riso in bianco o al pomodoro come primo • Piatti freddi a base di formaggi/prosciutto/salmone/uova come secondi • Verdura al vapore e crudites di verdure stagionali come contorni • Frutta o macedonia/yogurt alla frutta o bianco o bianco magro/dessert o dolce (crostata, ciambellone, etc…) 3 volte a settimana E saranno presenti anche i seguenti menù: • MENU GRILL (secondo di carne o pesce alla griglia + contorno di verdure + frutta/yogurt/dessert) • MENU INSALATONA (insalatona piatto unico + frutta/yogurt/dessert) • MENU HAMBURGER (panino con hamburger + patate fritte + frutta/yogurt/dessert) • MENU PIADINA (piadina farcita + patate fritte + frutta/yogurt/dessert) • MENU PIZZA (trancio di pizza + patate fritte + frutta/yogurt/dessert)",
+      "notes": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi. · Vi auguriamo buone feste! 🎄 Ogni giorno saranno disponibili: • Pasta/Riso in bianco o al pomodoro come primo • Piatti freddi a base di formaggi/prosciutto/salmone/uova come secondi • Verdura al vapore e crudites di verdure stagionali come contorni • Frutta o macedonia/yogurt alla frutta o bianco o bianco magro/dessert o dolce (crostata, ciambellone, etc…) 3 volte a settimana E saranno presenti anche i seguenti menù: • MENU GRILL (secondo di carne o pesce alla griglia + contorno di verdure + frutta/yogurt/dessert) • MENU INSALATONA (insalatona piatto unico + frutta/yogurt/dessert) • MENU HAMBURGER (panino con hamburger + patate fritte + frutta/yogurt/dessert) • MENU PIADINA (piadina farcita + patate fritte + frutta/yogurt/dessert) • MENU PIZZA (trancio di pizza + patate fritte + frutta/yogurt/dessert)",
       "days": [
         {
           "date": "2026-12-14",
