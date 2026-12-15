@@ -907,6 +907,7 @@ export function TodayView({
                         dishesById={dishesById}
                         selectedDayOfWeek={selectedDayOfWeek}
                         selectedMeal={selectedMeal}
+                        isSelectedDayToday={selectedIsoDate === romeNow.isoDate}
                         liveStatus={liveStatus}
                         isFavorite={isFavorite}
                         menuNotPublished={menuNotPublished}
@@ -990,6 +991,7 @@ export function TodayView({
                     dishesById={dishesById}
                     selectedDayOfWeek={selectedDayOfWeek}
                     selectedMeal={selectedMeal}
+                    isSelectedDayToday={selectedIsoDate === romeNow.isoDate}
                     liveStatus={liveStatus}
                     isFavorite={isFavorite}
                     menuNotPublished={menuNotPublished}

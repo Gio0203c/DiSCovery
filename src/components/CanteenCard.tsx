@@ -109,6 +109,7 @@ interface CanteenCardProps {
   dishesById?: Map<string, DishRecord>;
   selectedDayOfWeek: number;
   selectedMeal: MealType;
+  isSelectedDayToday?: boolean;
   liveStatus: CanteenLiveStatus;
   isFavorite: boolean;
   menuNotPublished?: boolean;
@@ -161,6 +162,7 @@ export function CanteenCard({
   dishesById,
   selectedDayOfWeek,
   selectedMeal,
+  isSelectedDayToday = true,
   liveStatus,
   isFavorite,
   menuNotPublished = false,
@@ -216,6 +218,45 @@ export function CanteenCard({
     0,
   );
 
+  // Mostra il badge live ("Aperta ora", "Apre tra X min") solo quando si consulta la giornata di oggi;
+  // per gli altri giorni o settimane mostra lo stato reale del turno selezionato.
+  const badgeStatus: {
+    kind: CanteenLiveStatus['kind'];
+    label: string;
+    showWindow: boolean;
+  } = (() => {
+    if (isSelectedDayToday) {
+      return {
+        kind: liveStatus.kind,
+        label: liveStatus.label,
+        showWindow: Boolean(mealWindow),
+      };
+    }
+    if (menuNotPublished && mealWindow) {
+      return {
+        kind: 'closed_now',
+        label: 'In attesa',
+        showWindow: true,
+      };
+    }
+    if (!day || !mealMenu || !mealMenu.available) {
+      return {
+        kind: 'closed_today',
+        label: mealMenu?.closedReason
+          ? 'Chiusa · Festività'
+          : selectedMeal === 'pranzo'
+            ? 'Chiusa a pranzo'
+            : 'Chiusa a cena',
+        showWindow: false,
+      };
+    }
+    return {
+      kind: 'closed_now',
+      label: selectedMeal === 'pranzo' ? 'Pranzo' : 'Cena',
+      showWindow: Boolean(mealWindow),
+    };
+  })();
+
   return (
     <article className="glass-card overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-[#111827]">
       {/* Intestazione della mensa */}
@@ -226,22 +267,24 @@ export function CanteenCard({
           </h3>
           <div className="mt-1 flex flex-wrap items-center gap-1.5">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold ${statusPillClasses(liveStatus.kind)}`}
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold ${statusPillClasses(badgeStatus.kind)}`}
             >
               <span
                 className={`h-2 w-2 rounded-full ${
-                  liveStatus.kind === 'open'
+                  badgeStatus.kind === 'open'
                     ? 'animate-pulse bg-emerald-600 dark:bg-emerald-400'
-                    : liveStatus.kind === 'opening_soon'
+                    : badgeStatus.kind === 'opening_soon'
                       ? 'bg-amber-500'
-                      : liveStatus.kind === 'closed_holiday' ||
-                          liveStatus.kind === 'closed_today'
+                      : badgeStatus.kind === 'closed_holiday' ||
+                          badgeStatus.kind === 'closed_today'
                         ? 'bg-red-600'
                         : 'bg-slate-400'
                 }`}
               />
-              {liveStatus.label}
-              {mealWindow ? ` · ${mealWindow.open}–${mealWindow.close}` : ''}
+              {badgeStatus.label}
+              {badgeStatus.showWindow && mealWindow
+                ? ` · ${mealWindow.open}–${mealWindow.close}`
+                : ''}
             </span>
             {day?.vegetarianDay && (
               <span
