@@ -162,6 +162,31 @@ export function TodayView({
       }),
     [menuPayload, favoriteDishes, selectedDayOfWeek, selectedMeal],
   );
+  const groupedFavoriteMatches = useMemo(() => {
+    const groups = new Map<
+      string,
+      {
+        key: string;
+        dishName: string;
+        canteenIds: CanteenId[];
+      }
+    >();
+    for (const m of dayFavoriteMatches) {
+      const existing = groups.get(m.dish.normalizedKey);
+      if (existing) {
+        if (!existing.canteenIds.includes(m.canteenId)) {
+          existing.canteenIds.push(m.canteenId);
+        }
+      } else {
+        groups.set(m.dish.normalizedKey, {
+          key: m.dish.normalizedKey,
+          dishName: m.matchedFavorite.label || m.dish.name,
+          canteenIds: [m.canteenId],
+        });
+      }
+    }
+    return Array.from(groups.values());
+  }, [dayFavoriteMatches]);
   const [viewMode, setViewMode] = useState<'swipe' | 'grid'>('swipe');
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -713,7 +738,7 @@ export function TodayView({
       ) : (
         <>
           {/* Avviso rapido quando almeno un piatto del cuore compare nel turno selezionato */}
-          {dayFavoriteMatches.length > 0 && (
+          {groupedFavoriteMatches.length > 0 && (
             <div className="rounded-2xl border border-rose-200/90 bg-rose-50/90 px-3 py-2 dark:border-rose-900/60 dark:bg-rose-950/35">
               <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-rose-800 dark:text-rose-200">
                 <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
@@ -722,30 +747,38 @@ export function TodayView({
                   {selectedMeal === 'pranzo' ? 'pranzo' : 'cena'}:
                 </span>
               </div>
-              <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                {dayFavoriteMatches.map((m, idx) => {
-                  const targetIdx = orderedCards.findIndex(
-                    (c) => c.meta.id === m.canteenId,
-                  );
-                  const shortName =
-                    CANTEEN_BY_ID[m.canteenId]?.shortName ?? m.canteenId;
-                  return (
-                    <button
-                      key={`today-fav-${m.canteenId}-${m.dish.normalizedKey}-${idx}`}
-                      type="button"
-                      onClick={() => {
-                        if (viewMode === 'grid') setViewMode('swipe');
-                        if (targetIdx !== -1) scrollToSlide(targetIdx);
-                      }}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-rose-300/80 bg-white/95 px-2.5 py-1 text-xs font-bold text-rose-900 shadow-2xs transition active:scale-95 dark:border-rose-800 dark:bg-slate-900/90 dark:text-rose-200"
-                    >
-                      <span>{m.dish.name}</span>
-                      <span className="text-[11px] font-extrabold text-blue-600 dark:text-blue-400">
-                        · {shortName}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="space-y-1.5">
+                {groupedFavoriteMatches.map((group) => (
+                  <div
+                    key={`today-fav-${group.key}`}
+                    className="flex flex-wrap items-center gap-1.5"
+                  >
+                    <span className="text-xs font-bold text-rose-950 dark:text-rose-100">
+                      {group.dishName}
+                    </span>
+                    {group.canteenIds.map((canteenId) => {
+                      const targetIdx = orderedCards.findIndex(
+                        (c) => c.meta.id === canteenId,
+                      );
+                      const shortName =
+                        CANTEEN_BY_ID[canteenId]?.shortName ?? canteenId;
+                      return (
+                        <button
+                          key={`today-fav-${group.key}-${canteenId}`}
+                          type="button"
+                          onClick={() => {
+                            if (viewMode === 'grid') setViewMode('swipe');
+                            if (targetIdx !== -1) scrollToSlide(targetIdx);
+                          }}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-rose-300/80 bg-white/95 px-2 py-0.5 text-[11px] font-extrabold text-blue-600 shadow-2xs transition active:scale-95 dark:border-rose-800 dark:bg-slate-900/90 dark:text-blue-400"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+                          <span>{shortName}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
             </div>
           )}
