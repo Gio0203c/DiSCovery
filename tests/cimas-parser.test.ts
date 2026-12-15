@@ -209,4 +209,24 @@ describe('parseCimasHtml', () => {
     expect(risotto).toBeDefined();
     expect(risotto?.allergens).toEqual([1, 7, 8, 12]);
   });
+
+  it('gestisce refusi CIMAS come 150kcqal e 1-101-3-6-7-2-4-14', () => {
+    const html = loadFixture('sette-sale.html').replace(
+      /Arrosto di maiale al marsala[\s\S]*?<\/li>/,
+      'Pennette al salmone 1-101-3-6-7-2-4-14</li><li>Broccoli BIO ripassati 150kcqal</li>',
+    );
+    const menu = parseCimasHtml(html, CANTEEN_BY_ID['sette-sale']);
+    const dishes = getAllDishes(menu);
+
+    const salmone = dishes.find((d) => d.name.startsWith('Pennette al salmone'));
+    expect(salmone).toBeDefined();
+    expect(salmone?.name).toBe('Pennette al salmone');
+    expect(salmone?.allergens).toEqual([1, 2, 3, 4, 6, 7, 10, 14]);
+
+    const broccoli = dishes.find((d) => d.name.startsWith('Broccoli BIO ripassati'));
+    expect(broccoli).toBeDefined();
+    expect(broccoli?.name).toBe('Broccoli BIO ripassati');
+    expect(broccoli?.kcal).toBe(150);
+    expect(broccoli?.tags).toContain('bio');
+  });
 });

@@ -148,6 +148,19 @@ function extractTrailingAllergens(text: string): { textWithoutAllergens: string;
       } else {
         return { textWithoutAllergens: text, allergens: [] };
       }
+    } else if (hasSeparator && token.length === 3) {
+      // Gestisce refusi occasionali di CIMAS come "101" al posto di "10-1" dentro la lista allergeni
+      const firstTwo = Number(token.slice(0, 2));
+      const lastOne = Number(token.slice(2));
+      const firstOne = Number(token[0]);
+      const lastTwo = Number(token.slice(1));
+      if (firstTwo >= 10 && firstTwo <= 14 && lastOne >= 1 && lastOne <= 9) {
+        parsed.push(firstTwo, lastOne);
+      } else if (firstOne >= 1 && firstOne <= 9 && lastTwo >= 10 && lastTwo <= 14) {
+        parsed.push(firstOne, lastTwo);
+      } else {
+        return { textWithoutAllergens: text, allergens: [] };
+      }
     } else {
       return { textWithoutAllergens: text, allergens: [] };
     }
@@ -190,9 +203,9 @@ export function parseCimasDishElement($: cheerio.CheerioAPI, liEl: CheerioNode):
   let working = cleanSpaces($clone.text());
   if (!working) return null;
 
-  // Estrae le calorie (gestisce anche refusi come "260ckal", maiuscole "340KCAL" o "(350kcal)")
+  // Estrae le calorie (gestisce anche refusi come "260ckal", "150kcqal", maiuscole "340KCAL" o "(350kcal)")
   let kcal: number | undefined;
-  const kcalRegex = /(?:\(\s*)?(\d{2,4})\s*(?:kcal|ckal)(?:\s*\))?/gi;
+  const kcalRegex = /(?:\(\s*)?(\d{2,4})\s*(?:kcal|ckal|kcqal)(?:\s*\))?/gi;
   working = working.replace(kcalRegex, (_, digits: string) => {
     const parsed = Number(digits);
     if (parsed >= 20 && parsed <= 3000) {

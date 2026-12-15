@@ -3,8 +3,8 @@
   "mondayDate": "2026-12-14",
   "sundayDate": "2026-12-20",
   "vivendaWeekNumber": 3,
-  "scrapedAt": "2026-12-14T08:47:49.591Z",
-  "contentHash": "c8bd467d8df94b2e64b8dbe21afc8628c026153eb715789e57f70c0b7facaf32",
+  "scrapedAt": "2026-12-15T04:49:31.691Z",
+  "contentHash": "d227c287c10403bfacbef13f8caba97b2453cc23961d52283d13755aa197e339",
   "canteens": {
     "de-lollis": {
       "canteenId": "de-lollis",
@@ -2628,18 +2628,18 @@
                       "raw": "Pasta con i totani 1/6/10/13/2/4/14/12"
                     },
                     {
-                      "name": "Pasta alla gricia",
-                      "normalizedKey": "pasta alla gricia",
+                      "name": "Pasta alla Gorgonzola e Noci",
+                      "normalizedKey": "pasta alla gorgonzola e noci",
                       "tags": [],
                       "allergens": [
                         1,
                         6,
+                        7,
                         10,
-                        12,
                         13
                       ],
                       "isGeneric": false,
-                      "raw": "Pasta alla gricia 1/6/10/12/13"
+                      "raw": "Pasta alla Gorgonzola e Noci 1/6/10/13/7"
                     },
                     {
                       "name": "Pasta e fagioli BIO",
@@ -2795,22 +2795,21 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Pasta con gamberi e zucca",
-                      "normalizedKey": "pasta con gamberi e zucca",
+                      "name": "Pasta con le Cozze",
+                      "normalizedKey": "pasta con le cozze",
                       "tags": [],
                       "allergens": [
                         1,
                         2,
                         4,
                         6,
-                        9,
                         10,
                         12,
                         13,
                         14
                       ],
                       "isGeneric": false,
-                      "raw": "Pasta con gamberi e zucca 1/6/10/13/9/12/2/4/14"
+                      "raw": "Pasta con le Cozze 1/6/10/13/12/2/4/14"
                     },
                     {
                       "name": "Pasta in salsa rosa",
@@ -4248,12 +4247,12 @@
                       "raw": "Polpettine di tacchino al rosmarino 12-9-3-7"
                     },
                     {
-                      "name": "Fettina di manzo",
-                      "normalizedKey": "fettina di manzo",
+                      "name": "Paillard ai ferri",
+                      "normalizedKey": "paillard ai ferri",
                       "tags": [],
                       "allergens": [],
                       "isGeneric": false,
-                      "raw": "Fettina di manzo"
+                      "raw": "Paillard ai ferri"
                     },
                     {
                       "name": "Soavelli pomodoro e mozzarella",
@@ -4758,10 +4757,19 @@
                       "raw": "Fettuccine ai funghi 12-9-1-3-2-4-14-6-10-8-7-12-11"
                     },
                     {
-                      "name": "Pennette al salmone 1-101-3-6-7-2-4-14",
-                      "normalizedKey": "pennette al salmone 1 101 3 6 7 2 4 14",
+                      "name": "Pennette al salmone",
+                      "normalizedKey": "pennette al salmone",
                       "tags": [],
-                      "allergens": [],
+                      "allergens": [
+                        1,
+                        2,
+                        3,
+                        4,
+                        6,
+                        7,
+                        10,
+                        14
+                      ],
                       "isGeneric": false,
                       "raw": "Pennette al salmone 1-101-3-6-7-2-4-14"
                     },
@@ -5716,12 +5724,13 @@
                       "raw": "Patate al rosmarino 200kcal"
                     },
                     {
-                      "name": "Broccoli BIO ripassati 150kcqal",
-                      "normalizedKey": "broccoli ripassati 150kcqal",
+                      "name": "Broccoli BIO ripassati",
+                      "normalizedKey": "broccoli ripassati",
                       "tags": [
                         "bio"
                       ],
                       "allergens": [],
+                      "kcal": 150,
                       "isGeneric": false,
                       "raw": "Broccoli BIO ripassati 150kcqal"
                     }

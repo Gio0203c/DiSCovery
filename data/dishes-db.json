@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T08:47:49.591Z",
+  "generatedAt": "2026-12-15T04:49:31.691Z",
   "stats": {
-    "uniqueDishes": 535,
+    "uniqueDishes": 533,
     "totalAppearances": 942,
     "archivedWeeks": 2,
-    "dbSizeBytes": 264698
+    "dbSizeBytes": 264043
   },
   "dishes": [
     {
@@ -3208,6 +3208,59 @@
       "isGeneric": false
     },
     {
+      "id": "broccoli ripassati",
+      "name": "Broccoli BIO ripassati",
+      "variants": [
+        "Broccoli BIO ripassati",
+        "Broccoli ripassati"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "de-lollis",
+        "sette-sale",
+        "foro-italico"
+      ],
+      "totalCount": 3,
+      "countByCanteen": {
+        "de-lollis": 1,
+        "sette-sale": 1,
+        "foro-italico": 1
+      },
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "recentDates": [
+        {
+          "date": "2026-12-17",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-17",
+          "canteenId": "foro-italico",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-17",
+          "canteenId": "sette-sale",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 150,
+        "max": 150
+      },
+      "allergens": [],
+      "tags": [
+        "bio"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "cannellini ad insalata",
       "name": "Cannellini ad insalata",
       "variants": [
@@ -3723,63 +3776,6 @@
       "isGeneric": false
     },
     {
-      "id": "pasta alla gricia",
-      "name": "Pasta alla gricia",
-      "variants": [
-        "Pasta alla gricia"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "casal-bertone",
-        "castro-laurenziano",
-        "roma-tre"
-      ],
-      "totalCount": 3,
-      "countByCanteen": {
-        "casal-bertone": 1,
-        "castro-laurenziano": 1,
-        "roma-tre": 1
-      },
-      "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-15",
-      "recentDates": [
-        {
-          "date": "2026-12-15",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-14",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-14",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "kcalRange": {
-        "min": 521,
-        "max": 521
-      },
-      "allergens": [
-        1,
-        6,
-        7,
-        10,
-        12,
-        13
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
       "id": "pasta cacio e pepe",
       "name": "Pasta cacio e pepe",
       "variants": [
@@ -4002,6 +3998,67 @@
         "max": 230
       },
       "allergens": [],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "pennette al salmone",
+      "name": "Pennette al salmone",
+      "variants": [
+        "Pennette al salmone"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "de-lollis",
+        "sette-sale",
+        "foro-italico"
+      ],
+      "totalCount": 3,
+      "countByCanteen": {
+        "de-lollis": 1,
+        "sette-sale": 1,
+        "foro-italico": 1
+      },
+      "firstSeen": "2026-12-17",
+      "lastSeen": "2026-12-17",
+      "recentDates": [
+        {
+          "date": "2026-12-17",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-17",
+          "canteenId": "foro-italico",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-17",
+          "canteenId": "sette-sale",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 400,
+        "max": 400
+      },
+      "allergens": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        10,
+        12,
+        13,
+        14
+      ],
       "tags": [],
       "isGeneric": false
     },
@@ -4625,51 +4682,6 @@
         12
       ],
       "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "broccoli ripassati",
-      "name": "Broccoli BIO ripassati",
-      "variants": [
-        "Broccoli BIO ripassati",
-        "Broccoli ripassati"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "de-lollis",
-        "sette-sale"
-      ],
-      "totalCount": 2,
-      "countByCanteen": {
-        "de-lollis": 1,
-        "sette-sale": 1
-      },
-      "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-17",
-          "canteenId": "sette-sale",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "kcalRange": {
-        "min": 150,
-        "max": 150
-      },
-      "allergens": [],
-      "tags": [
-        "bio"
-      ],
       "isGeneric": false
     },
     {
@@ -6753,6 +6765,51 @@
       "isGeneric": false
     },
     {
+      "id": "pasta alla gricia",
+      "name": "Pasta alla gricia",
+      "variants": [
+        "Pasta alla gricia"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-14",
+      "lastSeen": "2026-12-14",
+      "recentDates": [
+        {
+          "date": "2026-12-14",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-14",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 521,
+        "max": 521
+      },
+      "allergens": [
+        1,
+        7
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "pasta alla norcina",
       "name": "Pasta alla norcina",
       "variants": [
@@ -7092,6 +7149,52 @@
         10,
         12,
         13
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta con le cozze",
+      "name": "Pasta con le cozze",
+      "variants": [
+        "Pasta con le cozze",
+        "Pasta con le Cozze"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "casal-bertone"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "casal-bertone": 2
+      },
+      "firstSeen": "2026-12-15",
+      "lastSeen": "2026-12-18",
+      "recentDates": [
+        {
+          "date": "2026-12-18",
+          "canteenId": "casal-bertone",
+          "meal": "cena",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-15",
+          "canteenId": "casal-bertone",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        2,
+        4,
+        6,
+        10,
+        12,
+        13,
+        14
       ],
       "tags": [],
       "isGeneric": false
@@ -7630,59 +7733,6 @@
       "allergens": [
         1,
         7
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "pennette al salmone",
-      "name": "Pennette al salmone",
-      "variants": [
-        "Pennette al salmone"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "de-lollis",
-        "foro-italico"
-      ],
-      "totalCount": 2,
-      "countByCanteen": {
-        "de-lollis": 1,
-        "foro-italico": 1
-      },
-      "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-17",
-          "canteenId": "foro-italico",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "kcalRange": {
-        "min": 400,
-        "max": 400
-      },
-      "allergens": [
-        1,
-        2,
-        3,
-        4,
-        6,
-        7,
-        10,
-        12,
-        13,
-        14
       ],
       "tags": [],
       "isGeneric": false
@@ -10019,38 +10069,6 @@
       "isGeneric": false
     },
     {
-      "id": "broccoli ripassati 150kcqal",
-      "name": "Broccoli BIO ripassati 150kcqal",
-      "variants": [
-        "Broccoli BIO ripassati 150kcqal"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "foro-italico"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "foro-italico": 1
-      },
-      "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "foro-italico",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "allergens": [],
-      "tags": [
-        "bio"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "burger vegano",
       "name": "Burger vegano",
       "variants": [
@@ -11694,36 +11712,6 @@
         7,
         14
       ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "fettina di manzo",
-      "name": "Fettina di manzo",
-      "variants": [
-        "Fettina di manzo"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "sette-sale"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "sette-sale": 1
-      },
-      "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-14",
-      "recentDates": [
-        {
-          "date": "2026-12-14",
-          "canteenId": "sette-sale",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [],
       "tags": [],
       "isGeneric": false
     },
@@ -14195,6 +14183,36 @@
       "isGeneric": false
     },
     {
+      "id": "paillard ai ferri",
+      "name": "Paillard ai ferri",
+      "variants": [
+        "Paillard ai ferri"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "sette-sale"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "sette-sale": 1
+      },
+      "firstSeen": "2026-12-14",
+      "lastSeen": "2026-12-14",
+      "recentDates": [
+        {
+          "date": "2026-12-14",
+          "canteenId": "sette-sale",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "panini con hamburger",
       "name": "Panini con Hamburger",
       "variants": [
@@ -14942,6 +14960,42 @@
       "isGeneric": false
     },
     {
+      "id": "pasta alla gorgonzola e noci",
+      "name": "Pasta alla Gorgonzola e Noci",
+      "variants": [
+        "Pasta alla Gorgonzola e Noci"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "casal-bertone"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "casal-bertone": 1
+      },
+      "firstSeen": "2026-12-15",
+      "lastSeen": "2026-12-15",
+      "recentDates": [
+        {
+          "date": "2026-12-15",
+          "canteenId": "casal-bertone",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        6,
+        7,
+        10,
+        13
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "pasta alla papalina",
       "name": "Pasta alla papalina",
       "variants": [
@@ -15317,46 +15371,6 @@
       "isGeneric": false
     },
     {
-      "id": "pasta con gamberi e zucca",
-      "name": "Pasta con gamberi e zucca",
-      "variants": [
-        "Pasta con gamberi e zucca"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "casal-bertone"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "casal-bertone": 1
-      },
-      "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-15",
-      "recentDates": [
-        {
-          "date": "2026-12-15",
-          "canteenId": "casal-bertone",
-          "meal": "cena",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        2,
-        4,
-        6,
-        9,
-        10,
-        12,
-        13,
-        14
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
       "id": "pasta con i totani",
       "name": "Pasta con i totani",
       "variants": [
@@ -15427,45 +15441,6 @@
         10,
         12,
         13
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta con le cozze",
-      "name": "Pasta con le cozze",
-      "variants": [
-        "Pasta con le cozze"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "casal-bertone"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "casal-bertone": 1
-      },
-      "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-18",
-      "recentDates": [
-        {
-          "date": "2026-12-18",
-          "canteenId": "casal-bertone",
-          "meal": "cena",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        2,
-        4,
-        6,
-        10,
-        12,
-        13,
-        14
       ],
       "tags": [],
       "isGeneric": false
@@ -16569,36 +16544,6 @@
       "tags": [
         "regionale"
       ],
-      "isGeneric": false
-    },
-    {
-      "id": "pennette al salmone 1 101 3 6 7 2 4 14",
-      "name": "Pennette al salmone 1-101-3-6-7-2-4-14",
-      "variants": [
-        "Pennette al salmone 1-101-3-6-7-2-4-14"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "sette-sale"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "sette-sale": 1
-      },
-      "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "sette-sale",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [],
-      "tags": [],
       "isGeneric": false
     },
     {
