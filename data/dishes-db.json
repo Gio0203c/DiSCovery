@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T11:48:02.625Z",
+  "generatedAt": "2026-12-17T18:31:43.402Z",
   "stats": {
     "uniqueDishes": 509,
     "totalAppearances": 906,
     "archivedWeeks": 2,
-    "dbSizeBytes": 251952
+    "dbSizeBytes": 251978
   },
   "dishes": [
     {
@@ -6420,6 +6420,60 @@
       "isGeneric": false
     },
     {
+      "id": "pasta al tonno",
+      "name": "Pasta al tonno",
+      "variants": [
+        "Pasta al tonno"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "casal-bertone",
+        "coni",
+        "roma-tre",
+        "castro-laurenziano"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "casal-bertone": 1,
+        "coni": 1
+      },
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "recentDates": [
+        {
+          "date": "2026-12-18",
+          "canteenId": "casal-bertone",
+          "meal": "cena",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-18",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 434,
+        "max": 434
+      },
+      "allergens": [
+        1,
+        2,
+        4,
+        6,
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "pasta all'amatriciana",
       "name": "Pasta all'amatriciana",
       "variants": [
@@ -6896,52 +6950,6 @@
         10,
         12,
         13
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta con le cozze",
-      "name": "Pasta con le cozze",
-      "variants": [
-        "Pasta con le cozze",
-        "Pasta con le Cozze"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "casal-bertone"
-      ],
-      "totalCount": 2,
-      "countByCanteen": {
-        "casal-bertone": 2
-      },
-      "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-18",
-      "recentDates": [
-        {
-          "date": "2026-12-18",
-          "canteenId": "casal-bertone",
-          "meal": "cena",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-15",
-          "canteenId": "casal-bertone",
-          "meal": "cena",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        2,
-        4,
-        6,
-        10,
-        12,
-        13,
-        14
       ],
       "tags": [],
       "isGeneric": false
@@ -14287,43 +14295,39 @@
       "isGeneric": false
     },
     {
-      "id": "pasta al tonno",
-      "name": "Pasta al tonno",
+      "id": "pasta al sugo di merluzzo",
+      "name": "Pasta al sugo di Merluzzo",
       "variants": [
-        "Pasta al tonno"
+        "Pasta al sugo di Merluzzo"
       ],
       "courses": [
         "primi"
       ],
       "canteens": [
-        "coni",
-        "roma-tre",
-        "castro-laurenziano"
+        "casal-bertone"
       ],
       "totalCount": 1,
       "countByCanteen": {
-        "coni": 1
+        "casal-bertone": 1
       },
       "firstSeen": "2026-12-18",
       "lastSeen": "2026-12-18",
       "recentDates": [
         {
           "date": "2026-12-18",
-          "canteenId": "coni",
+          "canteenId": "casal-bertone",
           "meal": "pranzo",
           "course": "primi"
         }
       ],
-      "kcalRange": {
-        "min": 434,
-        "max": 434
-      },
       "allergens": [
         1,
         2,
         4,
-        9,
+        6,
+        10,
         12,
+        13,
         14
       ],
       "tags": [],
@@ -14854,6 +14858,45 @@
       "isGeneric": false
     },
     {
+      "id": "pasta con le cozze",
+      "name": "Pasta con le Cozze",
+      "variants": [
+        "Pasta con le Cozze"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "casal-bertone"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "casal-bertone": 1
+      },
+      "firstSeen": "2026-12-15",
+      "lastSeen": "2026-12-15",
+      "recentDates": [
+        {
+          "date": "2026-12-15",
+          "canteenId": "casal-bertone",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        2,
+        4,
+        6,
+        10,
+        12,
+        13,
+        14
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "pasta con le seppie",
       "name": "Pasta con le Seppie",
       "variants": [
@@ -15147,46 +15190,6 @@
         6,
         10,
         12,
-        13,
-        14
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta con tonno e olive",
-      "name": "Pasta con tonno e olive",
-      "variants": [
-        "Pasta con tonno e olive"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "casal-bertone"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "casal-bertone": 1
-      },
-      "firstSeen": "2026-12-18",
-      "lastSeen": "2026-12-18",
-      "recentDates": [
-        {
-          "date": "2026-12-18",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        2,
-        4,
-        5,
-        6,
-        7,
-        10,
         13,
         14
       ],

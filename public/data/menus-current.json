@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T11:48:02.625Z",
+  "generatedAt": "2026-12-17T18:31:43.402Z",
   "weekId": "2026-W51",
   "mondayDate": "2026-12-14",
   "sundayDate": "2026-12-20",
@@ -3626,22 +3626,21 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Pasta con tonno e olive",
-                      "normalizedKey": "pasta con tonno e olive",
+                      "name": "Pasta al sugo di Merluzzo",
+                      "normalizedKey": "pasta al sugo di merluzzo",
                       "tags": [],
                       "allergens": [
                         1,
                         2,
                         4,
-                        5,
                         6,
-                        7,
                         10,
+                        12,
                         13,
                         14
                       ],
                       "isGeneric": false,
-                      "raw": "Pasta con tonno e olive 1/2/4/14/6/10/13/7/5"
+                      "raw": "Pasta al sugo di Merluzzo 1/6/10/13/2/4/14/12"
                     },
                     {
                       "name": "Pasta con la zucca",
@@ -3815,8 +3814,8 @@
                       "raw": "Pasta al ragù bianco 1/6/10/13/9/12"
                     },
                     {
-                      "name": "Pasta con le cozze",
-                      "normalizedKey": "pasta con le cozze",
+                      "name": "Pasta al tonno",
+                      "normalizedKey": "pasta al tonno",
                       "tags": [],
                       "allergens": [
                         1,
@@ -3829,7 +3828,7 @@
                         14
                       ],
                       "isGeneric": false,
-                      "raw": "Pasta con le cozze 1/6/10/13/12/4/2/14"
+                      "raw": "Pasta al tonno 1/6/10/13/12/4/2/14"
                     },
                     {
                       "name": "Minestra",
