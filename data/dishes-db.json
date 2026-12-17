@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T04:49:31.691Z",
+  "generatedAt": "2026-12-17T11:48:02.625Z",
   "stats": {
-    "uniqueDishes": 533,
-    "totalAppearances": 942,
+    "uniqueDishes": 509,
+    "totalAppearances": 906,
     "archivedWeeks": 2,
-    "dbSizeBytes": 264043
+    "dbSizeBytes": 251952
   },
   "dishes": [
     {
@@ -904,111 +904,6 @@
       "isGeneric": false
     },
     {
-      "id": "pasta e fagioli",
-      "name": "Pasta e fagioli",
-      "variants": [
-        "Pasta e fagioli",
-        "Pasta e Fagioli",
-        "Pasta e fagioli BIO"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "casal-bertone",
-        "castro-laurenziano",
-        "roma-tre",
-        "de-lollis",
-        "foro-italico",
-        "citta-metropolitana"
-      ],
-      "totalCount": 9,
-      "countByCanteen": {
-        "casal-bertone": 2,
-        "castro-laurenziano": 2,
-        "roma-tre": 2,
-        "de-lollis": 1,
-        "foro-italico": 1,
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-17",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-17",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-15",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-15",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-15",
-          "canteenId": "foro-italico",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-12",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-10",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-10",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "kcalRange": {
-        "min": 301,
-        "max": 370
-      },
-      "allergens": [
-        1,
-        6,
-        9,
-        10,
-        11,
-        12,
-        13
-      ],
-      "tags": [
-        "bio",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "insalata verde",
       "name": "Insalata verde",
       "variants": [
@@ -1164,6 +1059,103 @@
         13
       ],
       "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta e fagioli",
+      "name": "Pasta e fagioli",
+      "variants": [
+        "Pasta e fagioli",
+        "Pasta e Fagioli",
+        "Pasta e fagioli BIO"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "casal-bertone",
+        "castro-laurenziano",
+        "roma-tre",
+        "de-lollis",
+        "foro-italico"
+      ],
+      "totalCount": 8,
+      "countByCanteen": {
+        "casal-bertone": 2,
+        "castro-laurenziano": 2,
+        "roma-tre": 2,
+        "de-lollis": 1,
+        "foro-italico": 1
+      },
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-17",
+      "recentDates": [
+        {
+          "date": "2026-12-17",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-17",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-15",
+          "canteenId": "casal-bertone",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-15",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-15",
+          "canteenId": "foro-italico",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-12",
+          "canteenId": "casal-bertone",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-10",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-10",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 301,
+        "max": 370
+      },
+      "allergens": [
+        1,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "tags": [
+        "bio",
+        "vegetariano"
+      ],
       "isGeneric": false
     },
     {
@@ -1817,332 +1809,6 @@
       "isGeneric": false
     },
     {
-      "id": "ceci al rosmarino",
-      "name": "Ceci al rosmarino",
-      "variants": [
-        "Ceci al rosmarino",
-        "Ceci al rosmarino BIO",
-        "Ceci BIO al rosmarino"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "de-lollis",
-        "foro-italico",
-        "citta-metropolitana",
-        "castro-laurenziano",
-        "roma-tre"
-      ],
-      "totalCount": 6,
-      "countByCanteen": {
-        "de-lollis": 2,
-        "foro-italico": 1,
-        "citta-metropolitana": 1,
-        "castro-laurenziano": 1,
-        "roma-tre": 1
-      },
-      "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-16",
-      "recentDates": [
-        {
-          "date": "2026-12-16",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-16",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-16",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-16",
-          "canteenId": "foro-italico",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-16",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-11",
-          "canteenId": "de-lollis",
-          "meal": "cena",
-          "course": "contorni"
-        }
-      ],
-      "kcalRange": {
-        "min": 200,
-        "max": 204
-      },
-      "allergens": [
-        1,
-        6,
-        9,
-        10,
-        11,
-        13
-      ],
-      "tags": [
-        "bio",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "fagioli all'uccelletto",
-      "name": "Fagioli all'uccelletto",
-      "variants": [
-        "Fagioli all'uccelletto",
-        "Fagioli BIO all'uccelletto"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "de-lollis",
-        "casal-bertone",
-        "sette-sale",
-        "foro-italico",
-        "citta-metropolitana"
-      ],
-      "totalCount": 6,
-      "countByCanteen": {
-        "de-lollis": 2,
-        "casal-bertone": 1,
-        "sette-sale": 1,
-        "foro-italico": 1,
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-17",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-17",
-          "canteenId": "sette-sale",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-15",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-15",
-          "canteenId": "foro-italico",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-14",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "kcalRange": {
-        "min": 200,
-        "max": 200
-      },
-      "allergens": [
-        1,
-        2,
-        3,
-        6,
-        9,
-        10,
-        11,
-        13
-      ],
-      "tags": [
-        "bio"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "lenticchie in umido",
-      "name": "Lenticchie in umido",
-      "variants": [
-        "Lenticchie BIO in umido",
-        "Lenticchie in umido",
-        "Lenticchie in umido BIO"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "de-lollis",
-        "citta-metropolitana",
-        "castro-laurenziano",
-        "roma-tre"
-      ],
-      "totalCount": 6,
-      "countByCanteen": {
-        "de-lollis": 3,
-        "citta-metropolitana": 1,
-        "castro-laurenziano": 1,
-        "roma-tre": 1
-      },
-      "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-15",
-      "recentDates": [
-        {
-          "date": "2026-12-15",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-14",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-14",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-14",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-10",
-          "canteenId": "de-lollis",
-          "meal": "cena",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-09",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "kcalRange": {
-        "min": 200,
-        "max": 207
-      },
-      "allergens": [
-        1,
-        6,
-        9,
-        10,
-        11,
-        13
-      ],
-      "tags": [
-        "bio",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "patate al forno",
-      "name": "Patate al forno",
-      "variants": [
-        "Patate al forno",
-        "Patate al forno BIO"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "de-lollis",
-        "casal-bertone",
-        "foro-italico",
-        "citta-metropolitana",
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 6,
-      "countByCanteen": {
-        "de-lollis": 2,
-        "casal-bertone": 1,
-        "foro-italico": 2,
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-14",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-14",
-          "canteenId": "foro-italico",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-12",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-11",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-11",
-          "canteenId": "foro-italico",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "kcalRange": {
-        "min": 183,
-        "max": 260
-      },
-      "allergens": [],
-      "tags": [
-        "bio",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "piselli al tegame",
       "name": "Piselli al tegame",
       "variants": [
@@ -2221,6 +1887,82 @@
       "isGeneric": false
     },
     {
+      "id": "ceci al rosmarino",
+      "name": "Ceci al rosmarino",
+      "variants": [
+        "Ceci al rosmarino",
+        "Ceci al rosmarino BIO",
+        "Ceci BIO al rosmarino"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "de-lollis",
+        "foro-italico",
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 5,
+      "countByCanteen": {
+        "de-lollis": 2,
+        "foro-italico": 1,
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-16",
+      "recentDates": [
+        {
+          "date": "2026-12-16",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-16",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-16",
+          "canteenId": "foro-italico",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-16",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-11",
+          "canteenId": "de-lollis",
+          "meal": "cena",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 200,
+        "max": 204
+      },
+      "allergens": [
+        1,
+        6,
+        9,
+        10,
+        11,
+        13
+      ],
+      "tags": [
+        "bio",
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "cicoria",
       "name": "Cicoria",
       "variants": [
@@ -2282,6 +2024,82 @@
       "tags": [
         "surgelato",
         "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "fagioli all'uccelletto",
+      "name": "Fagioli BIO all'uccelletto",
+      "variants": [
+        "Fagioli all'uccelletto",
+        "Fagioli BIO all'uccelletto"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "de-lollis",
+        "casal-bertone",
+        "sette-sale",
+        "foro-italico"
+      ],
+      "totalCount": 5,
+      "countByCanteen": {
+        "de-lollis": 2,
+        "casal-bertone": 1,
+        "sette-sale": 1,
+        "foro-italico": 1
+      },
+      "firstSeen": "2026-12-15",
+      "lastSeen": "2026-12-17",
+      "recentDates": [
+        {
+          "date": "2026-12-17",
+          "canteenId": "casal-bertone",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-17",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-17",
+          "canteenId": "sette-sale",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-15",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-15",
+          "canteenId": "foro-italico",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 200,
+        "max": 200
+      },
+      "allergens": [
+        1,
+        2,
+        3,
+        6,
+        9,
+        10,
+        11,
+        13
+      ],
+      "tags": [
+        "bio"
       ],
       "isGeneric": false
     },
@@ -2350,6 +2168,80 @@
       "tags": [
         "bio",
         "surgelato",
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "lenticchie in umido",
+      "name": "Lenticchie BIO in umido",
+      "variants": [
+        "Lenticchie BIO in umido",
+        "Lenticchie in umido",
+        "Lenticchie in umido BIO"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "de-lollis",
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 5,
+      "countByCanteen": {
+        "de-lollis": 3,
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-14",
+      "recentDates": [
+        {
+          "date": "2026-12-14",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-14",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-14",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-10",
+          "canteenId": "de-lollis",
+          "meal": "cena",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 200,
+        "max": 207
+      },
+      "allergens": [
+        1,
+        6,
+        9,
+        10,
+        11,
+        13
+      ],
+      "tags": [
+        "bio",
         "vegetariano"
       ],
       "isGeneric": false
@@ -2433,6 +2325,74 @@
       "isGeneric": false
     },
     {
+      "id": "patate al forno",
+      "name": "Patate al forno",
+      "variants": [
+        "Patate al forno",
+        "Patate al forno BIO"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "de-lollis",
+        "casal-bertone",
+        "foro-italico",
+        "roma-tre",
+        "castro-laurenziano"
+      ],
+      "totalCount": 5,
+      "countByCanteen": {
+        "de-lollis": 2,
+        "casal-bertone": 1,
+        "foro-italico": 2
+      },
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-14",
+      "recentDates": [
+        {
+          "date": "2026-12-14",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-14",
+          "canteenId": "foro-italico",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-12",
+          "canteenId": "casal-bertone",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-11",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-11",
+          "canteenId": "foro-italico",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 183,
+        "max": 260
+      },
+      "allergens": [],
+      "tags": [
+        "bio",
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "patate al rosmarino",
       "name": "Patate al rosmarino",
       "variants": [
@@ -2496,75 +2456,6 @@
       },
       "allergens": [],
       "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "spinaci",
-      "name": "Spinaci",
-      "variants": [
-        "Spinaci",
-        "Spinaci BIO"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "casal-bertone",
-        "castro-laurenziano",
-        "roma-tre",
-        "citta-metropolitana"
-      ],
-      "totalCount": 5,
-      "countByCanteen": {
-        "casal-bertone": 2,
-        "castro-laurenziano": 1,
-        "roma-tre": 1,
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-14",
-      "recentDates": [
-        {
-          "date": "2026-12-14",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-14",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-11",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-11",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-11",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "kcalRange": {
-        "min": 79,
-        "max": 79
-      },
-      "allergens": [],
-      "tags": [
-        "bio",
-        "surgelato",
         "vegetariano"
       ],
       "isGeneric": false
@@ -3015,6 +2906,67 @@
       "isGeneric": false
     },
     {
+      "id": "spinaci",
+      "name": "Spinaci",
+      "variants": [
+        "Spinaci",
+        "Spinaci BIO"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "casal-bertone",
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 4,
+      "countByCanteen": {
+        "casal-bertone": 2,
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-14",
+      "recentDates": [
+        {
+          "date": "2026-12-14",
+          "canteenId": "casal-bertone",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-11",
+          "canteenId": "casal-bertone",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-11",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-11",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 79,
+        "max": 79
+      },
+      "allergens": [],
+      "tags": [
+        "bio",
+        "surgelato",
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "stinco di maiale al forno",
       "name": "Stinco di maiale al forno",
       "variants": [
@@ -3141,73 +3093,6 @@
       "isGeneric": false
     },
     {
-      "id": "zuppa di farro",
-      "name": "Zuppa di farro",
-      "variants": [
-        "Zuppa di farro"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "de-lollis",
-        "foro-italico",
-        "casal-bertone",
-        "citta-metropolitana"
-      ],
-      "totalCount": 4,
-      "countByCanteen": {
-        "de-lollis": 1,
-        "foro-italico": 1,
-        "casal-bertone": 1,
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-18",
-      "recentDates": [
-        {
-          "date": "2026-12-18",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-16",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-09",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-09",
-          "canteenId": "foro-italico",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "kcalRange": {
-        "min": 350,
-        "max": 350
-      },
-      "allergens": [
-        1,
-        6,
-        9,
-        10,
-        11,
-        13
-      ],
-      "tags": [
-        "vegano"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "broccoli ripassati",
       "name": "Broccoli BIO ripassati",
       "variants": [
@@ -3317,63 +3202,6 @@
       ],
       "tags": [
         "bio"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "carote all'olio",
-      "name": "Carote all'olio",
-      "variants": [
-        "Carote all'olio",
-        "Carote Bio all'olio",
-        "Carote BIO all'olio"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "de-lollis",
-        "foro-italico",
-        "citta-metropolitana"
-      ],
-      "totalCount": 3,
-      "countByCanteen": {
-        "de-lollis": 1,
-        "foro-italico": 1,
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16",
-      "recentDates": [
-        {
-          "date": "2026-12-16",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-10",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-10",
-          "canteenId": "foro-italico",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "kcalRange": {
-        "min": 120,
-        "max": 120
-      },
-      "allergens": [
-        9
-      ],
-      "tags": [
-        "bio",
-        "surgelato"
       ],
       "isGeneric": false
     },
@@ -3951,57 +3779,6 @@
       "isGeneric": false
     },
     {
-      "id": "patate prezzemolate",
-      "name": "Patate prezzemolate",
-      "variants": [
-        "Patate prezzemolate",
-        "Patate Prezzemolate"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "de-lollis",
-        "casal-bertone",
-        "citta-metropolitana"
-      ],
-      "totalCount": 3,
-      "countByCanteen": {
-        "de-lollis": 1,
-        "casal-bertone": 1,
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-18",
-      "recentDates": [
-        {
-          "date": "2026-12-18",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-15",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-15",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "kcalRange": {
-        "min": 230,
-        "max": 230
-      },
-      "allergens": [],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
       "id": "pennette al salmone",
       "name": "Pennette al salmone",
       "variants": [
@@ -4280,6 +4057,65 @@
         14
       ],
       "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "zuppa di farro",
+      "name": "Zuppa di farro",
+      "variants": [
+        "Zuppa di farro"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "de-lollis",
+        "foro-italico",
+        "casal-bertone"
+      ],
+      "totalCount": 3,
+      "countByCanteen": {
+        "de-lollis": 1,
+        "foro-italico": 1,
+        "casal-bertone": 1
+      },
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-18",
+      "recentDates": [
+        {
+          "date": "2026-12-18",
+          "canteenId": "casal-bertone",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "foro-italico",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 350,
+        "max": 350
+      },
+      "allergens": [
+        1,
+        6,
+        9,
+        10,
+        11,
+        13
+      ],
+      "tags": [
+        "vegano"
+      ],
       "isGeneric": false
     },
     {
@@ -4869,6 +4705,53 @@
         10,
         11,
         13
+      ],
+      "tags": [
+        "bio"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "carote all'olio",
+      "name": "Carote Bio all'olio",
+      "variants": [
+        "Carote Bio all'olio",
+        "Carote BIO all'olio"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "de-lollis",
+        "foro-italico"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "de-lollis": 1,
+        "foro-italico": 1
+      },
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "recentDates": [
+        {
+          "date": "2026-12-10",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-10",
+          "canteenId": "foro-italico",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 120,
+        "max": 120
+      },
+      "allergens": [
+        9
       ],
       "tags": [
         "bio"
@@ -6000,52 +5883,6 @@
       "isGeneric": false
     },
     {
-      "id": "merluzzo gratinato",
-      "name": "Merluzzo gratinato",
-      "variants": [
-        "Merluzzo gratinato",
-        "Merluzzo Gratinato"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "coni",
-        "citta-metropolitana"
-      ],
-      "totalCount": 2,
-      "countByCanteen": {
-        "coni": 1,
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        },
-        {
-          "date": "2026-12-11",
-          "canteenId": "coni",
-          "meal": "cena",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        1,
-        2,
-        4,
-        14
-      ],
-      "tags": [
-        "surgelato"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "minestrone",
       "name": "Minestrone",
       "variants": [
@@ -6235,49 +6072,6 @@
       "tags": [
         "regionale"
       ],
-      "isGeneric": false
-    },
-    {
-      "id": "parmigiana di melanzane",
-      "name": "Parmigiana di melanzane",
-      "variants": [
-        "Parmigiana di melanzane"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "sette-sale",
-        "citta-metropolitana"
-      ],
-      "totalCount": 2,
-      "countByCanteen": {
-        "sette-sale": 1,
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-16",
-      "recentDates": [
-        {
-          "date": "2026-12-16",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        },
-        {
-          "date": "2026-12-11",
-          "canteenId": "sette-sale",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        1,
-        3,
-        7,
-        9
-      ],
-      "tags": [],
       "isGeneric": false
     },
     {
@@ -6472,53 +6266,6 @@
       "allergens": [
         1,
         6,
-        9,
-        10,
-        12,
-        13
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta al ragu bianco",
-      "name": "Pasta al ragù bianco",
-      "variants": [
-        "Pasta al ragù bianco"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "casal-bertone",
-        "citta-metropolitana"
-      ],
-      "totalCount": 2,
-      "countByCanteen": {
-        "casal-bertone": 1,
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-18",
-      "recentDates": [
-        {
-          "date": "2026-12-18",
-          "canteenId": "casal-bertone",
-          "meal": "cena",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-14",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        3,
-        6,
-        7,
         9,
         10,
         12,
@@ -7591,6 +7338,49 @@
       "kcalRange": {
         "min": 260,
         "max": 260
+      },
+      "allergens": [],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "patate prezzemolate",
+      "name": "Patate prezzemolate",
+      "variants": [
+        "Patate prezzemolate",
+        "Patate Prezzemolate"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "de-lollis",
+        "casal-bertone"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "de-lollis": 1,
+        "casal-bertone": 1
+      },
+      "firstSeen": "2026-12-15",
+      "lastSeen": "2026-12-18",
+      "recentDates": [
+        {
+          "date": "2026-12-18",
+          "canteenId": "casal-bertone",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-15",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 230,
+        "max": 230
       },
       "allergens": [],
       "tags": [],
@@ -9976,39 +9766,6 @@
       "isGeneric": false
     },
     {
-      "id": "braciola alla milanese",
-      "name": "Braciola alla milanese",
-      "variants": [
-        "Braciola alla milanese"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        1,
-        3
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
       "id": "broccoli",
       "name": "Broccoli",
       "variants": [
@@ -10030,36 +9787,6 @@
         {
           "date": "2026-12-14",
           "canteenId": "sette-sale",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "allergens": [],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "broccoli all'agro",
-      "name": "Broccoli all'agro",
-      "variants": [
-        "Broccoli all'agro"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-16",
-      "recentDates": [
-        {
-          "date": "2026-12-16",
-          "canteenId": "citta-metropolitana",
           "meal": "pranzo",
           "course": "contorni"
         }
@@ -10105,42 +9832,6 @@
       ],
       "tags": [
         "vegano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "burger vegetale",
-      "name": "Burger vegetale",
-      "variants": [
-        "Burger vegetale"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        1,
-        6,
-        10
-      ],
-      "tags": [
-        "surgelato"
       ],
       "isGeneric": false
     },
@@ -10484,38 +10175,6 @@
       "isGeneric": false
     },
     {
-      "id": "cavolini di bruxelles rosolati",
-      "name": "Cavolini di bruxelles rosolati",
-      "variants": [
-        "Cavolini di bruxelles rosolati"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-15",
-      "recentDates": [
-        {
-          "date": "2026-12-15",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "allergens": [],
-      "tags": [
-        "surgelato"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "cavolini di bruxelles saltati",
       "name": "Cavolini di Bruxelles saltati",
       "variants": [
@@ -10545,36 +10204,6 @@
         "min": 150,
         "max": 150
       },
-      "allergens": [],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "cavolo cappuccio saltata",
-      "name": "Cavolo cappuccio saltata",
-      "variants": [
-        "Cavolo cappuccio saltata"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-14",
-      "recentDates": [
-        {
-          "date": "2026-12-14",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
       "allergens": [],
       "tags": [],
       "isGeneric": false
@@ -10679,38 +10308,6 @@
         13
       ],
       "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "cicoria ripassata",
-      "name": "Cicoria ripassata",
-      "variants": [
-        "Cicoria ripassata"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "allergens": [],
-      "tags": [
-        "surgelato"
-      ],
       "isGeneric": false
     },
     {
@@ -10881,38 +10478,6 @@
       "isGeneric": false
     },
     {
-      "id": "cosci e fusi di pollo con rosmarino",
-      "name": "Cosci e fusi di pollo con rosmarino",
-      "variants": [
-        "Cosci e fusi di pollo con rosmarino"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-16",
-      "recentDates": [
-        {
-          "date": "2026-12-16",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        12
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
       "id": "cotoletta di manzo panata al forno",
       "name": "Cotoletta di manzo panata al forno",
       "variants": [
@@ -11018,38 +10583,6 @@
       "isGeneric": false
     },
     {
-      "id": "crema di carote e patate",
-      "name": "Crema di carote e patate",
-      "variants": [
-        "Crema di carote e patate"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-15",
-      "recentDates": [
-        {
-          "date": "2026-12-15",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        9
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
       "id": "crema di lenticchie e orzo",
       "name": "Crema di lenticchie e orzo",
       "variants": [
@@ -11080,42 +10613,6 @@
         9
       ],
       "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "crepes ricotta e spinaci",
-      "name": "Crepes ricotta e spinaci",
-      "variants": [
-        "Crepes ricotta e spinaci"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-15",
-      "recentDates": [
-        {
-          "date": "2026-12-15",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        3,
-        7
-      ],
-      "tags": [
-        "surgelato"
-      ],
       "isGeneric": false
     },
     {
@@ -12457,46 +11954,6 @@
       "isGeneric": false
     },
     {
-      "id": "gnocchi alla bolognese",
-      "name": "Gnocchi alla bolognese",
-      "variants": [
-        "Gnocchi alla bolognese"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        3,
-        6,
-        7,
-        9,
-        10,
-        12
-      ],
-      "tags": [
-        "surgelato"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "gnocchi alla sorrentina",
       "name": "Gnocchi alla sorrentina",
       "variants": [
@@ -12929,44 +12386,6 @@
       "isGeneric": false
     },
     {
-      "id": "involtini di nasello al forno",
-      "name": "Involtini di nasello al forno",
-      "variants": [
-        "Involtini di nasello al forno"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-14",
-      "recentDates": [
-        {
-          "date": "2026-12-14",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        1,
-        2,
-        3,
-        4,
-        14
-      ],
-      "tags": [
-        "surgelato"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "involtini di vitella",
       "name": "Involtini di vitella",
       "variants": [
@@ -13130,43 +12549,6 @@
         12,
         13,
         14
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "legumi all'insalata",
-      "name": "Legumi all'insalata",
-      "variants": [
-        "Legumi all'insalata"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "allergens": [
-        1,
-        6,
-        9,
-        10,
-        11,
-        13
       ],
       "tags": [],
       "isGeneric": false
@@ -13360,6 +12742,36 @@
         {
           "date": "2026-12-18",
           "canteenId": "casal-bertone",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "merluzzo gratinato",
+      "name": "Merluzzo Gratinato",
+      "variants": [
+        "Merluzzo Gratinato"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
+      "recentDates": [
+        {
+          "date": "2026-12-11",
+          "canteenId": "coni",
           "meal": "cena",
           "course": "secondi"
         }
@@ -14278,6 +13690,40 @@
       "isGeneric": false
     },
     {
+      "id": "parmigiana di melanzane",
+      "name": "Parmigiana di melanzane",
+      "variants": [
+        "Parmigiana di melanzane"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "sette-sale"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "sette-sale": 1
+      },
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-11",
+      "recentDates": [
+        {
+          "date": "2026-12-11",
+          "canteenId": "sette-sale",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        3,
+        7,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "passata di verdura con crostini",
       "name": "Passata di verdura con crostini",
       "variants": [
@@ -14417,41 +13863,6 @@
       "tags": [
         "bio",
         "vegano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "passato di verdure con crostini di pane",
-      "name": "Passato di verdure con crostini di pane",
-      "variants": [
-        "Passato di verdure con crostini di pane"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-14",
-      "recentDates": [
-        {
-          "date": "2026-12-14",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        9
-      ],
-      "tags": [
-        "surgelato"
       ],
       "isGeneric": false
     },
@@ -14757,6 +14168,43 @@
       "tags": [
         "bio"
       ],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta al ragu bianco",
+      "name": "Pasta al ragù bianco",
+      "variants": [
+        "Pasta al ragù bianco"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "casal-bertone"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "casal-bertone": 1
+      },
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "recentDates": [
+        {
+          "date": "2026-12-18",
+          "canteenId": "casal-bertone",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        6,
+        9,
+        10,
+        12,
+        13
+      ],
+      "tags": [],
       "isGeneric": false
     },
     {
@@ -15256,46 +14704,6 @@
         13
       ],
       "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta con carciofi e grana",
-      "name": "Pasta con carciofi e grana",
-      "variants": [
-        "Pasta con carciofi e grana"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-16",
-      "recentDates": [
-        {
-          "date": "2026-12-16",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        3,
-        6,
-        7,
-        9,
-        10,
-        13
-      ],
-      "tags": [
-        "surgelato"
-      ],
       "isGeneric": false
     },
     {
@@ -16616,36 +16024,6 @@
       "isGeneric": false
     },
     {
-      "id": "petto di pollo al limone",
-      "name": "Petto di pollo al limone",
-      "variants": [
-        "Petto di pollo al limone"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-14",
-      "recentDates": [
-        {
-          "date": "2026-12-14",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
       "id": "petto di pollo arrosto",
       "name": "Petto di pollo arrosto",
       "variants": [
@@ -17346,52 +16724,6 @@
       "isGeneric": false
     },
     {
-      "id": "ravioli ai funghi",
-      "name": "Ravioli ai funghi",
-      "variants": [
-        "Ravioli ai funghi"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-16",
-      "recentDates": [
-        {
-          "date": "2026-12-16",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14
-      ],
-      "tags": [
-        "surgelato"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "ravioli al pomodoro",
       "name": "Ravioli al Pomodoro",
       "variants": [
@@ -17832,40 +17164,6 @@
       "isGeneric": false
     },
     {
-      "id": "risotto al radicchio e gorgonzola",
-      "name": "Risotto al radicchio e gorgonzola",
-      "variants": [
-        "Risotto al radicchio e gorgonzola"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-14",
-      "recentDates": [
-        {
-          "date": "2026-12-14",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        3,
-        7,
-        12
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
       "id": "risotto alla pescatora",
       "name": "Risotto alla Pescatora",
       "variants": [
@@ -18095,36 +17393,6 @@
       "isGeneric": false
     },
     {
-      "id": "scaloppine agli agrumi",
-      "name": "Scaloppine agli agrumi",
-      "variants": [
-        "Scaloppine agli agrumi"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-15",
-      "recentDates": [
-        {
-          "date": "2026-12-15",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
       "id": "scaloppine al limone",
       "name": "Scaloppine al Limone",
       "variants": [
@@ -18222,45 +17490,6 @@
       ],
       "tags": [
         "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "seppioline alla siciliana",
-      "name": "Seppioline alla siciliana",
-      "variants": [
-        "Seppioline alla siciliana"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-16",
-      "lastSeen": "2026-12-16",
-      "recentDates": [
-        {
-          "date": "2026-12-16",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        1,
-        2,
-        3,
-        4,
-        7,
-        14
-      ],
-      "tags": [
-        "surgelato"
       ],
       "isGeneric": false
     },
@@ -18538,44 +17767,6 @@
       "isGeneric": false
     },
     {
-      "id": "sformato di zucca",
-      "name": "Sformato di zucca",
-      "variants": [
-        "Sformato di zucca"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-15",
-      "recentDates": [
-        {
-          "date": "2026-12-15",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        1,
-        3,
-        6,
-        7,
-        10
-      ],
-      "tags": [
-        "surgelato"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "soavelli pomodoro e mozzarella",
       "name": "Soavelli pomodoro e mozzarella",
       "variants": [
@@ -18718,45 +17909,6 @@
       "isGeneric": false
     },
     {
-      "id": "spaghetti agli scampi",
-      "name": "Spaghetti agli scampi",
-      "variants": [
-        "Spaghetti agli scampi"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-15",
-      "recentDates": [
-        {
-          "date": "2026-12-15",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        2,
-        4,
-        6,
-        10,
-        12,
-        13,
-        14
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
       "id": "spaghetti aglio olio e peperoncino",
       "name": "Spaghetti aglio, olio e peperoncino",
       "variants": [
@@ -18796,41 +17948,6 @@
         "regionale",
         "vegano"
       ],
-      "isGeneric": false
-    },
-    {
-      "id": "spaghetti al pomodoro",
-      "name": "Spaghetti al pomodoro",
-      "variants": [
-        "Spaghetti al pomodoro"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-17",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "allergens": [
-        1,
-        6,
-        10,
-        13
-      ],
-      "tags": [],
       "isGeneric": false
     },
     {
@@ -19702,43 +18819,6 @@
       "isGeneric": false
     },
     {
-      "id": "totani in umido",
-      "name": "Totani in umido",
-      "variants": [
-        "Totani in umido"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-15",
-      "recentDates": [
-        {
-          "date": "2026-12-15",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        2,
-        4,
-        12,
-        14
-      ],
-      "tags": [
-        "surgelato"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "tranci di pizza margherita",
       "name": "Tranci di pizza margherita",
       "variants": [
@@ -19767,39 +18847,6 @@
       "allergens": [
         1,
         3
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "tronchetto di frittata farcita",
-      "name": "Tronchetto di frittata farcita",
-      "variants": [
-        "Tronchetto di frittata farcita"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "citta-metropolitana"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "citta-metropolitana": 1
-      },
-      "firstSeen": "2026-12-14",
-      "lastSeen": "2026-12-14",
-      "recentDates": [
-        {
-          "date": "2026-12-14",
-          "canteenId": "citta-metropolitana",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        3,
-        7
       ],
       "tags": [],
       "isGeneric": false

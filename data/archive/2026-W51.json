@@ -3,8 +3,8 @@
   "mondayDate": "2026-12-14",
   "sundayDate": "2026-12-20",
   "vivendaWeekNumber": 3,
-  "scrapedAt": "2026-12-15T17:37:18.137Z",
-  "contentHash": "0404ff20c8a07b63ddc24fe10e4dbfae4eced570e7dd4706f15ca891c678f381",
+  "scrapedAt": "2026-12-17T11:48:02.625Z",
+  "contentHash": "6fa4475b4d72a47917552e786ba95e6794682f58868d791eb33332d2cd5e9a8f",
   "canteens": {
     "de-lollis": {
       "canteenId": "de-lollis",
@@ -5904,7 +5904,7 @@
     "citta-metropolitana": {
       "canteenId": "citta-metropolitana",
       "provider": "cimas",
-      "weekLabel": "Settimana dal 14 Dicembre 2026 al 18 Dicembre 2026",
+      "weekLabel": "Settimana dal 07 Dicembre 2026 al 10 Dicembre 2026",
       "hoursText": "Siamo aperti dal lunedì al giovedì · Dalle 12:30 alle 15:30",
       "schedule": {
         "1": {
@@ -5932,291 +5932,34 @@
           }
         }
       },
-      "notes": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi. · Vi auguriamo buone feste! 🎄 Ogni giorno saranno disponibili: • Pasta/Riso in bianco o al pomodoro come primo • Piatti freddi a base di formaggi/prosciutto/salmone/uova come secondi • Verdura al vapore e crudites di verdure stagionali come contorni • Frutta o macedonia/yogurt alla frutta o bianco o bianco magro/dessert o dolce (crostata, ciambellone, etc…) 3 volte a settimana E saranno presenti anche i seguenti menù: • MENU GRILL (secondo di carne o pesce alla griglia + contorno di verdure + frutta/yogurt/dessert) • MENU INSALATONA (insalatona piatto unico + frutta/yogurt/dessert) • MENU HAMBURGER (panino con hamburger + patate fritte + frutta/yogurt/dessert) • MENU PIADINA (piadina farcita + patate fritte + frutta/yogurt/dessert) • MENU PIZZA (trancio di pizza + patate fritte + frutta/yogurt/dessert)",
+      "notes": "Ogni giorno saranno disponibili: • Pasta/Riso in bianco o al pomodoro come primo • Piatti freddi a base di formaggi/prosciutto/salmone/uova come secondi • Verdura al vapore e crudites di verdure stagionali come contorni • Frutta o macedonia/yogurt alla frutta o bianco o bianco magro/dessert o dolce (crostata, ciambellone, etc…) 3 volte a settimana E saranno presenti anche i seguenti menù: • MENU GRILL (secondo di carne o pesce alla griglia + contorno di verdure + frutta/yogurt/dessert) • MENU INSALATONA (insalatona piatto unico + frutta/yogurt/dessert) • MENU HAMBURGER (panino con hamburger + patate fritte + frutta/yogurt/dessert) • MENU PIADINA (piadina farcita + patate fritte + frutta/yogurt/dessert) • MENU PIZZA (trancio di pizza + patate fritte + frutta/yogurt/dessert)",
       "days": [
         {
-          "date": "2026-12-14",
+          "date": "2026-12-07",
           "dayOfWeek": 1,
           "dayName": "Lunedì",
           "meals": {
             "pranzo": {
-              "available": true,
-              "courses": [
-                {
-                  "category": "primi",
-                  "label": "Primi",
-                  "dishes": [
-                    {
-                      "name": "Pasta al ragù bianco",
-                      "normalizedKey": "pasta al ragu bianco",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        3,
-                        6,
-                        7,
-                        9,
-                        10,
-                        12,
-                        13
-                      ],
-                      "isGeneric": false,
-                      "raw": "Pasta al ragù bianco 1/10/13/6/7/3/9/12"
-                    },
-                    {
-                      "name": "Passato di verdure con crostini di pane",
-                      "normalizedKey": "passato di verdure con crostini di pane",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [
-                        1,
-                        9
-                      ],
-                      "isGeneric": false,
-                      "raw": "Passato di verdure* con crostini di pane 1/9"
-                    },
-                    {
-                      "name": "Risotto al radicchio e gorgonzola",
-                      "normalizedKey": "risotto al radicchio e gorgonzola",
-                      "tags": [],
-                      "allergens": [
-                        3,
-                        7,
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Risotto al radicchio e gorgonzola 7/3/12"
-                    }
-                  ]
-                },
-                {
-                  "category": "secondi",
-                  "label": "Secondi",
-                  "dishes": [
-                    {
-                      "name": "Tronchetto di frittata farcita",
-                      "normalizedKey": "tronchetto di frittata farcita",
-                      "tags": [],
-                      "allergens": [
-                        3,
-                        7
-                      ],
-                      "isGeneric": false,
-                      "raw": "Tronchetto di frittata farcita 7/3"
-                    },
-                    {
-                      "name": "Petto di pollo al limone",
-                      "normalizedKey": "petto di pollo al limone",
-                      "tags": [],
-                      "allergens": [],
-                      "isGeneric": false,
-                      "raw": "Petto di pollo al limone"
-                    },
-                    {
-                      "name": "Involtini di nasello al forno",
-                      "normalizedKey": "involtini di nasello al forno",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [
-                        1,
-                        2,
-                        3,
-                        4,
-                        14
-                      ],
-                      "isGeneric": false,
-                      "raw": "Involtini di nasello* al forno 2/4/14/3/1"
-                    }
-                  ]
-                },
-                {
-                  "category": "contorni",
-                  "label": "Contorni",
-                  "dishes": [
-                    {
-                      "name": "Cavolo cappuccio saltata",
-                      "normalizedKey": "cavolo cappuccio saltata",
-                      "tags": [],
-                      "allergens": [],
-                      "isGeneric": false,
-                      "raw": "Cavolo cappuccio saltata"
-                    },
-                    {
-                      "name": "Spinaci",
-                      "normalizedKey": "spinaci",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [],
-                      "isGeneric": false,
-                      "raw": "Spinaci *"
-                    },
-                    {
-                      "name": "Fagioli all'uccelletto",
-                      "normalizedKey": "fagioli all'uccelletto",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        6,
-                        10,
-                        11,
-                        13
-                      ],
-                      "isGeneric": false,
-                      "raw": "Fagioli all'uccelletto 11/10/13/6/1"
-                    }
-                  ]
-                }
-              ]
+              "available": false,
+              "closedReason": "Chiuso per Festività",
+              "courses": []
             }
           }
         },
         {
-          "date": "2026-12-15",
+          "date": "2026-12-08",
           "dayOfWeek": 2,
           "dayName": "Martedì",
           "meals": {
             "pranzo": {
-              "available": true,
-              "courses": [
-                {
-                  "category": "primi",
-                  "label": "Primi",
-                  "dishes": [
-                    {
-                      "name": "Spaghetti agli scampi",
-                      "normalizedKey": "spaghetti agli scampi",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        2,
-                        4,
-                        6,
-                        10,
-                        12,
-                        13,
-                        14
-                      ],
-                      "isGeneric": false,
-                      "raw": "Spaghetti agli scampi 1/10/13/6/2/4/14/12"
-                    },
-                    {
-                      "name": "Crema di carote e patate",
-                      "normalizedKey": "crema di carote e patate",
-                      "tags": [],
-                      "allergens": [
-                        9
-                      ],
-                      "isGeneric": false,
-                      "raw": "Crema di carote e patate 9"
-                    },
-                    {
-                      "name": "Crepes ricotta e spinaci",
-                      "normalizedKey": "crepes ricotta e spinaci",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        7
-                      ],
-                      "isGeneric": false,
-                      "raw": "Crepes ricotta e spinaci* 1/7/3"
-                    }
-                  ]
-                },
-                {
-                  "category": "secondi",
-                  "label": "Secondi",
-                  "dishes": [
-                    {
-                      "name": "Totani in umido",
-                      "normalizedKey": "totani in umido",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [
-                        2,
-                        4,
-                        12,
-                        14
-                      ],
-                      "isGeneric": false,
-                      "raw": "Totani* in umido 2/4/14/12"
-                    },
-                    {
-                      "name": "Sformato di zucca",
-                      "normalizedKey": "sformato di zucca",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        6,
-                        7,
-                        10
-                      ],
-                      "isGeneric": false,
-                      "raw": "Sformato* di zucca 1/7/3/6/10"
-                    },
-                    {
-                      "name": "Scaloppine agli agrumi",
-                      "normalizedKey": "scaloppine agli agrumi",
-                      "tags": [],
-                      "allergens": [],
-                      "isGeneric": false,
-                      "raw": "Scaloppine agli agrumi"
-                    }
-                  ]
-                },
-                {
-                  "category": "contorni",
-                  "label": "Contorni",
-                  "dishes": [
-                    {
-                      "name": "Cavolini di bruxelles rosolati",
-                      "normalizedKey": "cavolini di bruxelles rosolati",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [],
-                      "isGeneric": false,
-                      "raw": "Cavolini* di bruxelles rosolati"
-                    },
-                    {
-                      "name": "Patate prezzemolate",
-                      "normalizedKey": "patate prezzemolate",
-                      "tags": [],
-                      "allergens": [],
-                      "isGeneric": false,
-                      "raw": "Patate prezzemolate"
-                    },
-                    {
-                      "name": "Lenticchie in umido",
-                      "normalizedKey": "lenticchie in umido",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        6,
-                        9,
-                        10,
-                        13
-                      ],
-                      "isGeneric": false,
-                      "raw": "Lenticchie in umido 1/10/13/6/9"
-                    }
-                  ]
-                }
-              ]
+              "available": false,
+              "closedReason": "Chiuso per Festività",
+              "courses": []
             }
           }
         },
         {
-          "date": "2026-12-16",
+          "date": "2026-12-09",
           "dayOfWeek": 3,
           "dayName": "Mercoledì",
           "meals": {
@@ -6228,61 +5971,49 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Ravioli ai funghi",
-                      "normalizedKey": "ravioli ai funghi",
+                      "name": "Gricia",
+                      "normalizedKey": "gricia",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Gricia 1-10-13-6-7-3"
+                    },
+                    {
+                      "name": "Lasagna ai carciofi",
+                      "normalizedKey": "lasagna ai carciofi",
                       "tags": [
                         "surgelato"
                       ],
                       "allergens": [
                         1,
                         3,
-                        4,
-                        5,
                         6,
                         7,
-                        8,
                         9,
-                        10,
-                        11,
-                        12,
-                        13,
-                        14
+                        10
                       ],
                       "isGeneric": false,
-                      "raw": "Ravioli ai funghi* 7/1/3/4/14/5/6/8/9/10/11/12/13"
+                      "raw": "Lasagna ai carciofi * 7-3-9-1-10-6"
                     },
                     {
-                      "name": "Zuppa di farro",
-                      "normalizedKey": "zuppa di farro",
+                      "name": "Pasta e patate",
+                      "normalizedKey": "pasta e patate",
                       "tags": [],
                       "allergens": [
                         1,
                         6,
-                        9,
-                        10,
-                        11,
-                        13
-                      ],
-                      "isGeneric": false,
-                      "raw": "Zuppa di farro 1/10/13/6/9/11"
-                    },
-                    {
-                      "name": "Pasta con carciofi e grana",
-                      "normalizedKey": "pasta con carciofi e grana",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        6,
-                        7,
-                        9,
                         10,
                         13
                       ],
                       "isGeneric": false,
-                      "raw": "Pasta con carciofi* e grana 1/10/13/6/7/3/9"
+                      "raw": "Pasta e patate 1-10-13-6"
                     }
                   ]
                 },
@@ -6291,43 +6022,37 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Cosci e fusi di pollo con rosmarino",
-                      "normalizedKey": "cosci e fusi di pollo con rosmarino",
+                      "name": "Scaloppine di pollo all'arancia",
+                      "normalizedKey": "scaloppine di pollo all'arancia",
                       "tags": [],
-                      "allergens": [
-                        12
-                      ],
+                      "allergens": [],
                       "isGeneric": false,
-                      "raw": "Cosci e fusi di pollo con rosmarino 12"
+                      "raw": "Scaloppine di pollo all'arancia"
                     },
                     {
-                      "name": "Seppioline alla siciliana",
-                      "normalizedKey": "seppioline alla siciliana",
+                      "name": "Pizza margherita",
+                      "normalizedKey": "pizza margherita",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pizza margherita 1-7"
+                    },
+                    {
+                      "name": "Filetto di ombrina in crosta di patate",
+                      "normalizedKey": "filetto di ombrina in crosta di patate",
                       "tags": [
                         "surgelato"
                       ],
                       "allergens": [
-                        1,
                         2,
-                        3,
                         4,
-                        7,
                         14
                       ],
                       "isGeneric": false,
-                      "raw": "Seppioline* alla siciliana 2/4/14/1/7/3"
-                    },
-                    {
-                      "name": "Parmigiana di melanzane",
-                      "normalizedKey": "parmigiana di melanzane",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        3,
-                        7
-                      ],
-                      "isGeneric": false,
-                      "raw": "Parmigiana di melanzane 1/7/3"
+                      "raw": "Filetto di ombrina * in crosta di patate 2-4-14"
                     }
                   ]
                 },
@@ -6336,26 +6061,31 @@
                   "label": "Contorni",
                   "dishes": [
                     {
-                      "name": "Broccoli all'agro",
-                      "normalizedKey": "broccoli all'agro",
+                      "name": "Patate sabbiose",
+                      "normalizedKey": "patate sabbiose",
                       "tags": [],
-                      "allergens": [],
+                      "allergens": [
+                        1
+                      ],
                       "isGeneric": false,
-                      "raw": "Broccoli all'agro"
+                      "raw": "Patate sabbiose 1"
                     },
                     {
-                      "name": "Carote all'olio",
-                      "normalizedKey": "carote all'olio",
+                      "name": "Spinaci al gratin",
+                      "normalizedKey": "spinaci al gratin",
                       "tags": [
                         "surgelato"
                       ],
-                      "allergens": [],
+                      "allergens": [
+                        3,
+                        7
+                      ],
                       "isGeneric": false,
-                      "raw": "Carote * all'olio"
+                      "raw": "Spinaci * al gratin 3-7"
                     },
                     {
-                      "name": "Ceci al rosmarino",
-                      "normalizedKey": "ceci al rosmarino",
+                      "name": "Misto di legumi in umido",
+                      "normalizedKey": "misto di legumi in umido",
                       "tags": [],
                       "allergens": [
                         1,
@@ -6366,7 +6096,7 @@
                         13
                       ],
                       "isGeneric": false,
-                      "raw": "Ceci al rosmarino 1/10/13/6/9/11"
+                      "raw": "Misto di legumi in umido 1-10-13-6-9-11"
                     }
                   ]
                 }
@@ -6375,7 +6105,7 @@
           }
         },
         {
-          "date": "2026-12-17",
+          "date": "2026-12-10",
           "dayOfWeek": 4,
           "dayName": "Giovedì",
           "meals": {
@@ -6387,11 +6117,9 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Gnocchi alla bolognese",
-                      "normalizedKey": "gnocchi alla bolognese",
-                      "tags": [
-                        "surgelato"
-                      ],
+                      "name": "Gnocchi al ragù",
+                      "normalizedKey": "gnocchi al ragu",
+                      "tags": [],
                       "allergens": [
                         1,
                         3,
@@ -6402,35 +6130,41 @@
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Gnocchi* alla bolognese 1/6/10/7/3/9/12"
+                      "raw": "Gnocchi al ragù 1-6-10-7-3-9-12"
                     },
                     {
-                      "name": "Pasta e fagioli",
-                      "normalizedKey": "pasta e fagioli",
-                      "tags": [],
+                      "name": "Pasta e fagioli con frutti di mare",
+                      "normalizedKey": "pasta e fagioli con frutti di mare",
+                      "tags": [
+                        "surgelato"
+                      ],
                       "allergens": [
                         1,
+                        2,
+                        4,
                         6,
                         9,
                         10,
                         11,
-                        13
+                        13,
+                        14
                       ],
                       "isGeneric": false,
-                      "raw": "Pasta e fagioli 1-10-13-6-11-9"
+                      "raw": "Pasta e fagioli con frutti di mare * 1-10-13-6-9-11-2-4-14"
                     },
                     {
-                      "name": "Spaghetti al pomodoro",
-                      "normalizedKey": "spaghetti al pomodoro",
+                      "name": "Pasta alla puttanesca",
+                      "normalizedKey": "pasta alla puttanesca",
                       "tags": [],
                       "allergens": [
                         1,
+                        4,
                         6,
                         10,
                         13
                       ],
                       "isGeneric": false,
-                      "raw": "Spaghetti al pomodoro 1/10/13/6"
+                      "raw": "Pasta alla puttanesca 1-10-13-6-4"
                     }
                   ]
                 },
@@ -6439,34 +6173,31 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Braciola alla milanese",
-                      "normalizedKey": "braciola alla milanese",
+                      "name": "Saltimbocca alla romana",
+                      "normalizedKey": "saltimbocca alla romana",
+                      "tags": [],
+                      "allergens": [
+                        7,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Saltimbocca alla romana 7-12"
+                    },
+                    {
+                      "name": "Polpettone di vitello in salsa bruna",
+                      "normalizedKey": "polpettone di vitello in salsa bruna",
                       "tags": [],
                       "allergens": [
                         1,
-                        3
+                        9,
+                        12
                       ],
                       "isGeneric": false,
-                      "raw": "Braciola alla milanese 1/3"
+                      "raw": "Polpettone di vitello in salsa bruna 9-12-1"
                     },
                     {
-                      "name": "Merluzzo gratinato",
-                      "normalizedKey": "merluzzo gratinato",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [
-                        1,
-                        2,
-                        4,
-                        14
-                      ],
-                      "isGeneric": false,
-                      "raw": "Merluzzo* gratinato 2/4/14/1"
-                    },
-                    {
-                      "name": "Burger vegetale",
-                      "normalizedKey": "burger vegetale",
+                      "name": "Burger di verdure",
+                      "normalizedKey": "burger di verdure",
                       "tags": [
                         "surgelato"
                       ],
@@ -6476,7 +6207,7 @@
                         10
                       ],
                       "isGeneric": false,
-                      "raw": "Burger vegetale* 1/6/10"
+                      "raw": "Burger di verdure * 1-6-10"
                     }
                   ]
                 },
@@ -6485,26 +6216,24 @@
                   "label": "Contorni",
                   "dishes": [
                     {
-                      "name": "Cicoria ripassata",
-                      "normalizedKey": "cicoria ripassata",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [],
-                      "isGeneric": false,
-                      "raw": "Cicoria ripassata*"
-                    },
-                    {
-                      "name": "Patate al forno",
-                      "normalizedKey": "patate al forno",
+                      "name": "Verza saltata",
+                      "normalizedKey": "verza saltata",
                       "tags": [],
                       "allergens": [],
                       "isGeneric": false,
-                      "raw": "Patate al forno"
+                      "raw": "Verza saltata"
                     },
                     {
-                      "name": "Legumi all'insalata",
-                      "normalizedKey": "legumi all'insalata",
+                      "name": "Zucca al forno",
+                      "normalizedKey": "zucca al forno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Zucca al forno"
+                    },
+                    {
+                      "name": "Cannellini ad insalata",
+                      "normalizedKey": "cannellini ad insalata",
                       "tags": [],
                       "allergens": [
                         1,
@@ -6515,7 +6244,7 @@
                         13
                       ],
                       "isGeneric": false,
-                      "raw": "Legumi all'insalata 11-10-13-6-1-9"
+                      "raw": "Cannellini ad insalata 1-10-13-6-9-11"
                     }
                   ]
                 }
@@ -6524,7 +6253,8 @@
           }
         }
       ],
-      "sourceStatus": "live"
+      "sourceStatus": "live",
+      "warning": "CIMAS mostra ancora la settimana precedente (Settimana dal 07 Dicembre 2026 al 10 Dicembre 2026): nuovo menù non ancora pubblicato."
     },
     "coni": {
       "canteenId": "coni",
