@@ -1,11 +1,15 @@
 {
-  "generatedAt": "2026-12-17T18:31:43.402Z",
+  "generatedAt": "2026-12-20T10:57:07.943Z",
   "weekId": "2026-W51",
   "mondayDate": "2026-12-14",
   "sundayDate": "2026-12-20",
   "vivendaWeekNumber": 3,
   "warnings": {
-    "citta-metropolitana": "CIMAS mostra ancora la settimana precedente (Settimana dal 07 Dicembre 2026 al 10 Dicembre 2026): nuovo menù non ancora pubblicato."
+    "de-lollis": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per de-lollis)",
+    "casal-bertone": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per casal-bertone)",
+    "foro-italico": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per foro-italico)",
+    "sette-sale": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per sette-sale)",
+    "citta-metropolitana": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per citta-metropolitana)"
   },
   "canteens": {
     "de-lollis": {
@@ -2197,7 +2201,8 @@
           }
         }
       ],
-      "sourceStatus": "live"
+      "sourceStatus": "cached_fallback",
+      "warning": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per de-lollis)"
     },
     "casal-bertone": {
       "canteenId": "casal-bertone",
@@ -4121,7 +4126,8 @@
           }
         }
       ],
-      "sourceStatus": "live"
+      "sourceStatus": "cached_fallback",
+      "warning": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per casal-bertone)"
     },
     "sette-sale": {
       "canteenId": "sette-sale",
@@ -5070,7 +5076,8 @@
           }
         }
       ],
-      "sourceStatus": "live"
+      "sourceStatus": "cached_fallback",
+      "warning": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per sette-sale)"
     },
     "foro-italico": {
       "canteenId": "foro-italico",
@@ -5900,7 +5907,8 @@
           }
         }
       ],
-      "sourceStatus": "live"
+      "sourceStatus": "cached_fallback",
+      "warning": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per foro-italico)"
     },
     "citta-metropolitana": {
       "canteenId": "citta-metropolitana",
@@ -6254,8 +6262,8 @@
           }
         }
       ],
-      "sourceStatus": "live",
-      "warning": "CIMAS mostra ancora la settimana precedente (Settimana dal 07 Dicembre 2026 al 10 Dicembre 2026): nuovo menù non ancora pubblicato."
+      "sourceStatus": "cached_fallback",
+      "warning": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per citta-metropolitana)"
     },
     "coni": {
       "canteenId": "coni",

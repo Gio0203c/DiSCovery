@@ -3,8 +3,8 @@
   "mondayDate": "2026-12-14",
   "sundayDate": "2026-12-20",
   "vivendaWeekNumber": 3,
-  "scrapedAt": "2026-12-17T18:31:43.402Z",
-  "contentHash": "1270634744143cbfe73620912c44c2496d215c5ca47b5ee512188dd61130f864",
+  "scrapedAt": "2026-12-20T10:57:07.943Z",
+  "contentHash": "43ad8d1fcebc1e2c1c80c9b6bc332a3ec6ed76cadc07745fd2ad7d27e5c6a25d",
   "canteens": {
     "de-lollis": {
       "canteenId": "de-lollis",
@@ -2195,7 +2195,8 @@
           }
         }
       ],
-      "sourceStatus": "live"
+      "sourceStatus": "cached_fallback",
+      "warning": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per de-lollis)"
     },
     "casal-bertone": {
       "canteenId": "casal-bertone",
@@ -4119,7 +4120,8 @@
           }
         }
       ],
-      "sourceStatus": "live"
+      "sourceStatus": "cached_fallback",
+      "warning": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per casal-bertone)"
     },
     "sette-sale": {
       "canteenId": "sette-sale",
@@ -5068,7 +5070,8 @@
           }
         }
       ],
-      "sourceStatus": "live"
+      "sourceStatus": "cached_fallback",
+      "warning": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per sette-sale)"
     },
     "foro-italico": {
       "canteenId": "foro-italico",
@@ -5898,7 +5901,8 @@
           }
         }
       ],
-      "sourceStatus": "live"
+      "sourceStatus": "cached_fallback",
+      "warning": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per foro-italico)"
     },
     "citta-metropolitana": {
       "canteenId": "citta-metropolitana",
@@ -6252,8 +6256,8 @@
           }
         }
       ],
-      "sourceStatus": "live",
-      "warning": "CIMAS mostra ancora la settimana precedente (Settimana dal 07 Dicembre 2026 al 10 Dicembre 2026): nuovo menù non ancora pubblicato."
+      "sourceStatus": "cached_fallback",
+      "warning": "Errore aggiornamento live (Nessun giorno trovato nel menù CIMAS per citta-metropolitana)"
     },
     "coni": {
       "canteenId": "coni",
