@@ -552,6 +552,51 @@ export function parseCimasHtml(
   });
 
   if (days.length === 0) {
+    // Rileva avvisi ufficiali di chiusura prolungata (es. festività natalizie dal 20 dicembre al 6 gennaio)
+    const fullText = cleanSpaces($page.text());
+    if (/chius[ao]|festivit|natalizi|buone feste/i.test(fullText)) {
+      let closureMessage = '';
+      $page.find('p, h4, h5, div').each((_, el) => {
+        if (closureMessage) return;
+        const txt = cleanSpaces($(el).text());
+        if (
+          /chius[ao]/i.test(txt) &&
+          txt.length >= 20 &&
+          txt.length <= 400 &&
+          $(el).children('p, div, h4, h5').length === 0
+        ) {
+          closureMessage = txt;
+        }
+      });
+
+      const rangeMatch = weekLabel.match(
+        /dal\s+(.+?)\s+al\s+(.+)$/i,
+      );
+      const startDate = rangeMatch ? parseItalianDateText(rangeMatch[1]) : null;
+      const endDate = rangeMatch ? parseItalianDateText(rangeMatch[2]) : null;
+      const fallbackMessage =
+        closureMessage || 'La mensa è chiusa per le festività.';
+
+      if (startDate && endDate) {
+        return {
+          canteenId: canteen.id,
+          provider: 'cimas',
+          weekLabel,
+          hoursText: hoursText || canteen.defaultHoursSummary,
+          schedule: canteen.defaultSchedule,
+          ...(notes ? { notes } : {}),
+          days: [],
+          sourceStatus: 'live',
+          closure: {
+            startDate,
+            endDate,
+            reopenDate: addDaysToIso(endDate, 1),
+            message: fallbackMessage,
+          },
+        };
+      }
+    }
+
     throw new Error(`Nessun giorno trovato nel menù CIMAS per ${canteen.id}`);
   }
 

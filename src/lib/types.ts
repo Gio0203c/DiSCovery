@@ -120,6 +120,14 @@ export interface CanteenMetadata {
   defaultNotes?: string;
 }
 
+/** Eventuale avviso di chiusura prolungata (es. festività natalizie) con date di chiusura e riapertura. */
+export interface CanteenClosureNotice {
+  startDate: string; // YYYY-MM-DD (incluso)
+  endDate: string; // YYYY-MM-DD (incluso)
+  reopenDate: string; // YYYY-MM-DD (giorno dopo endDate)
+  message: string;
+}
+
 /** Menù settimanale completo estratto o generato per una singola mensa. */
 export interface CanteenWeekMenu {
   canteenId: CanteenId;
@@ -133,6 +141,7 @@ export interface CanteenWeekMenu {
   /** Indica se i dati arrivano dal sito live, da cache di fallback, dal ciclo statico Vivenda o se non sono ancora pubblicati. */
   sourceStatus: 'live' | 'cached_fallback' | 'static_cycle' | 'unpublished';
   warning?: string;
+  closure?: CanteenClosureNotice;
 }
 
 /** Snapshot settimanale salvato nell'archivio storico (`data/archive/YYYY-Www.json`). */

@@ -116,6 +116,7 @@ export function isCanteenMenuUnpublishedForWeek(
   targetMondayDate: string,
 ): boolean {
   if (!weekMenu) return true;
+  if (weekMenu.closure) return false;
   if (weekMenu.sourceStatus === 'unpublished') return true;
   if (weekMenu.provider === 'cimas') {
     const firstValidDay = weekMenu.days.find((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.date));

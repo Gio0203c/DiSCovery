@@ -32,7 +32,11 @@ import {
   type CanteenDistanceInfo,
 } from '../lib/geo';
 import { isFavoriteDish, type FavoriteDishItem } from '../lib/favorites';
-import type { CanteenLiveStatus } from '../lib/time';
+import {
+  formatLongItalianDate,
+  formatShortItalianDate,
+  type CanteenLiveStatus,
+} from '../lib/time';
 import type {
   CanteenMetadata,
   CanteenWeekMenu,
@@ -225,6 +229,13 @@ export function CanteenCard({
     label: string;
     showWindow: boolean;
   } = (() => {
+    if (weekMenu.closure) {
+      return {
+        kind: 'closed_holiday',
+        label: 'Chiusa · Festività',
+        showWindow: false,
+      };
+    }
     if (isSelectedDayToday) {
       return {
         kind: liveStatus.kind,
@@ -365,7 +376,20 @@ export function CanteenCard({
           </p>
         )}
 
-        {menuNotPublished && mealWindow ? (
+        {weekMenu.closure ? (
+          <div className="rounded-2xl border border-red-200/80 bg-red-50/80 px-4 py-3.5 text-sm text-red-900 dark:border-red-900/50 dark:bg-red-950/35 dark:text-red-200">
+            <p className="font-extrabold">
+              Chiusa dal {formatShortItalianDate(weekMenu.closure.startDate)} al{' '}
+              {formatShortItalianDate(weekMenu.closure.endDate)}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed opacity-90">
+              {weekMenu.closure.message}
+            </p>
+            <p className="mt-2 inline-flex items-center rounded-lg bg-white/80 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:bg-slate-900/70 dark:text-emerald-300">
+              Riapre {formatLongItalianDate(weekMenu.closure.reopenDate)}
+            </p>
+          </div>
+        ) : menuNotPublished && mealWindow ? (
           <div className="rounded-2xl border border-amber-200/80 bg-amber-50/80 px-3.5 py-3 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
             <p className="flex items-center gap-2 font-bold">
               <Clock className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
