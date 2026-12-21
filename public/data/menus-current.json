@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T15:38:01.387Z",
-  "weekId": "2026-W51",
-  "mondayDate": "2026-12-14",
-  "sundayDate": "2026-12-20",
-  "vivendaWeekNumber": 3,
+  "generatedAt": "2026-12-21T00:32:05.727Z",
+  "weekId": "2026-W52",
+  "mondayDate": "2026-12-21",
+  "sundayDate": "2026-12-27",
+  "vivendaWeekNumber": 4,
   "warnings": {},
   "canteens": {
     "de-lollis": {
@@ -288,7 +288,7 @@
     "coni": {
       "canteenId": "coni",
       "provider": "cimas",
-      "weekLabel": "Settimana dal 14 Dicembre 2026 al 20 Dicembre 2026",
+      "weekLabel": "Settimana dal 21 Dicembre 2026 al 27 Dicembre 2026",
       "hoursText": "Lun–Dom Pranzo e Cena (orari indicativi 12:00–14:30 · 19:00–21:00)",
       "schedule": {
         "1": {
@@ -365,7 +365,7 @@
       "notes": "Mensa interna del Centro di Preparazione Olimpica \"Giulio Onesti\": accesso regolamentato per atleti, tecnici, ospiti e personale autorizzato; gli orari seguono i raduni federali.",
       "days": [
         {
-          "date": "2026-12-14",
+          "date": "2026-12-21",
           "dayOfWeek": 1,
           "dayName": "Lunedì",
           "meals": {
@@ -377,28 +377,27 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Pasta con prosciutto e rucola",
-                      "normalizedKey": "pasta con prosciutto e rucola",
+                      "name": "Pasta integrale con funghi e piselli",
+                      "normalizedKey": "pasta integrale con funghi e piselli",
                       "tags": [],
                       "allergens": [
                         1,
-                        3,
                         7,
-                        12
+                        9
                       ],
                       "isGeneric": false,
-                      "raw": "Pasta con prosciutto e rucola 1-7-12-3"
+                      "raw": "Pasta integrale con funghi e piselli 1-7-9"
                     },
                     {
-                      "name": "Insalata di farro con legumi e mais",
-                      "normalizedKey": "insalata di farro con legumi e mais",
+                      "name": "Minestrone di verdure",
+                      "normalizedKey": "minestrone di verdure",
                       "tags": [],
                       "allergens": [
                         1,
                         9
                       ],
                       "isGeneric": false,
-                      "raw": "Insalata di farro con legumi e mais 1-9"
+                      "raw": "Minestrone di verdure 9-1"
                     }
                   ]
                 },
@@ -407,27 +406,27 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Carpaccio di Manzo con Funghi e grana",
-                      "normalizedKey": "carpaccio di manzo con funghi e grana",
+                      "name": "Arista di maiale",
+                      "normalizedKey": "arista di maiale",
                       "tags": [],
                       "allergens": [
                         1,
-                        7,
                         9,
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Carpaccio di Manzo con Funghi e grana 9-7-1-12"
+                      "raw": "Arista di maiale 12-1-9"
                     },
                     {
-                      "name": "Galletto al forno",
-                      "normalizedKey": "galletto al forno",
+                      "name": "Cosce di pollo al forno",
+                      "normalizedKey": "cosce di pollo al forno",
                       "tags": [],
                       "allergens": [
+                        9,
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Galletto al forno 12"
+                      "raw": "Cosce di pollo al forno 9-12"
                     }
                   ]
                 }
@@ -441,29 +440,28 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Vellutata di carote e zucchine con crostini",
-                      "normalizedKey": "vellutata di carote e zucchine con crostini",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        7,
-                        9
-                      ],
-                      "isGeneric": false,
-                      "raw": "Vellutata di carote e zucchine con crostini 1-7-9"
-                    },
-                    {
-                      "name": "Fettuccine paglia e fieno al sugo di zucchine",
-                      "normalizedKey": "fettuccine paglia e fieno al sugo di zucchine",
+                      "name": "Ravioli di magro, olio e salvia",
+                      "normalizedKey": "ravioli di magro olio e salvia",
                       "tags": [],
                       "allergens": [
                         1,
                         3,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Ravioli di magro, olio e salvia 1-3-7"
+                    },
+                    {
+                      "name": "Vellutata di ceci con pasta",
+                      "normalizedKey": "vellutata di ceci con pasta",
+                      "tags": [],
+                      "allergens": [
+                        1,
                         7,
                         9
                       ],
                       "isGeneric": false,
-                      "raw": "Fettuccine paglia e fieno al sugo di zucchine 3-1-7-9"
+                      "raw": "Vellutata di ceci con pasta 1-9-7"
                     }
                   ]
                 },
@@ -472,8 +470,8 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Piccatine di vitella e limone",
-                      "normalizedKey": "piccatine di vitella e limone",
+                      "name": "Scaloppine di Tacchino",
+                      "normalizedKey": "scaloppine di tacchino",
                       "tags": [],
                       "allergens": [
                         1,
@@ -482,19 +480,18 @@
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Piccatine di vitella e limone 1-7-12-9"
+                      "raw": "Scaloppine di Tacchino 1-12-7-9"
                     },
                     {
-                      "name": "Frittata di patate",
-                      "normalizedKey": "frittata di patate",
+                      "name": "Rotolo di frittata",
+                      "normalizedKey": "rotolo di frittata",
                       "tags": [],
                       "allergens": [
-                        1,
                         3,
                         7
                       ],
                       "isGeneric": false,
-                      "raw": "Frittata di patate 3-7-1"
+                      "raw": "Rotolo di frittata 3-7"
                     }
                   ]
                 }
@@ -503,7 +500,7 @@
           }
         },
         {
-          "date": "2026-12-15",
+          "date": "2026-12-22",
           "dayOfWeek": 2,
           "dayName": "Martedì",
           "meals": {
@@ -515,27 +512,28 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Spaghetti con Tonno",
-                      "normalizedKey": "spaghetti con tonno",
-                      "tags": [],
-                      "allergens": [],
-                      "isGeneric": false,
-                      "raw": "Spaghetti con Tonno"
-                    },
-                    {
-                      "name": "Riso alla pescatora",
-                      "normalizedKey": "riso alla pescatora",
+                      "name": "Pasta al pomodoro fresco",
+                      "normalizedKey": "pasta al pomodoro fresco",
                       "tags": [],
                       "allergens": [
                         1,
-                        2,
-                        4,
-                        9,
-                        12,
-                        14
+                        9
                       ],
                       "isGeneric": false,
-                      "raw": "Riso alla pescatora 1-2-4-12-14-9"
+                      "raw": "Pasta al pomodoro fresco 1-9"
+                    },
+                    {
+                      "name": "Riso di lenticchie",
+                      "normalizedKey": "riso di lenticchie",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Riso di lenticchie 9-1-7-3"
                     }
                   ]
                 },
@@ -544,15 +542,208 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Pesce spada alla piastra",
-                      "normalizedKey": "pesce spada alla piastra",
+                      "name": "Nasello alla Griglia",
+                      "normalizedKey": "nasello alla griglia",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Nasello alla Griglia"
+                    },
+                    {
+                      "name": "Spezzatino in bianco con patate",
+                      "normalizedKey": "spezzatino in bianco con patate",
                       "tags": [],
                       "allergens": [
-                        4,
-                        14
+                        1,
+                        7,
+                        9,
+                        12
                       ],
                       "isGeneric": false,
-                      "raw": "Pesce spada alla piastra 4-14"
+                      "raw": "Spezzatino in bianco con patate 9-1-7-12"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Tagliatelle paglia e fieno con ragù",
+                      "normalizedKey": "tagliatelle paglia e fieno con ragu",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Tagliatelle paglia e fieno con ragù 1-3-7-9-12"
+                    },
+                    {
+                      "name": "Riso integrale alla parmigiana",
+                      "normalizedKey": "riso integrale alla parmigiana",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Riso integrale alla parmigiana 7-9-1"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Filetto di Scorfano alla Livornese",
+                      "normalizedKey": "filetto di scorfano alla livornese",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Filetto di Scorfano alla Livornese"
+                    },
+                    {
+                      "name": "Bocconcini di pollo",
+                      "normalizedKey": "bocconcini di pollo",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Bocconcini di pollo 1-9-12"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Lasagne alla Portofino",
+                      "normalizedKey": "lasagne alla portofino",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Lasagne alla Portofino"
+                    },
+                    {
+                      "name": "Conchigliette con verdure",
+                      "normalizedKey": "conchigliette con verdure",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Conchigliette con verdure 1-9"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Frittata di verdure",
+                      "normalizedKey": "frittata di verdure",
+                      "tags": [],
+                      "allergens": [
+                        3,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Frittata di verdure 3-7-9"
+                    },
+                    {
+                      "name": "Polpette di carne al pomodoro",
+                      "normalizedKey": "polpette di carne al pomodoro",
+                      "tags": [],
+                      "allergens": [
+                        7,
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Polpette di carne al pomodoro 7-12-9"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cena": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Raviolini in brodo",
+                      "normalizedKey": "raviolini in brodo",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Raviolini in brodo 3-9-1-7"
+                    },
+                    {
+                      "name": "Pasta olio e grana",
+                      "normalizedKey": "pasta olio e grana",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta olio e grana 1-7"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Tortino di patate e ceci",
+                      "normalizedKey": "tortino di patate e ceci",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Tortino di patate e ceci 7-1-3"
                     },
                     {
                       "name": "Hamburger di manzo",
@@ -565,73 +756,7 @@
                         9
                       ],
                       "isGeneric": false,
-                      "raw": "Hamburger di manzo 7-3-1-9"
-                    }
-                  ]
-                }
-              ]
-            },
-            "cena": {
-              "available": true,
-              "courses": [
-                {
-                  "category": "primi",
-                  "label": "Primi",
-                  "dishes": [
-                    {
-                      "name": "Farfalla al salmone",
-                      "normalizedKey": "farfalla al salmone",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        4,
-                        7,
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Farfalla al salmone 1-4-12-7"
-                    },
-                    {
-                      "name": "Passata di verdura con crostini",
-                      "normalizedKey": "passata di verdura con crostini",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        3,
-                        9
-                      ],
-                      "isGeneric": false,
-                      "raw": "Passata di verdura con crostini 1-3-9"
-                    }
-                  ]
-                },
-                {
-                  "category": "secondi",
-                  "label": "Secondi",
-                  "dishes": [
-                    {
-                      "name": "Filetti di merluzzo al gratin",
-                      "normalizedKey": "filetti di merluzzo al gratin",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Filetti di merluzzo al gratin 1-12"
-                    },
-                    {
-                      "name": "Involtini di vitella",
-                      "normalizedKey": "involtini di vitella",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        7,
-                        9,
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Involtini di vitella 1-12-7-9"
+                      "raw": "Hamburger di manzo 1-7-3-9"
                     }
                   ]
                 }
@@ -640,150 +765,7 @@
           }
         },
         {
-          "date": "2026-12-16",
-          "dayOfWeek": 3,
-          "dayName": "Mercoledì",
-          "meals": {
-            "pranzo": {
-              "available": true,
-              "courses": [
-                {
-                  "category": "primi",
-                  "label": "Primi",
-                  "dishes": [
-                    {
-                      "name": "Linguine al pesto",
-                      "normalizedKey": "linguine al pesto",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        3,
-                        7,
-                        8,
-                        9,
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Linguine al pesto 1-3-7-8-9-12"
-                    },
-                    {
-                      "name": "Pasta integrale con zucchine e ricotta",
-                      "normalizedKey": "pasta integrale con zucchine e ricotta",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        3,
-                        7
-                      ],
-                      "isGeneric": false,
-                      "raw": "Pasta integrale con zucchine e ricotta 1-3-7"
-                    }
-                  ]
-                },
-                {
-                  "category": "secondi",
-                  "label": "Secondi",
-                  "dishes": [
-                    {
-                      "name": "Omlette con spinaci",
-                      "normalizedKey": "omlette con spinaci",
-                      "tags": [],
-                      "allergens": [
-                        3,
-                        9
-                      ],
-                      "isGeneric": false,
-                      "raw": "Omlette con spinaci 3-9"
-                    },
-                    {
-                      "name": "Straccetti di vitellone ai funghi",
-                      "normalizedKey": "straccetti di vitellone ai funghi",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        3,
-                        9,
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Straccetti di vitellone ai funghi 1-9-12-3"
-                    }
-                  ]
-                }
-              ]
-            },
-            "cena": {
-              "available": true,
-              "courses": [
-                {
-                  "category": "primi",
-                  "label": "Primi",
-                  "dishes": [
-                    {
-                      "name": "Linguine al pesto",
-                      "normalizedKey": "linguine al pesto",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        3,
-                        7,
-                        8,
-                        9,
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Linguine al pesto 1-3-7-8-9-12"
-                    },
-                    {
-                      "name": "Pastina in brodo",
-                      "normalizedKey": "pastina in brodo",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        9
-                      ],
-                      "isGeneric": false,
-                      "raw": "Pastina in brodo 1-9"
-                    }
-                  ]
-                },
-                {
-                  "category": "secondi",
-                  "label": "Secondi",
-                  "dishes": [
-                    {
-                      "name": "Coniglio porchettato",
-                      "normalizedKey": "coniglio porchettato",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        9,
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Coniglio porchettato 12-9-1"
-                    },
-                    {
-                      "name": "Mozzarella in carrozza",
-                      "normalizedKey": "mozzarella in carrozza",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        3,
-                        5,
-                        7
-                      ],
-                      "isGeneric": false,
-                      "raw": "Mozzarella in carrozza 1-3-7-5"
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        },
-        {
-          "date": "2026-12-17",
+          "date": "2026-12-24",
           "dayOfWeek": 4,
           "dayName": "Giovedì",
           "meals": {
@@ -795,25 +777,31 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Fusilli con melanzane",
-                      "normalizedKey": "fusilli con melanzane",
+                      "name": "Gnocchi al pomodoro",
+                      "normalizedKey": "gnocchi al pomodoro",
                       "tags": [],
                       "allergens": [
                         1,
-                        9
+                        3,
+                        7,
+                        9,
+                        12
                       ],
                       "isGeneric": false,
-                      "raw": "Fusilli con melanzane 1-9"
+                      "raw": "Gnocchi al pomodoro 1-3-7-9-12"
                     },
                     {
-                      "name": "Riso con piselli",
-                      "normalizedKey": "riso con piselli",
+                      "name": "Pasta e fagioli",
+                      "normalizedKey": "pasta e fagioli",
                       "tags": [],
                       "allergens": [
+                        1,
+                        3,
+                        7,
                         9
                       ],
                       "isGeneric": false,
-                      "raw": "Riso con piselli 9"
+                      "raw": "Pasta e fagioli 1-9-3-7"
                     }
                   ]
                 },
@@ -822,32 +810,28 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Spezzatino di vitella con carciofi",
-                      "normalizedKey": "spezzatino di vitella con carciofi",
+                      "name": "Fesa di tacchino con funghi",
+                      "normalizedKey": "fesa di tacchino con funghi",
                       "tags": [],
                       "allergens": [
                         1,
-                        3,
                         7,
                         9,
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Spezzatino di vitella con carciofi 1-3-7-9-12"
+                      "raw": "Fesa di tacchino con funghi 1-7-9-12"
                     },
                     {
-                      "name": "Polpettone di tacchino al forno",
-                      "normalizedKey": "polpettone di tacchino al forno",
+                      "name": "Petto di pollo al limone",
+                      "normalizedKey": "petto di pollo al limone",
                       "tags": [],
                       "allergens": [
                         1,
-                        3,
-                        7,
-                        9,
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Polpettone di tacchino al forno 1-12-9-3-7"
+                      "raw": "Petto di pollo al limone 1-12"
                     }
                   ]
                 }
@@ -861,28 +845,27 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Passato di ceci al rosmarino",
-                      "normalizedKey": "passato di ceci al rosmarino",
+                      "name": "Riso integrale con verdure",
+                      "normalizedKey": "riso integrale con verdure",
                       "tags": [],
                       "allergens": [
                         1,
-                        9,
-                        12
+                        9
                       ],
                       "isGeneric": false,
-                      "raw": "Passato di ceci al rosmarino 1-9-12"
+                      "raw": "Riso integrale con verdure 1-9"
                     },
                     {
-                      "name": "Rigatoni integrali con pesto alla siciliana",
-                      "normalizedKey": "rigatoni integrali con pesto alla siciliana",
+                      "name": "Zuppa di patate e fagioli",
+                      "normalizedKey": "zuppa di patate e fagioli",
                       "tags": [],
                       "allergens": [
                         1,
-                        7,
-                        8
+                        3,
+                        9
                       ],
                       "isGeneric": false,
-                      "raw": "Rigatoni integrali con pesto alla siciliana 1-8-7"
+                      "raw": "Zuppa di patate e fagioli 1-9-3"
                     }
                   ]
                 },
@@ -891,19 +874,20 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Fusi di pollo al forno",
-                      "normalizedKey": "fusi di pollo al forno",
+                      "name": "Petto di pollo agli agrumi",
+                      "normalizedKey": "petto di pollo agli agrumi",
                       "tags": [],
                       "allergens": [
                         1,
+                        7,
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Fusi di pollo al forno 12-1"
+                      "raw": "Petto di pollo agli agrumi 1-7-12"
                     },
                     {
-                      "name": "Omelette prosciutto e formaggio",
-                      "normalizedKey": "omelette prosciutto e formaggio",
+                      "name": "Polpette di manzo",
+                      "normalizedKey": "polpette di manzo",
                       "tags": [],
                       "allergens": [
                         1,
@@ -912,7 +896,7 @@
                         9
                       ],
                       "isGeneric": false,
-                      "raw": "Omelette prosciutto e formaggio 3-9-1-7"
+                      "raw": "Polpette di manzo 1-7-3-9"
                     }
                   ]
                 }
@@ -921,7 +905,7 @@
           }
         },
         {
-          "date": "2026-12-18",
+          "date": "2026-12-25",
           "dayOfWeek": 5,
           "dayName": "Venerdì",
           "meals": {
@@ -933,33 +917,27 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Riso con seppie",
-                      "normalizedKey": "riso con seppie",
-                      "tags": [],
-                      "allergens": [
-                        2,
-                        4,
-                        7,
-                        9,
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Riso con seppie 12-2-4-7-9"
-                    },
-                    {
-                      "name": "Pasta al tonno",
-                      "normalizedKey": "pasta al tonno",
+                      "name": "Mezze penne seppie e pomodorini",
+                      "normalizedKey": "mezze penne seppie e pomodorini",
                       "tags": [],
                       "allergens": [
                         1,
-                        2,
                         4,
-                        9,
-                        12,
                         14
                       ],
                       "isGeneric": false,
-                      "raw": "Pasta al tonno 1-2-4-12-14-9"
+                      "raw": "Mezze penne seppie e pomodorini 1-4-14"
+                    },
+                    {
+                      "name": "Pasta integrale con zucchine",
+                      "normalizedKey": "pasta integrale con zucchine",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta integrale con zucchine 1-7"
                     }
                   ]
                 },
@@ -968,29 +946,28 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Filetti di persico al pomodoro",
-                      "normalizedKey": "filetti di persico al pomodoro",
+                      "name": "Filetti di platessa impanati al forno",
+                      "normalizedKey": "filetti di platessa impanati al forno",
                       "tags": [],
                       "allergens": [
                         1,
                         4,
-                        9,
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Filetti di persico al pomodoro 9-12-1-4"
+                      "raw": "Filetti di platessa impanati al forno 1-12-4"
                     },
                     {
-                      "name": "Arrosto di vitella",
-                      "normalizedKey": "arrosto di vitella",
+                      "name": "Coniglio al forno",
+                      "normalizedKey": "coniglio al forno",
                       "tags": [],
                       "allergens": [
-                        7,
+                        1,
                         9,
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Arrosto di vitella 12-7-9"
+                      "raw": "Coniglio al forno 1-12-9"
                     }
                   ]
                 }
@@ -1004,29 +981,32 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Riso con seppie",
-                      "normalizedKey": "riso con seppie",
-                      "tags": [],
-                      "allergens": [
-                        2,
-                        4,
-                        7,
-                        9,
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Riso con seppie 12-2-4-7-9"
-                    },
-                    {
-                      "name": "Crema di lenticchie e orzo",
-                      "normalizedKey": "crema di lenticchie e orzo",
+                      "name": "Pomodorini, gamberetti e zucchine",
+                      "normalizedKey": "pomodorini gamberetti e zucchine",
                       "tags": [],
                       "allergens": [
                         1,
+                        2,
+                        3,
+                        4,
+                        7,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pomodorini, gamberetti e zucchine 2-1-12-3-7-4"
+                    },
+                    {
+                      "name": "Vellutata di carote con pastina",
+                      "normalizedKey": "vellutata di carote con pastina",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        7,
                         9
                       ],
                       "isGeneric": false,
-                      "raw": "Crema di lenticchie e orzo 1-9"
+                      "raw": "Vellutata di carote con pastina 1-9-3-7"
                     }
                   ]
                 },
@@ -1035,8 +1015,8 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Salmone al forno",
-                      "normalizedKey": "salmone al forno",
+                      "name": "Pesce spada ai ferri",
+                      "normalizedKey": "pesce spada ai ferri",
                       "tags": [],
                       "allergens": [
                         1,
@@ -1045,19 +1025,19 @@
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Salmone al forno 12-1-9-4"
+                      "raw": "Pesce spada ai ferri 12-1-9-4"
                     },
                     {
-                      "name": "Petto di pollo arrosto",
-                      "normalizedKey": "petto di pollo arrosto",
+                      "name": "Spiedini di pollo",
+                      "normalizedKey": "spiedini di pollo",
                       "tags": [],
                       "allergens": [
                         1,
-                        7,
+                        9,
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Petto di pollo arrosto 12-1-7"
+                      "raw": "Spiedini di pollo 12-1-9"
                     }
                   ]
                 }
@@ -1066,7 +1046,7 @@
           }
         },
         {
-          "date": "2026-12-19",
+          "date": "2026-12-26",
           "dayOfWeek": 6,
           "dayName": "Sabato",
           "meals": {
@@ -1078,30 +1058,26 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Ravioli di ricotta al pomodoro",
-                      "normalizedKey": "ravioli di ricotta al pomodoro",
+                      "name": "Penne con funghi e cannellini",
+                      "normalizedKey": "penne con funghi e cannellini",
                       "tags": [],
                       "allergens": [
                         1,
-                        3,
-                        7,
                         9
                       ],
                       "isGeneric": false,
-                      "raw": "Ravioli di ricotta al pomodoro 1-7-3-9"
+                      "raw": "Penne con funghi e cannellini 1-9"
                     },
                     {
-                      "name": "Insalata di riso",
-                      "normalizedKey": "insalata di riso",
+                      "name": "Zuppa di orzo, farro e verdure",
+                      "normalizedKey": "zuppa di orzo farro e verdure",
                       "tags": [],
                       "allergens": [
                         1,
-                        4,
-                        7,
                         9
                       ],
                       "isGeneric": false,
-                      "raw": "Insalata di riso 1-7-9-4"
+                      "raw": "Zuppa di orzo, farro e verdure 1-9"
                     }
                   ]
                 },
@@ -1110,32 +1086,23 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Arista di maiale con funghi e arancio",
-                      "normalizedKey": "arista di maiale con funghi e arancio",
+                      "name": "Carne alla pizzaiola",
+                      "normalizedKey": "carne alla pizzaiola",
                       "tags": [],
                       "allergens": [
-                        1,
-                        4,
                         7,
-                        9,
-                        12
+                        9
                       ],
                       "isGeneric": false,
-                      "raw": "Arista di maiale con funghi e arancio 1-9-7-12-4"
+                      "raw": "Carne alla pizzaiola 7-9"
                     },
                     {
-                      "name": "Zucchine ripiene (carne bianca)",
-                      "normalizedKey": "zucchine ripiene carne bianca",
+                      "name": "Bistecca ai ferri",
+                      "normalizedKey": "bistecca ai ferri",
                       "tags": [],
-                      "allergens": [
-                        1,
-                        3,
-                        7,
-                        9,
-                        12
-                      ],
+                      "allergens": [],
                       "isGeneric": false,
-                      "raw": "Zucchine ripiene (carne bianca) 9-7-1-3-12"
+                      "raw": "Bistecca ai ferri"
                     }
                   ]
                 }
@@ -1149,28 +1116,28 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Mezze maniche al ragù",
-                      "normalizedKey": "mezze maniche al ragu",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        9,
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Mezze maniche al ragù 1-9-12"
-                    },
-                    {
-                      "name": "Tortellini in brodo",
-                      "normalizedKey": "tortellini in brodo",
+                      "name": "Tortellini alla ricotta e spinaci con olio e salvia",
+                      "normalizedKey": "tortellini alla ricotta e spinaci con olio e salvia",
                       "tags": [],
                       "allergens": [
                         1,
                         3,
-                        9
+                        7
                       ],
                       "isGeneric": false,
-                      "raw": "Tortellini in brodo 1-9-3"
+                      "raw": "Tortellini alla ricotta e spinaci con olio e salvia 3-1-7"
+                    },
+                    {
+                      "name": "Pasta integrale con ragù di pomodoro, melanzane e basilico",
+                      "normalizedKey": "pasta integrale con ragu di pomodoro melanzane e basilico",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta integrale con ragù di pomodoro, melanzane e basilico 1-7-6"
                     }
                   ]
                 },
@@ -1179,24 +1146,29 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Lombo di maiale",
-                      "normalizedKey": "lombo di maiale",
-                      "tags": [],
-                      "allergens": [],
-                      "isGeneric": false,
-                      "raw": "Lombo di maiale"
-                    },
-                    {
-                      "name": "Roast beef",
-                      "normalizedKey": "roast beef",
+                      "name": "Polpette di legumi",
+                      "normalizedKey": "polpette di legumi",
                       "tags": [],
                       "allergens": [
                         1,
-                        9,
+                        3,
+                        7,
                         12
                       ],
                       "isGeneric": false,
-                      "raw": "Roast beef 12-1-9"
+                      "raw": "Polpette di legumi 1-12-3-7"
+                    },
+                    {
+                      "name": "Cotoletta alla milanese",
+                      "normalizedKey": "cotoletta alla milanese",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        5
+                      ],
+                      "isGeneric": false,
+                      "raw": "Cotoletta alla milanese 3-1-5"
                     }
                   ]
                 }
@@ -1205,7 +1177,7 @@
           }
         },
         {
-          "date": "2026-12-20",
+          "date": "2026-12-27",
           "dayOfWeek": 7,
           "dayName": "Domenica",
           "meals": {
@@ -1217,8 +1189,20 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Cannelloni al forno",
-                      "normalizedKey": "cannelloni al forno",
+                      "name": "Trofie al forno con crema di zucca e speck",
+                      "normalizedKey": "trofie al forno con crema di zucca e speck",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        7,
+                        9
+                      ],
+                      "isGeneric": false,
+                      "raw": "Trofie al forno con crema di zucca e speck 1-7-9"
+                    },
+                    {
+                      "name": "Cannelloni con ricotta e radicchio",
+                      "normalizedKey": "cannelloni con ricotta e radicchio",
                       "tags": [],
                       "allergens": [
                         1,
@@ -1227,18 +1211,7 @@
                         9
                       ],
                       "isGeneric": false,
-                      "raw": "Cannelloni al forno 3-1-7-9"
-                    },
-                    {
-                      "name": "Penne all'arrabbiata",
-                      "normalizedKey": "penne all'arrabbiata",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        9
-                      ],
-                      "isGeneric": false,
-                      "raw": "Penne all'arrabbiata 1-9"
+                      "raw": "Cannelloni con ricotta e radicchio 1-3-7-9"
                     }
                   ]
                 },
@@ -1247,25 +1220,27 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Sformato di verdure al forno",
-                      "normalizedKey": "sformato di verdure al forno",
+                      "name": "Roast beef",
+                      "normalizedKey": "roast beef",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Roast beef 1-12"
+                    },
+                    {
+                      "name": "Frittata al forno con ricotta e spinaci",
+                      "normalizedKey": "frittata al forno con ricotta e spinaci",
                       "tags": [],
                       "allergens": [
                         1,
                         3,
-                        7,
-                        9
+                        7
                       ],
                       "isGeneric": false,
-                      "raw": "Sformato di verdure al forno 3-7-1-9"
-                    },
-                    {
-                      "name": "Lombata di vitella ai ferri",
-                      "normalizedKey": "lombata di vitella ai ferri",
-                      "tags": [],
-                      "allergens": [],
-                      "isGeneric": false,
-                      "raw": "Lombata di vitella ai ferri"
+                      "raw": "Frittata al forno con ricotta e spinaci 3-7-1"
                     }
                   ]
                 }
@@ -1279,27 +1254,29 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Pappardelle al ragù",
-                      "normalizedKey": "pappardelle al ragu",
+                      "name": "Lasagna di verdura al forno",
+                      "normalizedKey": "lasagna di verdura al forno",
                       "tags": [],
                       "allergens": [
                         1,
                         3,
-                        9,
-                        12
+                        7,
+                        9
                       ],
                       "isGeneric": false,
-                      "raw": "Pappardelle al ragù 1-9-12-3"
+                      "raw": "Lasagna di verdura al forno 1-9-7-3"
                     },
                     {
-                      "name": "Carciofi e mozzarella al forno",
-                      "normalizedKey": "carciofi e mozzarella al forno",
+                      "name": "Tranci di pizza margherita",
+                      "normalizedKey": "tranci di pizza margherita",
                       "tags": [],
                       "allergens": [
+                        1,
+                        6,
                         7
                       ],
                       "isGeneric": false,
-                      "raw": "Carciofi e mozzarella al forno 7"
+                      "raw": "Tranci di pizza margherita 1-7-6"
                     }
                   ]
                 },
@@ -1308,26 +1285,25 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Spiedini di carne mista (senza salsiccia)",
-                      "normalizedKey": "spiedini di carne mista senza salsiccia",
-                      "tags": [],
-                      "allergens": [
-                        12
-                      ],
-                      "isGeneric": false,
-                      "raw": "Spiedini di carne mista (senza salsiccia) 12"
-                    },
-                    {
-                      "name": "Pomodori ripieni di tonno, olive e capperi",
-                      "normalizedKey": "pomodori ripieni di tonno olive e capperi",
+                      "name": "Arrosto di vitello",
+                      "normalizedKey": "arrosto di vitello",
                       "tags": [],
                       "allergens": [
                         1,
-                        3,
-                        4
+                        7,
+                        9,
+                        12
                       ],
                       "isGeneric": false,
-                      "raw": "Pomodori ripieni di tonno, olive e capperi 4-1-3"
+                      "raw": "Arrosto di vitello 1-12-7-9"
+                    },
+                    {
+                      "name": "Braciola di maiale ai ferri",
+                      "normalizedKey": "braciola di maiale ai ferri",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Braciola di maiale ai ferri"
                     }
                   ]
                 }
@@ -1341,7 +1317,7 @@
     "castro-laurenziano": {
       "canteenId": "castro-laurenziano",
       "provider": "vivenda",
-      "weekLabel": "Settimana III di 4 · dal 14 dic al 18 dic",
+      "weekLabel": "Settimana IV di 4 · dal 21 dic al 25 dic",
       "hoursText": "Lun–Ven 11:45–15:00 (solo pranzo)",
       "schedule": {
         "1": {
@@ -1376,10 +1352,10 @@
         }
       },
       "notes": "Menù ciclico Vivenda su 4 settimane. Legenda primi: C=Condito, V=Vegetariano, M=Minestra/Legumi, NML=Normale/In bianco. *Può contenere prodotti surgelati.",
-      "vivendaWeekNumber": 3,
+      "vivendaWeekNumber": 4,
       "days": [
         {
-          "date": "2026-12-14",
+          "date": "2026-12-21",
           "dayOfWeek": 1,
           "dayName": "Lunedì",
           "vegetarianDay": false,
@@ -1392,40 +1368,43 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Pasta alla gricia",
-                      "normalizedKey": "pasta alla gricia",
-                      "tags": [],
+                      "name": "Pasta alla sorrentina",
+                      "normalizedKey": "pasta alla sorrentina",
+                      "tags": [
+                        "vegetariano"
+                      ],
                       "allergens": [
                         1,
                         7
                       ],
-                      "kcal": 521,
+                      "kcal": 522,
                       "vivendaCode": "C",
                       "isGeneric": false
                     },
                     {
-                      "name": "Pasta aurora",
-                      "normalizedKey": "pasta aurora",
+                      "name": "Pasta e melanzane",
+                      "normalizedKey": "pasta e melanzane",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
                         1,
-                        7,
                         9
                       ],
-                      "kcal": 457,
+                      "kcal": 399,
                       "vivendaCode": "V",
                       "isGeneric": false
                     },
                     {
-                      "name": "Minestrone",
-                      "normalizedKey": "minestrone",
+                      "name": "Riso e piselli",
+                      "normalizedKey": "riso e piselli",
                       "tags": [
-                        "surgelato",
                         "vegetariano"
                       ],
-                      "allergens": [],
+                      "allergens": [
+                        7
+                      ],
+                      "kcal": 444,
                       "vivendaCode": "M",
                       "isGeneric": false
                     },
@@ -1451,35 +1430,35 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Frittata al formaggio",
-                      "normalizedKey": "frittata al formaggio",
+                      "name": "Pollo alla diavola",
+                      "normalizedKey": "pollo alla diavola",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 542,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Frittata vegetariana",
+                      "normalizedKey": "frittata vegetariana",
                       "tags": [
+                        "surgelato",
                         "vegetariano"
                       ],
                       "allergens": [
                         3,
                         7
                       ],
-                      "kcal": 265,
+                      "kcal": 256,
                       "isGeneric": false
                     },
                     {
-                      "name": "Spezzatino di tacchino",
-                      "normalizedKey": "spezzatino di tacchino",
+                      "name": "Spezzatino di manzo all'arancia",
+                      "normalizedKey": "spezzatino di manzo all'arancia",
                       "tags": [],
                       "allergens": [
-                        9,
-                        12
+                        1
                       ],
-                      "kcal": 190,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Wurstel e patatine fritte",
-                      "normalizedKey": "wurstel e patatine fritte",
-                      "tags": [],
-                      "allergens": [],
-                      "kcal": 437,
+                      "kcal": 270,
                       "isGeneric": false
                     }
                   ]
@@ -1489,26 +1468,28 @@
                   "label": "Contorni",
                   "dishes": [
                     {
-                      "name": "Fagiolini all'agro",
-                      "normalizedKey": "fagiolini all'agro",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 72,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Lenticchie in umido",
-                      "normalizedKey": "lenticchie in umido",
+                      "name": "Purea di patate",
+                      "normalizedKey": "purea di patate",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
-                        9
+                        7
                       ],
-                      "kcal": 207,
+                      "kcal": 170,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Spinaci al burro",
+                      "normalizedKey": "spinaci al burro",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        7
+                      ],
+                      "kcal": 91,
                       "isGeneric": false
                     },
                     {
@@ -1528,9 +1509,161 @@
           }
         },
         {
-          "date": "2026-12-15",
+          "date": "2026-12-22",
           "dayOfWeek": 2,
           "dayName": "Martedì",
+          "vegetarianDay": true,
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta aglio, olio e peperoncino",
+                      "normalizedKey": "pasta aglio olio e peperoncino",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1
+                      ],
+                      "kcal": 386,
+                      "vivendaCode": "C",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta in crema di zucchine",
+                      "normalizedKey": "pasta in crema di zucchine",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        7
+                      ],
+                      "kcal": 408,
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta e patate",
+                      "normalizedKey": "pasta e patate",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        7,
+                        9
+                      ],
+                      "kcal": 452,
+                      "vivendaCode": "M",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta o riso al pomodoro",
+                      "normalizedKey": "pasta o riso al pomodoro",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        7,
+                        9
+                      ],
+                      "kcal": 420,
+                      "vivendaCode": "NML",
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Hamburger di legumi",
+                      "normalizedKey": "hamburger di legumi",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        7
+                      ],
+                      "kcal": 244,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Quiche di verdure",
+                      "normalizedKey": "quiche di verdure",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Scamorza ai ferri",
+                      "normalizedKey": "scamorza ai ferri",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        7
+                      ],
+                      "kcal": 233,
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Verza ripassata",
+                      "normalizedKey": "verza ripassata",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "kcal": 186,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Patate arrosto",
+                      "normalizedKey": "patate arrosto",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "kcal": 183,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Insalata verde",
+                      "normalizedKey": "insalata verde",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "kcal": 60,
+                      "isGeneric": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
           "vegetarianDay": false,
           "meals": {
             "pranzo": {
@@ -1541,40 +1674,43 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Spaghetti tonno e olive",
-                      "normalizedKey": "spaghetti tonno e olive",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        4
-                      ],
-                      "kcal": 466,
-                      "vivendaCode": "C",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Pasta alla pizzaiola",
-                      "normalizedKey": "pasta alla pizzaiola",
+                      "name": "Pasta all'arrabbiata",
+                      "normalizedKey": "pasta all'arrabbiata",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
                         1
                       ],
-                      "kcal": 400,
-                      "vivendaCode": "V",
+                      "kcal": 397,
+                      "vivendaCode": "C",
                       "isGeneric": false
                     },
                     {
-                      "name": "Riso e lenticchie",
-                      "normalizedKey": "riso e lenticchie",
+                      "name": "Pasta con melanzane",
+                      "normalizedKey": "pasta con melanzane",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
+                        1,
                         9
                       ],
-                      "kcal": 302,
+                      "kcal": 399,
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta e fagioli",
+                      "normalizedKey": "pasta e fagioli",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        9
+                      ],
+                      "kcal": 301,
                       "vivendaCode": "M",
                       "isGeneric": false
                     },
@@ -1596,22 +1732,16 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Filetto di merluzzo gratinato",
-                      "normalizedKey": "filetto di merluzzo gratinato",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        4
-                      ],
-                      "kcal": 204,
+                      "name": "Arrosto di maiale porchettato",
+                      "normalizedKey": "arrosto di maiale porchettato",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 226,
                       "isGeneric": false
                     },
                     {
-                      "name": "Hamburger di verdure",
-                      "normalizedKey": "hamburger di verdure",
+                      "name": "Polpette di verdure",
+                      "normalizedKey": "polpette di verdure",
                       "tags": [
                         "surgelato",
                         "vegetariano"
@@ -1621,21 +1751,17 @@
                         3,
                         7
                       ],
-                      "kcal": 271,
+                      "kcal": 265,
                       "isGeneric": false
                     },
                     {
-                      "name": "Gateau di patate",
-                      "normalizedKey": "gateau di patate",
-                      "tags": [
-                        "vegetariano"
-                      ],
+                      "name": "Bocconcini di pollo burro e salvia",
+                      "normalizedKey": "bocconcini di pollo burro e salvia",
+                      "tags": [],
                       "allergens": [
-                        1,
-                        3,
                         7
                       ],
-                      "kcal": 297,
+                      "kcal": 177,
                       "isGeneric": false
                     }
                   ]
@@ -1645,23 +1771,13 @@
                   "label": "Contorni",
                   "dishes": [
                     {
-                      "name": "Patate al rosmarino",
-                      "normalizedKey": "patate al rosmarino",
+                      "name": "Patate all'origano",
+                      "normalizedKey": "patate all'origano",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [],
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Spinaci all'agro",
-                      "normalizedKey": "spinaci all'agro",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 78,
+                      "kcal": 185,
                       "isGeneric": false
                     },
                     {
@@ -1673,159 +1789,16 @@
                       "allergens": [],
                       "kcal": 69,
                       "isGeneric": false
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        },
-        {
-          "date": "2026-12-16",
-          "dayOfWeek": 3,
-          "dayName": "Mercoledì",
-          "vegetarianDay": false,
-          "meals": {
-            "pranzo": {
-              "available": true,
-              "courses": [
-                {
-                  "category": "primi",
-                  "label": "Primi",
-                  "dishes": [
-                    {
-                      "name": "Penne alla vodka",
-                      "normalizedKey": "penne alla vodka",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        7
-                      ],
-                      "kcal": 528,
-                      "vivendaCode": "C",
-                      "isGeneric": false
                     },
                     {
-                      "name": "Pasta funghi e piselli",
-                      "normalizedKey": "pasta funghi e piselli",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        9
-                      ],
-                      "kcal": 420,
-                      "vivendaCode": "V",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Quadrucci all'uovo in brodo",
-                      "normalizedKey": "quadrucci all'uovo in brodo",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        3,
-                        7,
-                        9
-                      ],
-                      "kcal": 231,
-                      "vivendaCode": "M",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Pasta o riso al pomodoro",
-                      "normalizedKey": "pasta o riso al pomodoro",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        7,
-                        9
-                      ],
-                      "kcal": 420,
-                      "vivendaCode": "NML",
-                      "isGeneric": false
-                    }
-                  ]
-                },
-                {
-                  "category": "secondi",
-                  "label": "Secondi",
-                  "dishes": [
-                    {
-                      "name": "Pollo alla cacciatora",
-                      "normalizedKey": "pollo alla cacciatora",
-                      "tags": [],
-                      "allergens": [
-                        12
-                      ],
-                      "kcal": 532,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Torta rustica",
-                      "normalizedKey": "torta rustica",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        7
-                      ],
-                      "kcal": 584,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Brasato di spalla al vino",
-                      "normalizedKey": "brasato di spalla al vino",
-                      "tags": [],
-                      "allergens": [
-                        9,
-                        12
-                      ],
-                      "kcal": 235,
-                      "isGeneric": false
-                    }
-                  ]
-                },
-                {
-                  "category": "contorni",
-                  "label": "Contorni",
-                  "dishes": [
-                    {
-                      "name": "Bieta ripassata",
-                      "normalizedKey": "bieta ripassata",
+                      "name": "Bieta all'agro",
+                      "normalizedKey": "bieta all'agro",
                       "tags": [
                         "surgelato",
                         "vegetariano"
                       ],
                       "allergens": [],
-                      "kcal": 72,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Ceci al rosmarino",
-                      "normalizedKey": "ceci al rosmarino",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 204,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Insalata verde",
-                      "normalizedKey": "insalata verde",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 60,
+                      "kcal": 70,
                       "isGeneric": false
                     }
                   ]
@@ -1835,7 +1808,7 @@
           }
         },
         {
-          "date": "2026-12-17",
+          "date": "2026-12-24",
           "dayOfWeek": 4,
           "dayName": "Giovedì",
           "vegetarianDay": false,
@@ -1848,29 +1821,30 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Tonnarelli al sugo di brasato",
-                      "normalizedKey": "tonnarelli al sugo di brasato",
+                      "name": "Gnocchetti al ragù",
+                      "normalizedKey": "gnocchetti al ragu",
                       "tags": [],
                       "allergens": [
                         1,
-                        3,
-                        9,
-                        12
+                        7,
+                        9
                       ],
-                      "kcal": 373,
+                      "kcal": 447,
                       "vivendaCode": "C",
                       "isGeneric": false
                     },
                     {
-                      "name": "Pasta al pesto genovese",
-                      "normalizedKey": "pasta al pesto genovese",
+                      "name": "Pasta alla carbonara vegetariana",
+                      "normalizedKey": "pasta alla carbonara vegetariana",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
-                        1
+                        1,
+                        3,
+                        7
                       ],
-                      "kcal": 392,
+                      "kcal": 457,
                       "vivendaCode": "V",
                       "isGeneric": false
                     },
@@ -1910,36 +1884,41 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Spezzatino di tacchino al curry",
-                      "normalizedKey": "spezzatino di tacchino al curry",
-                      "tags": [],
-                      "allergens": [
-                        7
-                      ],
-                      "kcal": 195,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Hamburger di ceci",
-                      "normalizedKey": "hamburger di ceci",
+                      "name": "Fagioli in umido",
+                      "normalizedKey": "fagioli in umido",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
-                        7
+                        9
                       ],
-                      "kcal": 255,
+                      "kcal": 201,
                       "isGeneric": false
                     },
                     {
-                      "name": "Arrosto di vitellone alle verdure",
-                      "normalizedKey": "arrosto di vitellone alle verdure",
+                      "name": "Spezzatino con patate",
+                      "normalizedKey": "spezzatino con patate",
                       "tags": [],
                       "allergens": [
                         9,
                         12
                       ],
-                      "kcal": 200,
+                      "kcal": 291,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Torta rustica vegetariana",
+                      "normalizedKey": "torta rustica vegetariana",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        7
+                      ],
+                      "kcal": 584,
                       "isGeneric": false
                     }
                   ]
@@ -1949,26 +1928,25 @@
                   "label": "Contorni",
                   "dishes": [
                     {
-                      "name": "Piselli brasati",
-                      "normalizedKey": "piselli brasati",
+                      "name": "Tris di verdure",
+                      "normalizedKey": "tris di verdure",
                       "tags": [
                         "surgelato",
                         "vegetariano"
                       ],
-                      "allergens": [
-                        9
-                      ],
-                      "kcal": 123,
+                      "allergens": [],
+                      "kcal": 121,
                       "isGeneric": false
                     },
                     {
-                      "name": "Patate al prezzemolo",
-                      "normalizedKey": "patate al prezzemolo",
+                      "name": "Fagiolini all'agro",
+                      "normalizedKey": "fagiolini all'agro",
                       "tags": [
+                        "surgelato",
                         "vegetariano"
                       ],
                       "allergens": [],
-                      "kcal": 182,
+                      "kcal": 72,
                       "isGeneric": false
                     },
                     {
@@ -1988,165 +1966,15 @@
           }
         },
         {
-          "date": "2026-12-18",
+          "date": "2026-12-25",
           "dayOfWeek": 5,
           "dayName": "Venerdì",
-          "vegetarianDay": true,
+          "vegetarianDay": false,
           "meals": {
             "pranzo": {
-              "available": true,
-              "courses": [
-                {
-                  "category": "primi",
-                  "label": "Primi",
-                  "dishes": [
-                    {
-                      "name": "Pasta al pesto",
-                      "normalizedKey": "pasta al pesto",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1
-                      ],
-                      "kcal": 392,
-                      "vivendaCode": "C",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Pasta in crema di peperoni",
-                      "normalizedKey": "pasta in crema di peperoni",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        7
-                      ],
-                      "kcal": 425,
-                      "vivendaCode": "V",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Pasta e ceci",
-                      "normalizedKey": "pasta e ceci",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        9
-                      ],
-                      "kcal": 307,
-                      "vivendaCode": "M",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Pasta o riso al pomodoro",
-                      "normalizedKey": "pasta o riso al pomodoro",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        7,
-                        9
-                      ],
-                      "kcal": 420,
-                      "vivendaCode": "NML",
-                      "isGeneric": false
-                    }
-                  ]
-                },
-                {
-                  "category": "secondi",
-                  "label": "Secondi",
-                  "dishes": [
-                    {
-                      "name": "Hamburger di carote",
-                      "normalizedKey": "hamburger di carote",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        7
-                      ],
-                      "kcal": 306,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Scamorza panata",
-                      "normalizedKey": "scamorza panata",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        7
-                      ],
-                      "kcal": 368,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Quiche ricotta e spinaci",
-                      "normalizedKey": "quiche ricotta e spinaci",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        7
-                      ],
-                      "kcal": 448,
-                      "isGeneric": false
-                    }
-                  ]
-                },
-                {
-                  "category": "contorni",
-                  "label": "Contorni",
-                  "dishes": [
-                    {
-                      "name": "Patate in umido",
-                      "normalizedKey": "patate in umido",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        9
-                      ],
-                      "kcal": 197,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Cicoria",
-                      "normalizedKey": "cicoria",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 62,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Insalata verde",
-                      "normalizedKey": "insalata verde",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 60,
-                      "isGeneric": false
-                    }
-                  ]
-                }
-              ]
+              "available": false,
+              "closedReason": "Chiuso per festività (Natale)",
+              "courses": []
             }
           }
         }
@@ -2156,7 +1984,7 @@
     "roma-tre": {
       "canteenId": "roma-tre",
       "provider": "vivenda",
-      "weekLabel": "Settimana III di 4 · dal 14 dic al 18 dic",
+      "weekLabel": "Settimana IV di 4 · dal 21 dic al 25 dic",
       "hoursText": "Lun–Ven 12:00–15:00 (solo pranzo)",
       "schedule": {
         "1": {
@@ -2191,10 +2019,10 @@
         }
       },
       "notes": "Menù ciclico Vivenda su 4 settimane. Legenda primi: C=Condito, V=Vegetariano, M=Minestra/Legumi, NML=Normale/In bianco. *Può contenere prodotti surgelati.",
-      "vivendaWeekNumber": 3,
+      "vivendaWeekNumber": 4,
       "days": [
         {
-          "date": "2026-12-14",
+          "date": "2026-12-21",
           "dayOfWeek": 1,
           "dayName": "Lunedì",
           "vegetarianDay": false,
@@ -2207,40 +2035,43 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Pasta alla gricia",
-                      "normalizedKey": "pasta alla gricia",
-                      "tags": [],
+                      "name": "Pasta alla sorrentina",
+                      "normalizedKey": "pasta alla sorrentina",
+                      "tags": [
+                        "vegetariano"
+                      ],
                       "allergens": [
                         1,
                         7
                       ],
-                      "kcal": 521,
+                      "kcal": 522,
                       "vivendaCode": "C",
                       "isGeneric": false
                     },
                     {
-                      "name": "Pasta aurora",
-                      "normalizedKey": "pasta aurora",
+                      "name": "Pasta e melanzane",
+                      "normalizedKey": "pasta e melanzane",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
                         1,
-                        7,
                         9
                       ],
-                      "kcal": 457,
+                      "kcal": 399,
                       "vivendaCode": "V",
                       "isGeneric": false
                     },
                     {
-                      "name": "Minestrone",
-                      "normalizedKey": "minestrone",
+                      "name": "Riso e piselli",
+                      "normalizedKey": "riso e piselli",
                       "tags": [
-                        "surgelato",
                         "vegetariano"
                       ],
-                      "allergens": [],
+                      "allergens": [
+                        7
+                      ],
+                      "kcal": 444,
                       "vivendaCode": "M",
                       "isGeneric": false
                     },
@@ -2266,35 +2097,35 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Frittata al formaggio",
-                      "normalizedKey": "frittata al formaggio",
+                      "name": "Pollo alla diavola",
+                      "normalizedKey": "pollo alla diavola",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 542,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Frittata vegetariana",
+                      "normalizedKey": "frittata vegetariana",
                       "tags": [
+                        "surgelato",
                         "vegetariano"
                       ],
                       "allergens": [
                         3,
                         7
                       ],
-                      "kcal": 265,
+                      "kcal": 256,
                       "isGeneric": false
                     },
                     {
-                      "name": "Spezzatino di tacchino",
-                      "normalizedKey": "spezzatino di tacchino",
+                      "name": "Spezzatino di manzo all'arancia",
+                      "normalizedKey": "spezzatino di manzo all'arancia",
                       "tags": [],
                       "allergens": [
-                        9,
-                        12
+                        1
                       ],
-                      "kcal": 190,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Wurstel e patatine fritte",
-                      "normalizedKey": "wurstel e patatine fritte",
-                      "tags": [],
-                      "allergens": [],
-                      "kcal": 437,
+                      "kcal": 270,
                       "isGeneric": false
                     }
                   ]
@@ -2304,26 +2135,28 @@
                   "label": "Contorni",
                   "dishes": [
                     {
-                      "name": "Fagiolini all'agro",
-                      "normalizedKey": "fagiolini all'agro",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 72,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Lenticchie in umido",
-                      "normalizedKey": "lenticchie in umido",
+                      "name": "Purea di patate",
+                      "normalizedKey": "purea di patate",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
-                        9
+                        7
                       ],
-                      "kcal": 207,
+                      "kcal": 170,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Spinaci al burro",
+                      "normalizedKey": "spinaci al burro",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        7
+                      ],
+                      "kcal": 91,
                       "isGeneric": false
                     },
                     {
@@ -2343,9 +2176,161 @@
           }
         },
         {
-          "date": "2026-12-15",
+          "date": "2026-12-22",
           "dayOfWeek": 2,
           "dayName": "Martedì",
+          "vegetarianDay": true,
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta aglio, olio e peperoncino",
+                      "normalizedKey": "pasta aglio olio e peperoncino",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1
+                      ],
+                      "kcal": 386,
+                      "vivendaCode": "C",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta in crema di zucchine",
+                      "normalizedKey": "pasta in crema di zucchine",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        7
+                      ],
+                      "kcal": 408,
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta e patate",
+                      "normalizedKey": "pasta e patate",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        7,
+                        9
+                      ],
+                      "kcal": 452,
+                      "vivendaCode": "M",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta o riso al pomodoro",
+                      "normalizedKey": "pasta o riso al pomodoro",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        7,
+                        9
+                      ],
+                      "kcal": 420,
+                      "vivendaCode": "NML",
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Hamburger di legumi",
+                      "normalizedKey": "hamburger di legumi",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        7
+                      ],
+                      "kcal": 244,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Quiche di verdure",
+                      "normalizedKey": "quiche di verdure",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Scamorza ai ferri",
+                      "normalizedKey": "scamorza ai ferri",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        7
+                      ],
+                      "kcal": 233,
+                      "isGeneric": false
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Verza ripassata",
+                      "normalizedKey": "verza ripassata",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "kcal": 186,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Patate arrosto",
+                      "normalizedKey": "patate arrosto",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "kcal": 183,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Insalata verde",
+                      "normalizedKey": "insalata verde",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [],
+                      "kcal": 60,
+                      "isGeneric": false
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
           "vegetarianDay": false,
           "meals": {
             "pranzo": {
@@ -2356,40 +2341,43 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Spaghetti tonno e olive",
-                      "normalizedKey": "spaghetti tonno e olive",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        4
-                      ],
-                      "kcal": 466,
-                      "vivendaCode": "C",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Pasta alla pizzaiola",
-                      "normalizedKey": "pasta alla pizzaiola",
+                      "name": "Pasta all'arrabbiata",
+                      "normalizedKey": "pasta all'arrabbiata",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
                         1
                       ],
-                      "kcal": 400,
-                      "vivendaCode": "V",
+                      "kcal": 397,
+                      "vivendaCode": "C",
                       "isGeneric": false
                     },
                     {
-                      "name": "Riso e lenticchie",
-                      "normalizedKey": "riso e lenticchie",
+                      "name": "Pasta con melanzane",
+                      "normalizedKey": "pasta con melanzane",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
+                        1,
                         9
                       ],
-                      "kcal": 302,
+                      "kcal": 399,
+                      "vivendaCode": "V",
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Pasta e fagioli",
+                      "normalizedKey": "pasta e fagioli",
+                      "tags": [
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        9
+                      ],
+                      "kcal": 301,
                       "vivendaCode": "M",
                       "isGeneric": false
                     },
@@ -2411,22 +2399,16 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Filetto di merluzzo gratinato",
-                      "normalizedKey": "filetto di merluzzo gratinato",
-                      "tags": [
-                        "surgelato"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        4
-                      ],
-                      "kcal": 204,
+                      "name": "Arrosto di maiale porchettato",
+                      "normalizedKey": "arrosto di maiale porchettato",
+                      "tags": [],
+                      "allergens": [],
+                      "kcal": 226,
                       "isGeneric": false
                     },
                     {
-                      "name": "Hamburger di verdure",
-                      "normalizedKey": "hamburger di verdure",
+                      "name": "Polpette di verdure",
+                      "normalizedKey": "polpette di verdure",
                       "tags": [
                         "surgelato",
                         "vegetariano"
@@ -2436,21 +2418,17 @@
                         3,
                         7
                       ],
-                      "kcal": 271,
+                      "kcal": 265,
                       "isGeneric": false
                     },
                     {
-                      "name": "Gateau di patate",
-                      "normalizedKey": "gateau di patate",
-                      "tags": [
-                        "vegetariano"
-                      ],
+                      "name": "Bocconcini di pollo burro e salvia",
+                      "normalizedKey": "bocconcini di pollo burro e salvia",
+                      "tags": [],
                       "allergens": [
-                        1,
-                        3,
                         7
                       ],
-                      "kcal": 297,
+                      "kcal": 177,
                       "isGeneric": false
                     }
                   ]
@@ -2460,23 +2438,13 @@
                   "label": "Contorni",
                   "dishes": [
                     {
-                      "name": "Patate al rosmarino",
-                      "normalizedKey": "patate al rosmarino",
+                      "name": "Patate all'origano",
+                      "normalizedKey": "patate all'origano",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [],
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Spinaci all'agro",
-                      "normalizedKey": "spinaci all'agro",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 78,
+                      "kcal": 185,
                       "isGeneric": false
                     },
                     {
@@ -2488,159 +2456,16 @@
                       "allergens": [],
                       "kcal": 69,
                       "isGeneric": false
-                    }
-                  ]
-                }
-              ]
-            }
-          }
-        },
-        {
-          "date": "2026-12-16",
-          "dayOfWeek": 3,
-          "dayName": "Mercoledì",
-          "vegetarianDay": false,
-          "meals": {
-            "pranzo": {
-              "available": true,
-              "courses": [
-                {
-                  "category": "primi",
-                  "label": "Primi",
-                  "dishes": [
-                    {
-                      "name": "Penne alla vodka",
-                      "normalizedKey": "penne alla vodka",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        7
-                      ],
-                      "kcal": 528,
-                      "vivendaCode": "C",
-                      "isGeneric": false
                     },
                     {
-                      "name": "Pasta funghi e piselli",
-                      "normalizedKey": "pasta funghi e piselli",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        9
-                      ],
-                      "kcal": 420,
-                      "vivendaCode": "V",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Quadrucci all'uovo in brodo",
-                      "normalizedKey": "quadrucci all'uovo in brodo",
-                      "tags": [],
-                      "allergens": [
-                        1,
-                        3,
-                        7,
-                        9
-                      ],
-                      "kcal": 231,
-                      "vivendaCode": "M",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Pasta o riso al pomodoro",
-                      "normalizedKey": "pasta o riso al pomodoro",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        7,
-                        9
-                      ],
-                      "kcal": 420,
-                      "vivendaCode": "NML",
-                      "isGeneric": false
-                    }
-                  ]
-                },
-                {
-                  "category": "secondi",
-                  "label": "Secondi",
-                  "dishes": [
-                    {
-                      "name": "Pollo alla cacciatora",
-                      "normalizedKey": "pollo alla cacciatora",
-                      "tags": [],
-                      "allergens": [
-                        12
-                      ],
-                      "kcal": 532,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Torta rustica",
-                      "normalizedKey": "torta rustica",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        7
-                      ],
-                      "kcal": 584,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Brasato di spalla al vino",
-                      "normalizedKey": "brasato di spalla al vino",
-                      "tags": [],
-                      "allergens": [
-                        9,
-                        12
-                      ],
-                      "kcal": 235,
-                      "isGeneric": false
-                    }
-                  ]
-                },
-                {
-                  "category": "contorni",
-                  "label": "Contorni",
-                  "dishes": [
-                    {
-                      "name": "Bieta ripassata",
-                      "normalizedKey": "bieta ripassata",
+                      "name": "Bieta all'agro",
+                      "normalizedKey": "bieta all'agro",
                       "tags": [
                         "surgelato",
                         "vegetariano"
                       ],
                       "allergens": [],
-                      "kcal": 72,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Ceci al rosmarino",
-                      "normalizedKey": "ceci al rosmarino",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 204,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Insalata verde",
-                      "normalizedKey": "insalata verde",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 60,
+                      "kcal": 70,
                       "isGeneric": false
                     }
                   ]
@@ -2650,7 +2475,7 @@
           }
         },
         {
-          "date": "2026-12-17",
+          "date": "2026-12-24",
           "dayOfWeek": 4,
           "dayName": "Giovedì",
           "vegetarianDay": false,
@@ -2663,29 +2488,30 @@
                   "label": "Primi",
                   "dishes": [
                     {
-                      "name": "Tonnarelli al sugo di brasato",
-                      "normalizedKey": "tonnarelli al sugo di brasato",
+                      "name": "Gnocchetti al ragù",
+                      "normalizedKey": "gnocchetti al ragu",
                       "tags": [],
                       "allergens": [
                         1,
-                        3,
-                        9,
-                        12
+                        7,
+                        9
                       ],
-                      "kcal": 373,
+                      "kcal": 447,
                       "vivendaCode": "C",
                       "isGeneric": false
                     },
                     {
-                      "name": "Pasta al pesto genovese",
-                      "normalizedKey": "pasta al pesto genovese",
+                      "name": "Pasta alla carbonara vegetariana",
+                      "normalizedKey": "pasta alla carbonara vegetariana",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
-                        1
+                        1,
+                        3,
+                        7
                       ],
-                      "kcal": 392,
+                      "kcal": 457,
                       "vivendaCode": "V",
                       "isGeneric": false
                     },
@@ -2725,36 +2551,41 @@
                   "label": "Secondi",
                   "dishes": [
                     {
-                      "name": "Spezzatino di tacchino al curry",
-                      "normalizedKey": "spezzatino di tacchino al curry",
-                      "tags": [],
-                      "allergens": [
-                        7
-                      ],
-                      "kcal": 195,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Hamburger di ceci",
-                      "normalizedKey": "hamburger di ceci",
+                      "name": "Fagioli in umido",
+                      "normalizedKey": "fagioli in umido",
                       "tags": [
                         "vegetariano"
                       ],
                       "allergens": [
-                        7
+                        9
                       ],
-                      "kcal": 255,
+                      "kcal": 201,
                       "isGeneric": false
                     },
                     {
-                      "name": "Arrosto di vitellone alle verdure",
-                      "normalizedKey": "arrosto di vitellone alle verdure",
+                      "name": "Spezzatino con patate",
+                      "normalizedKey": "spezzatino con patate",
                       "tags": [],
                       "allergens": [
                         9,
                         12
                       ],
-                      "kcal": 200,
+                      "kcal": 291,
+                      "isGeneric": false
+                    },
+                    {
+                      "name": "Torta rustica vegetariana",
+                      "normalizedKey": "torta rustica vegetariana",
+                      "tags": [
+                        "surgelato",
+                        "vegetariano"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        7
+                      ],
+                      "kcal": 584,
                       "isGeneric": false
                     }
                   ]
@@ -2764,26 +2595,25 @@
                   "label": "Contorni",
                   "dishes": [
                     {
-                      "name": "Piselli brasati",
-                      "normalizedKey": "piselli brasati",
+                      "name": "Tris di verdure",
+                      "normalizedKey": "tris di verdure",
                       "tags": [
                         "surgelato",
                         "vegetariano"
                       ],
-                      "allergens": [
-                        9
-                      ],
-                      "kcal": 123,
+                      "allergens": [],
+                      "kcal": 121,
                       "isGeneric": false
                     },
                     {
-                      "name": "Patate al prezzemolo",
-                      "normalizedKey": "patate al prezzemolo",
+                      "name": "Fagiolini all'agro",
+                      "normalizedKey": "fagiolini all'agro",
                       "tags": [
+                        "surgelato",
                         "vegetariano"
                       ],
                       "allergens": [],
-                      "kcal": 182,
+                      "kcal": 72,
                       "isGeneric": false
                     },
                     {
@@ -2803,165 +2633,15 @@
           }
         },
         {
-          "date": "2026-12-18",
+          "date": "2026-12-25",
           "dayOfWeek": 5,
           "dayName": "Venerdì",
-          "vegetarianDay": true,
+          "vegetarianDay": false,
           "meals": {
             "pranzo": {
-              "available": true,
-              "courses": [
-                {
-                  "category": "primi",
-                  "label": "Primi",
-                  "dishes": [
-                    {
-                      "name": "Pasta al pesto",
-                      "normalizedKey": "pasta al pesto",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1
-                      ],
-                      "kcal": 392,
-                      "vivendaCode": "C",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Pasta in crema di peperoni",
-                      "normalizedKey": "pasta in crema di peperoni",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        7
-                      ],
-                      "kcal": 425,
-                      "vivendaCode": "V",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Pasta e ceci",
-                      "normalizedKey": "pasta e ceci",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        9
-                      ],
-                      "kcal": 307,
-                      "vivendaCode": "M",
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Pasta o riso al pomodoro",
-                      "normalizedKey": "pasta o riso al pomodoro",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        7,
-                        9
-                      ],
-                      "kcal": 420,
-                      "vivendaCode": "NML",
-                      "isGeneric": false
-                    }
-                  ]
-                },
-                {
-                  "category": "secondi",
-                  "label": "Secondi",
-                  "dishes": [
-                    {
-                      "name": "Hamburger di carote",
-                      "normalizedKey": "hamburger di carote",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        7
-                      ],
-                      "kcal": 306,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Scamorza panata",
-                      "normalizedKey": "scamorza panata",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        7
-                      ],
-                      "kcal": 368,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Quiche ricotta e spinaci",
-                      "normalizedKey": "quiche ricotta e spinaci",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        1,
-                        3,
-                        7
-                      ],
-                      "kcal": 448,
-                      "isGeneric": false
-                    }
-                  ]
-                },
-                {
-                  "category": "contorni",
-                  "label": "Contorni",
-                  "dishes": [
-                    {
-                      "name": "Patate in umido",
-                      "normalizedKey": "patate in umido",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [
-                        9
-                      ],
-                      "kcal": 197,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Cicoria",
-                      "normalizedKey": "cicoria",
-                      "tags": [
-                        "surgelato",
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 62,
-                      "isGeneric": false
-                    },
-                    {
-                      "name": "Insalata verde",
-                      "normalizedKey": "insalata verde",
-                      "tags": [
-                        "vegetariano"
-                      ],
-                      "allergens": [],
-                      "kcal": 60,
-                      "isGeneric": false
-                    }
-                  ]
-                }
-              ]
+              "available": false,
+              "closedReason": "Chiuso per festività (Natale)",
+              "courses": []
             }
           }
         }

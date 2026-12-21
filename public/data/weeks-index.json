@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-20T15:38:01.387Z",
+  "generatedAt": "2026-12-21T00:32:05.727Z",
   "weeks": [
+    {
+      "weekId": "2026-W52",
+      "mondayDate": "2026-12-21",
+      "sundayDate": "2026-12-27",
+      "vivendaWeekNumber": 4,
+      "scrapedAt": "2026-12-21T00:32:05.727Z",
+      "canteenCount": 8
+    },
     {
       "weekId": "2026-W51",
       "mondayDate": "2026-12-14",

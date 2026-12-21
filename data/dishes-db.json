@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T15:38:01.387Z",
+  "generatedAt": "2026-12-21T00:32:05.727Z",
   "stats": {
-    "uniqueDishes": 371,
-    "totalAppearances": 544,
-    "archivedWeeks": 2,
-    "dbSizeBytes": 174023
+    "uniqueDishes": 421,
+    "totalAppearances": 680,
+    "archivedWeeks": 3,
+    "dbSizeBytes": 201019
   },
   "dishes": [
     {
@@ -23,16 +23,40 @@
         "castro-laurenziano",
         "roma-tre"
       ],
-      "totalCount": 20,
+      "totalCount": 24,
       "countByCanteen": {
         "casal-bertone": 7,
         "sette-sale": 3,
-        "castro-laurenziano": 5,
-        "roma-tre": 5
+        "castro-laurenziano": 7,
+        "roma-tre": 7
       },
       "firstSeen": "2026-12-07",
-      "lastSeen": "2026-12-15",
+      "lastSeen": "2026-12-23",
       "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-23",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-21",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-21",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
         {
           "date": "2026-12-15",
           "canteenId": "castro-laurenziano",
@@ -128,30 +152,6 @@
           "canteenId": "casal-bertone",
           "meal": "cena",
           "course": "contorni"
-        },
-        {
-          "date": "2026-12-09",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-09",
-          "canteenId": "sette-sale",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-07",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-07",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "contorni"
         }
       ],
       "kcalRange": {
@@ -177,14 +177,50 @@
         "castro-laurenziano",
         "roma-tre"
       ],
-      "totalCount": 14,
+      "totalCount": 20,
       "countByCanteen": {
-        "castro-laurenziano": 7,
-        "roma-tre": 7
+        "castro-laurenziano": 10,
+        "roma-tre": 10
       },
       "firstSeen": "2026-12-07",
-      "lastSeen": "2026-12-18",
+      "lastSeen": "2026-12-24",
       "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-24",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-22",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-22",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-21",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-21",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
         {
           "date": "2026-12-18",
           "canteenId": "castro-laurenziano",
@@ -297,14 +333,38 @@
         "castro-laurenziano",
         "roma-tre"
       ],
-      "totalCount": 8,
+      "totalCount": 12,
       "countByCanteen": {
-        "castro-laurenziano": 4,
-        "roma-tre": 4
+        "castro-laurenziano": 6,
+        "roma-tre": 6
       },
       "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-18",
+      "lastSeen": "2026-12-24",
       "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-24",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-22",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-22",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
         {
           "date": "2026-12-18",
           "canteenId": "castro-laurenziano",
@@ -359,6 +419,111 @@
         "max": 60
       },
       "allergens": [],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta e fagioli",
+      "name": "Pasta e fagioli",
+      "variants": [
+        "Pasta e fagioli",
+        "Pasta e Fagioli"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "casal-bertone",
+        "castro-laurenziano",
+        "roma-tre",
+        "coni"
+      ],
+      "totalCount": 10,
+      "countByCanteen": {
+        "casal-bertone": 1,
+        "castro-laurenziano": 4,
+        "roma-tre": 4,
+        "coni": 1
+      },
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-24",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-24",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-23",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-23",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-17",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-17",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-12",
+          "canteenId": "casal-bertone",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-10",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-10",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 301,
+        "max": 301
+      },
+      "allergens": [
+        1,
+        3,
+        6,
+        7,
+        9,
+        10,
+        13
+      ],
       "tags": [
         "vegetariano"
       ],
@@ -428,6 +593,91 @@
       ],
       "allergens": [],
       "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta all'arrabbiata",
+      "name": "Pasta all'arrabbiata",
+      "variants": [
+        "Pasta all'arrabbiata"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "de-lollis",
+        "casal-bertone",
+        "foro-italico",
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 7,
+      "countByCanteen": {
+        "de-lollis": 1,
+        "casal-bertone": 1,
+        "foro-italico": 1,
+        "castro-laurenziano": 2,
+        "roma-tre": 2
+      },
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-23",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-10",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-10",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "casal-bertone",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "de-lollis",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "foro-italico",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 397,
+        "max": 400
+      },
+      "allergens": [
+        1,
+        6,
+        10,
+        13
+      ],
+      "tags": [
+        "vegetariano"
+      ],
       "isGeneric": false
     },
     {
@@ -591,6 +841,143 @@
       "isGeneric": false
     },
     {
+      "id": "fagiolini all'agro",
+      "name": "Fagiolini all'agro",
+      "variants": [
+        "Fagiolini all'agro"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 6,
+      "countByCanteen": {
+        "castro-laurenziano": 3,
+        "roma-tre": 3
+      },
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-24",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-14",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-14",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 72,
+        "max": 72
+      },
+      "allergens": [],
+      "tags": [
+        "surgelato",
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "riso in bianco o pomodoro",
+      "name": "Riso in bianco o pomodoro",
+      "variants": [
+        "Riso in bianco o pomodoro"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 6,
+      "countByCanteen": {
+        "castro-laurenziano": 3,
+        "roma-tre": 3
+      },
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-23",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-15",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-15",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 382,
+        "max": 382
+      },
+      "allergens": [],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "cicoria",
       "name": "Cicoria",
       "variants": [
@@ -647,207 +1034,6 @@
       "kcalRange": {
         "min": 62,
         "max": 62
-      },
-      "allergens": [],
-      "tags": [
-        "surgelato",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta all'arrabbiata",
-      "name": "Pasta all'arrabbiata",
-      "variants": [
-        "Pasta all'arrabbiata"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "de-lollis",
-        "casal-bertone",
-        "foro-italico",
-        "castro-laurenziano",
-        "roma-tre"
-      ],
-      "totalCount": 5,
-      "countByCanteen": {
-        "de-lollis": 1,
-        "casal-bertone": 1,
-        "foro-italico": 1,
-        "castro-laurenziano": 1,
-        "roma-tre": 1
-      },
-      "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-10",
-      "recentDates": [
-        {
-          "date": "2026-12-10",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-10",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-09",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-09",
-          "canteenId": "de-lollis",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-09",
-          "canteenId": "foro-italico",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "kcalRange": {
-        "min": 397,
-        "max": 400
-      },
-      "allergens": [
-        1,
-        6,
-        10,
-        13
-      ],
-      "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta e fagioli",
-      "name": "Pasta e fagioli",
-      "variants": [
-        "Pasta e fagioli",
-        "Pasta e Fagioli"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "casal-bertone",
-        "castro-laurenziano",
-        "roma-tre"
-      ],
-      "totalCount": 5,
-      "countByCanteen": {
-        "casal-bertone": 1,
-        "castro-laurenziano": 2,
-        "roma-tre": 2
-      },
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-17",
-      "recentDates": [
-        {
-          "date": "2026-12-17",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-17",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-12",
-          "canteenId": "casal-bertone",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-10",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-10",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "kcalRange": {
-        "min": 301,
-        "max": 301
-      },
-      "allergens": [
-        1,
-        6,
-        9,
-        10,
-        13
-      ],
-      "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "fagiolini all'agro",
-      "name": "Fagiolini all'agro",
-      "variants": [
-        "Fagiolini all'agro"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "castro-laurenziano",
-        "roma-tre"
-      ],
-      "totalCount": 4,
-      "countByCanteen": {
-        "castro-laurenziano": 2,
-        "roma-tre": 2
-      },
-      "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-14",
-      "recentDates": [
-        {
-          "date": "2026-12-14",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-14",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-09",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "contorni"
-        },
-        {
-          "date": "2026-12-09",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "kcalRange": {
-        "min": 72,
-        "max": 72
       },
       "allergens": [],
       "tags": [
@@ -1036,6 +1222,64 @@
       "isGeneric": false
     },
     {
+      "id": "pasta aglio olio e peperoncino",
+      "name": "Pasta aglio, olio e peperoncino",
+      "variants": [
+        "Pasta aglio, olio e peperoncino"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 4,
+      "countByCanteen": {
+        "castro-laurenziano": 2,
+        "roma-tre": 2
+      },
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-22",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-11",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-11",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 386,
+        "max": 386
+      },
+      "allergens": [
+        1
+      ],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "pasta alla puttanesca",
       "name": "Pasta alla puttanesca",
       "variants": [
@@ -1096,6 +1340,74 @@
         6,
         7,
         10,
+        13
+      ],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta e patate",
+      "name": "Pasta e patate",
+      "variants": [
+        "Pasta e patate"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "sette-sale",
+        "citta-metropolitana",
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 4,
+      "countByCanteen": {
+        "sette-sale": 1,
+        "citta-metropolitana": 1,
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-22",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "citta-metropolitana",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "sette-sale",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 452,
+        "max": 452
+      },
+      "allergens": [
+        1,
+        6,
+        7,
+        9,
+        10,
+        12,
         13
       ],
       "tags": [
@@ -1218,13 +1530,13 @@
       "isGeneric": false
     },
     {
-      "id": "riso in bianco o pomodoro",
-      "name": "Riso in bianco o pomodoro",
+      "id": "scamorza ai ferri",
+      "name": "Scamorza ai ferri",
       "variants": [
-        "Riso in bianco o pomodoro"
+        "Scamorza ai ferri"
       ],
       "courses": [
-        "primi"
+        "secondi"
       ],
       "canteens": [
         "castro-laurenziano",
@@ -1235,39 +1547,41 @@
         "castro-laurenziano": 2,
         "roma-tre": 2
       },
-      "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-15",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-22",
       "recentDates": [
         {
-          "date": "2026-12-15",
+          "date": "2026-12-22",
           "canteenId": "castro-laurenziano",
           "meal": "pranzo",
-          "course": "primi"
+          "course": "secondi"
         },
         {
-          "date": "2026-12-15",
+          "date": "2026-12-22",
           "canteenId": "roma-tre",
           "meal": "pranzo",
-          "course": "primi"
+          "course": "secondi"
         },
         {
-          "date": "2026-12-09",
+          "date": "2026-12-10",
           "canteenId": "castro-laurenziano",
           "meal": "pranzo",
-          "course": "primi"
+          "course": "secondi"
         },
         {
-          "date": "2026-12-09",
+          "date": "2026-12-10",
           "canteenId": "roma-tre",
           "meal": "pranzo",
-          "course": "primi"
+          "course": "secondi"
         }
       ],
       "kcalRange": {
-        "min": 382,
-        "max": 382
+        "min": 233,
+        "max": 233
       },
-      "allergens": [],
+      "allergens": [
+        7
+      ],
       "tags": [
         "vegetariano"
       ],
@@ -1646,6 +1960,63 @@
       "isGeneric": false
     },
     {
+      "id": "frittata di verdure",
+      "name": "Frittata di verdure",
+      "variants": [
+        "Frittata di verdure"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre",
+        "coni"
+      ],
+      "totalCount": 3,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1,
+        "coni": 1
+      },
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-10",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-10",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "kcalRange": {
+        "min": 211,
+        "max": 211
+      },
+      "allergens": [
+        3,
+        7,
+        9
+      ],
+      "tags": [
+        "surgelato",
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "frutta di stagione",
       "name": "Frutta di stagione",
       "variants": [
@@ -1905,6 +2276,110 @@
       "isGeneric": false
     },
     {
+      "id": "patate all'origano",
+      "name": "Patate all'origano",
+      "variants": [
+        "Patate all'origano"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "sette-sale",
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 3,
+      "countByCanteen": {
+        "sette-sale": 1,
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-23",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-10",
+          "canteenId": "sette-sale",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 185,
+        "max": 185
+      },
+      "allergens": [],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "patate arrosto",
+      "name": "Patate arrosto",
+      "variants": [
+        "Patate arrosto"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "de-lollis",
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 3,
+      "countByCanteen": {
+        "de-lollis": 1,
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-11",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-22",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-11",
+          "canteenId": "de-lollis",
+          "meal": "cena",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 183,
+        "max": 260
+      },
+      "allergens": [],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "pizza margherita con pomodoro",
       "name": "Pizza margherita con pomodoro Bio",
       "variants": [
@@ -2054,6 +2529,53 @@
         9,
         10,
         13
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "roast beef",
+      "name": "Roast beef",
+      "variants": [
+        "Roast beef",
+        "Roast-beef"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 3,
+      "countByCanteen": {
+        "coni": 3
+      },
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-27",
+      "recentDates": [
+        {
+          "date": "2026-12-27",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-19",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        9,
+        12
       ],
       "tags": [],
       "isGeneric": false
@@ -2240,6 +2762,48 @@
       "isGeneric": false
     },
     {
+      "id": "arrosto di maiale porchettato",
+      "name": "Arrosto di maiale porchettato",
+      "variants": [
+        "Arrosto di maiale porchettato"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-23",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "kcalRange": {
+        "min": 226,
+        "max": 226
+      },
+      "allergens": [],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "arrosto di vitellone alle verdure",
       "name": "Arrosto di vitellone alle verdure",
       "variants": [
@@ -2282,6 +2846,51 @@
         12
       ],
       "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "bieta all'agro",
+      "name": "Bieta all'agro",
+      "variants": [
+        "Bieta all'agro"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-23",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 70,
+        "max": 70
+      },
+      "allergens": [],
+      "tags": [
+        "surgelato",
+        "vegetariano"
+      ],
       "isGeneric": false
     },
     {
@@ -2456,6 +3065,50 @@
         }
       ],
       "allergens": [],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "bocconcini di pollo burro e salvia",
+      "name": "Bocconcini di pollo burro e salvia",
+      "variants": [
+        "Bocconcini di pollo burro e salvia"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-23",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "kcalRange": {
+        "min": 177,
+        "max": 177
+      },
+      "allergens": [
+        7
+      ],
       "tags": [],
       "isGeneric": false
     },
@@ -2741,6 +3394,52 @@
       "isGeneric": false
     },
     {
+      "id": "fagioli in umido",
+      "name": "Fagioli in umido",
+      "variants": [
+        "Fagioli in umido"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-24",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "kcalRange": {
+        "min": 201,
+        "max": 201
+      },
+      "allergens": [
+        9
+      ],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "farfalle al pesto",
       "name": "Farfalle al pesto",
       "variants": [
@@ -2940,10 +3639,10 @@
       "isGeneric": false
     },
     {
-      "id": "frittata di verdure",
-      "name": "Frittata di verdure",
+      "id": "frittata vegetariana",
+      "name": "Frittata vegetariana",
       "variants": [
-        "Frittata di verdure"
+        "Frittata vegetariana"
       ],
       "courses": [
         "secondi"
@@ -2957,28 +3656,29 @@
         "castro-laurenziano": 1,
         "roma-tre": 1
       },
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10",
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
       "recentDates": [
         {
-          "date": "2026-12-10",
+          "date": "2026-12-21",
           "canteenId": "castro-laurenziano",
           "meal": "pranzo",
           "course": "secondi"
         },
         {
-          "date": "2026-12-10",
+          "date": "2026-12-21",
           "canteenId": "roma-tre",
           "meal": "pranzo",
           "course": "secondi"
         }
       ],
       "kcalRange": {
-        "min": 211,
-        "max": 211
+        "min": 256,
+        "max": 256
       },
       "allergens": [
-        3
+        3,
+        7
       ],
       "tags": [
         "surgelato",
@@ -3126,6 +3826,54 @@
       "isGeneric": false
     },
     {
+      "id": "gnocchetti al ragu",
+      "name": "Gnocchetti al ragù",
+      "variants": [
+        "Gnocchetti al ragù"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-24",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 447,
+        "max": 447
+      },
+      "allergens": [
+        1,
+        7,
+        9
+      ],
+      "tags": [
+        "surgelato"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "hamburger di carote",
       "name": "Hamburger di carote",
       "variants": [
@@ -3217,6 +3965,93 @@
       "tags": [
         "vegetariano"
       ],
+      "isGeneric": false
+    },
+    {
+      "id": "hamburger di legumi",
+      "name": "Hamburger di legumi",
+      "variants": [
+        "Hamburger di legumi"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-22",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "kcalRange": {
+        "min": 244,
+        "max": 244
+      },
+      "allergens": [
+        7
+      ],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "hamburger di manzo",
+      "name": "Hamburger di manzo",
+      "variants": [
+        "Hamburger di manzo"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "coni": 2
+      },
+      "firstSeen": "2026-12-15",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-15",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "tags": [],
       "isGeneric": false
     },
     {
@@ -3447,52 +4282,6 @@
         1,
         7,
         9
-      ],
-      "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta aglio olio e peperoncino",
-      "name": "Pasta aglio, olio e peperoncino",
-      "variants": [
-        "Pasta aglio, olio e peperoncino"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "castro-laurenziano",
-        "roma-tre"
-      ],
-      "totalCount": 2,
-      "countByCanteen": {
-        "castro-laurenziano": 1,
-        "roma-tre": 1
-      },
-      "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-11",
-      "recentDates": [
-        {
-          "date": "2026-12-11",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "primi"
-        },
-        {
-          "date": "2026-12-11",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "primi"
-        }
-      ],
-      "kcalRange": {
-        "min": 386,
-        "max": 386
-      },
-      "allergens": [
-        1
       ],
       "tags": [
         "vegetariano"
@@ -3731,6 +4520,54 @@
       "isGeneric": false
     },
     {
+      "id": "pasta alla carbonara vegetariana",
+      "name": "Pasta alla carbonara vegetariana",
+      "variants": [
+        "Pasta alla carbonara vegetariana"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-24",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 457,
+        "max": 457
+      },
+      "allergens": [
+        1,
+        3,
+        7
+      ],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "pasta alla gricia",
       "name": "Pasta alla gricia",
       "variants": [
@@ -3917,6 +4754,53 @@
       "isGeneric": false
     },
     {
+      "id": "pasta alla sorrentina",
+      "name": "Pasta alla sorrentina",
+      "variants": [
+        "Pasta alla sorrentina"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-21",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 522,
+        "max": 522
+      },
+      "allergens": [
+        1,
+        7
+      ],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "pasta aurora",
       "name": "Pasta aurora",
       "variants": [
@@ -3965,53 +4849,93 @@
       "isGeneric": false
     },
     {
-      "id": "pasta e patate",
-      "name": "Pasta e patate",
+      "id": "pasta con melanzane",
+      "name": "Pasta con melanzane",
       "variants": [
-        "Pasta e patate"
+        "Pasta con melanzane"
       ],
       "courses": [
         "primi"
       ],
       "canteens": [
-        "sette-sale",
-        "citta-metropolitana",
-        "roma-tre",
-        "castro-laurenziano"
+        "castro-laurenziano",
+        "roma-tre"
       ],
       "totalCount": 2,
       "countByCanteen": {
-        "sette-sale": 1,
-        "citta-metropolitana": 1
+        "castro-laurenziano": 1,
+        "roma-tre": 1
       },
-      "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-09",
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
       "recentDates": [
         {
-          "date": "2026-12-09",
-          "canteenId": "citta-metropolitana",
+          "date": "2026-12-23",
+          "canteenId": "castro-laurenziano",
           "meal": "pranzo",
           "course": "primi"
         },
         {
-          "date": "2026-12-09",
-          "canteenId": "sette-sale",
+          "date": "2026-12-23",
+          "canteenId": "roma-tre",
           "meal": "pranzo",
           "course": "primi"
         }
       ],
       "kcalRange": {
-        "min": 452,
-        "max": 452
+        "min": 399,
+        "max": 399
       },
       "allergens": [
         1,
-        6,
-        7,
-        9,
-        10,
-        12,
-        13
+        9
+      ],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta e melanzane",
+      "name": "Pasta e melanzane",
+      "variants": [
+        "Pasta e melanzane"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-21",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 399,
+        "max": 399
+      },
+      "allergens": [
+        1,
+        9
       ],
       "tags": [
         "vegetariano"
@@ -4103,6 +5027,53 @@
       "kcalRange": {
         "min": 425,
         "max": 425
+      },
+      "allergens": [
+        1,
+        7
+      ],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta in crema di zucchine",
+      "name": "Pasta in crema di zucchine",
+      "variants": [
+        "Pasta in crema di zucchine"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-22",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 408,
+        "max": 408
       },
       "allergens": [
         1,
@@ -4470,6 +5441,48 @@
       "isGeneric": false
     },
     {
+      "id": "petto di pollo agli agrumi",
+      "name": "Petto di pollo agli agrumi",
+      "variants": [
+        "Petto di pollo agli agrumi"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "coni": 2
+      },
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-09",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7,
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "piselli brasati",
       "name": "Piselli brasati",
       "variants": [
@@ -4514,6 +5527,48 @@
         "surgelato",
         "vegetariano"
       ],
+      "isGeneric": false
+    },
+    {
+      "id": "pollo alla diavola",
+      "name": "Pollo alla diavola",
+      "variants": [
+        "Pollo alla diavola"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-21",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "kcalRange": {
+        "min": 542,
+        "max": 542
+      },
+      "allergens": [],
+      "tags": [],
       "isGeneric": false
     },
     {
@@ -4565,6 +5620,55 @@
       "isGeneric": false
     },
     {
+      "id": "polpette di verdure",
+      "name": "Polpette di verdure",
+      "variants": [
+        "Polpette di verdure"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-23",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "kcalRange": {
+        "min": 265,
+        "max": 265
+      },
+      "allergens": [
+        1,
+        3,
+        7
+      ],
+      "tags": [
+        "surgelato",
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "polpettone di carne mista",
       "name": "Polpettone di carne mista",
       "variants": [
@@ -4606,6 +5710,52 @@
         12
       ],
       "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "purea di patate",
+      "name": "Purea di patate",
+      "variants": [
+        "Purea di patate"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-21",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 170,
+        "max": 170
+      },
+      "allergens": [
+        7
+      ],
+      "tags": [
+        "vegetariano"
+      ],
       "isGeneric": false
     },
     {
@@ -4653,6 +5803,47 @@
         9
       ],
       "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "quiche di verdure",
+      "name": "Quiche di verdure",
+      "variants": [
+        "Quiche di verdure"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-22",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [],
+      "tags": [
+        "surgelato",
+        "vegetariano"
+      ],
       "isGeneric": false
     },
     {
@@ -4884,6 +6075,52 @@
       "isGeneric": false
     },
     {
+      "id": "riso e piselli",
+      "name": "Riso e piselli",
+      "variants": [
+        "Riso e piselli"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-21",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "kcalRange": {
+        "min": 444,
+        "max": 444
+      },
+      "allergens": [
+        7
+      ],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "risotto con spinaci",
       "name": "Risotto con spinaci",
       "variants": [
@@ -4925,47 +6162,6 @@
         3,
         7,
         9
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "roast beef",
-      "name": "Roast beef",
-      "variants": [
-        "Roast beef",
-        "Roast-beef"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "coni"
-      ],
-      "totalCount": 2,
-      "countByCanteen": {
-        "coni": 2
-      },
-      "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-19",
-      "recentDates": [
-        {
-          "date": "2026-12-19",
-          "canteenId": "coni",
-          "meal": "cena",
-          "course": "secondi"
-        },
-        {
-          "date": "2026-12-09",
-          "canteenId": "coni",
-          "meal": "cena",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        1,
-        9,
-        12
       ],
       "tags": [],
       "isGeneric": false
@@ -5053,52 +6249,6 @@
         12
       ],
       "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "scamorza ai ferri",
-      "name": "Scamorza ai ferri",
-      "variants": [
-        "Scamorza ai ferri"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "castro-laurenziano",
-        "roma-tre"
-      ],
-      "totalCount": 2,
-      "countByCanteen": {
-        "castro-laurenziano": 1,
-        "roma-tre": 1
-      },
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10",
-      "recentDates": [
-        {
-          "date": "2026-12-10",
-          "canteenId": "castro-laurenziano",
-          "meal": "pranzo",
-          "course": "secondi"
-        },
-        {
-          "date": "2026-12-10",
-          "canteenId": "roma-tre",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "kcalRange": {
-        "min": 233,
-        "max": 233
-      },
-      "allergens": [
-        7
-      ],
-      "tags": [
-        "vegetariano"
-      ],
       "isGeneric": false
     },
     {
@@ -5296,6 +6446,95 @@
       "isGeneric": false
     },
     {
+      "id": "spezzatino con patate",
+      "name": "Spezzatino con patate",
+      "variants": [
+        "Spezzatino con patate"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-24",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "kcalRange": {
+        "min": 291,
+        "max": 291
+      },
+      "allergens": [
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "spezzatino di manzo all'arancia",
+      "name": "Spezzatino di manzo all'arancia",
+      "variants": [
+        "Spezzatino di manzo all'arancia"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-21",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "kcalRange": {
+        "min": 270,
+        "max": 270
+      },
+      "allergens": [
+        1
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "spezzatino di tacchino",
       "name": "Spezzatino di tacchino",
       "variants": [
@@ -5382,6 +6621,53 @@
         7
       ],
       "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "spinaci al burro",
+      "name": "Spinaci al burro",
+      "variants": [
+        "Spinaci al burro"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-21",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 91,
+        "max": 91
+      },
+      "allergens": [
+        7
+      ],
+      "tags": [
+        "surgelato",
+        "vegetariano"
+      ],
       "isGeneric": false
     },
     {
@@ -5674,6 +6960,185 @@
       "isGeneric": false
     },
     {
+      "id": "torta rustica vegetariana",
+      "name": "Torta rustica vegetariana",
+      "variants": [
+        "Torta rustica vegetariana"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "secondi"
+        },
+        {
+          "date": "2026-12-24",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "kcalRange": {
+        "min": 584,
+        "max": 584
+      },
+      "allergens": [
+        1,
+        3,
+        7
+      ],
+      "tags": [
+        "surgelato",
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "tranci di pizza margherita",
+      "name": "Tranci di pizza margherita",
+      "variants": [
+        "Tranci di pizza margherita"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "coni": 2
+      },
+      "firstSeen": "2026-12-12",
+      "lastSeen": "2026-12-27",
+      "recentDates": [
+        {
+          "date": "2026-12-27",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        },
+        {
+          "date": "2026-12-12",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "tris di verdure",
+      "name": "Tris di verdure",
+      "variants": [
+        "Tris di verdure"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-24",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 121,
+        "max": 121
+      },
+      "allergens": [],
+      "tags": [
+        "surgelato",
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
+      "id": "verza ripassata",
+      "name": "Verza ripassata",
+      "variants": [
+        "Verza ripassata"
+      ],
+      "courses": [
+        "contorni"
+      ],
+      "canteens": [
+        "castro-laurenziano",
+        "roma-tre"
+      ],
+      "totalCount": 2,
+      "countByCanteen": {
+        "castro-laurenziano": 1,
+        "roma-tre": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "castro-laurenziano",
+          "meal": "pranzo",
+          "course": "contorni"
+        },
+        {
+          "date": "2026-12-22",
+          "canteenId": "roma-tre",
+          "meal": "pranzo",
+          "course": "contorni"
+        }
+      ],
+      "kcalRange": {
+        "min": 186,
+        "max": 186
+      },
+      "allergens": [],
+      "tags": [
+        "vegetariano"
+      ],
+      "isGeneric": false
+    },
+    {
       "id": "wurstel e patatine fritte",
       "name": "Wurstel e patatine fritte",
       "variants": [
@@ -5916,6 +7381,40 @@
       "isGeneric": false
     },
     {
+      "id": "arista di maiale",
+      "name": "Arista di maiale",
+      "variants": [
+        "Arista di maiale"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "arista di maiale al latte",
       "name": "Arista di maiale al latte",
       "variants": [
@@ -6128,6 +7627,41 @@
       "isGeneric": false
     },
     {
+      "id": "arrosto di vitello",
+      "name": "Arrosto di vitello",
+      "variants": [
+        "Arrosto di vitello"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
+      "recentDates": [
+        {
+          "date": "2026-12-27",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        7,
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "bieta",
       "name": "Bieta",
       "variants": [
@@ -6197,6 +7731,36 @@
       "isGeneric": false
     },
     {
+      "id": "bistecca ai ferri",
+      "name": "Bistecca ai ferri",
+      "variants": [
+        "Bistecca ai ferri"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "recentDates": [
+        {
+          "date": "2026-12-26",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "bocconcini di manzo",
       "name": "Bocconcini di manzo",
       "variants": [
@@ -6226,6 +7790,40 @@
         1,
         3,
         7,
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "bocconcini di pollo",
+      "name": "Bocconcini di pollo",
+      "variants": [
+        "Bocconcini di pollo"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
         9,
         12
       ],
@@ -6269,6 +7867,36 @@
       "isGeneric": false
     },
     {
+      "id": "braciola di maiale ai ferri",
+      "name": "Braciola di maiale ai ferri",
+      "variants": [
+        "Braciola di maiale ai ferri"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
+      "recentDates": [
+        {
+          "date": "2026-12-27",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "cannelloni al forno",
       "name": "Cannelloni al forno",
       "variants": [
@@ -6289,6 +7917,41 @@
       "recentDates": [
         {
           "date": "2026-12-20",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "cannelloni con ricotta e radicchio",
+      "name": "Cannelloni con ricotta e radicchio",
+      "variants": [
+        "Cannelloni con ricotta e radicchio"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
+      "recentDates": [
+        {
+          "date": "2026-12-27",
           "canteenId": "coni",
           "meal": "pranzo",
           "course": "primi"
@@ -6373,6 +8036,39 @@
       ],
       "allergens": [
         7
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "carne alla pizzaiola",
+      "name": "Carne alla pizzaiola",
+      "variants": [
+        "Carne alla pizzaiola"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "recentDates": [
+        {
+          "date": "2026-12-26",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        7,
+        9
       ],
       "tags": [],
       "isGeneric": false
@@ -6678,6 +8374,73 @@
       "isGeneric": false
     },
     {
+      "id": "conchigliette con verdure",
+      "name": "Conchigliette con verdure",
+      "variants": [
+        "Conchigliette con verdure"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "coniglio al forno",
+      "name": "Coniglio al forno",
+      "variants": [
+        "Coniglio al forno"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "recentDates": [
+        {
+          "date": "2026-12-25",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "coniglio in porchetta",
       "name": "Coniglio in porchetta",
       "variants": [
@@ -6778,6 +8541,73 @@
         7,
         9,
         10
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "cosce di pollo al forno",
+      "name": "Cosce di pollo al forno",
+      "variants": [
+        "Cosce di pollo al forno"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "cotoletta alla milanese",
+      "name": "Cotoletta alla milanese",
+      "variants": [
+        "Cotoletta alla milanese"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "recentDates": [
+        {
+          "date": "2026-12-26",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        5
       ],
       "tags": [],
       "isGeneric": false
@@ -7138,6 +8968,41 @@
       "isGeneric": false
     },
     {
+      "id": "fesa di tacchino con funghi",
+      "name": "Fesa di tacchino con funghi",
+      "variants": [
+        "Fesa di tacchino con funghi"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        7,
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "fette del nostromo",
       "name": "Fette del Nostromo",
       "variants": [
@@ -7344,6 +9209,40 @@
       "isGeneric": false
     },
     {
+      "id": "filetti di platessa impanati al forno",
+      "name": "Filetti di platessa impanati al forno",
+      "variants": [
+        "Filetti di platessa impanati al forno"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "recentDates": [
+        {
+          "date": "2026-12-25",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        4,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "filetto di merluzzo alla siciliana",
       "name": "Filetto di merluzzo alla siciliana",
       "variants": [
@@ -7454,6 +9353,36 @@
       "isGeneric": false
     },
     {
+      "id": "filetto di scorfano alla livornese",
+      "name": "Filetto di Scorfano alla Livornese",
+      "variants": [
+        "Filetto di Scorfano alla Livornese"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "frittata",
       "name": "Frittata",
       "variants": [
@@ -7480,6 +9409,40 @@
         }
       ],
       "allergens": [
+        3,
+        7
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "frittata al forno con ricotta e spinaci",
+      "name": "Frittata al forno con ricotta e spinaci",
+      "variants": [
+        "Frittata al forno con ricotta e spinaci"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
+      "recentDates": [
+        {
+          "date": "2026-12-27",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
         3,
         7
       ],
@@ -7684,6 +9647,42 @@
       "isGeneric": false
     },
     {
+      "id": "gnocchi al pomodoro",
+      "name": "Gnocchi al pomodoro",
+      "variants": [
+        "Gnocchi al pomodoro"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7,
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "gnocchi al ragu",
       "name": "Gnocchi al ragù",
       "variants": [
@@ -7865,41 +9864,6 @@
         7,
         10,
         13
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "hamburger di manzo",
-      "name": "Hamburger di manzo",
-      "variants": [
-        "Hamburger di manzo"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "coni"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "coni": 1
-      },
-      "firstSeen": "2026-12-15",
-      "lastSeen": "2026-12-15",
-      "recentDates": [
-        {
-          "date": "2026-12-15",
-          "canteenId": "coni",
-          "meal": "pranzo",
-          "course": "secondi"
-        }
-      ],
-      "allergens": [
-        1,
-        3,
-        7,
-        9
       ],
       "tags": [],
       "isGeneric": false
@@ -8148,6 +10112,71 @@
       "isGeneric": false
     },
     {
+      "id": "lasagna di verdura al forno",
+      "name": "Lasagna di verdura al forno",
+      "variants": [
+        "Lasagna di verdura al forno"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
+      "recentDates": [
+        {
+          "date": "2026-12-27",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "lasagne alla portofino",
+      "name": "Lasagne alla Portofino",
+      "variants": [
+        "Lasagne alla Portofino"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "lenticchie",
       "name": "Lenticchie",
       "variants": [
@@ -8369,6 +10398,40 @@
       "isGeneric": false
     },
     {
+      "id": "mezze penne seppie e pomodorini",
+      "name": "Mezze penne seppie e pomodorini",
+      "variants": [
+        "Mezze penne seppie e pomodorini"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "recentDates": [
+        {
+          "date": "2026-12-25",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        4,
+        14
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "minestra di ceci e cavolo toscano",
       "name": "Minestra di ceci BIO e cavolo toscano",
       "variants": [
@@ -8437,6 +10500,39 @@
       "allergens": [
         1,
         3,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "minestrone di verdure",
+      "name": "Minestrone di verdure",
+      "variants": [
+        "Minestrone di verdure"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
         9
       ],
       "tags": [],
@@ -8673,6 +10769,36 @@
         9,
         10
       ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "nasello alla griglia",
+      "name": "Nasello alla Griglia",
+      "variants": [
+        "Nasello alla Griglia"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [],
       "tags": [],
       "isGeneric": false
     },
@@ -9263,6 +11389,39 @@
         8,
         9,
         12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta al pomodoro fresco",
+      "name": "Pasta al pomodoro fresco",
+      "variants": [
+        "Pasta al pomodoro fresco"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        9
       ],
       "tags": [],
       "isGeneric": false
@@ -9901,6 +12060,107 @@
       "isGeneric": false
     },
     {
+      "id": "pasta integrale con funghi e piselli",
+      "name": "Pasta integrale con funghi e piselli",
+      "variants": [
+        "Pasta integrale con funghi e piselli"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        7,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta integrale con ragu di pomodoro melanzane e basilico",
+      "name": "Pasta integrale con ragù di pomodoro, melanzane e basilico",
+      "variants": [
+        "Pasta integrale con ragù di pomodoro, melanzane e basilico"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "recentDates": [
+        {
+          "date": "2026-12-26",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        6,
+        7
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta integrale con zucchine",
+      "name": "Pasta integrale con zucchine",
+      "variants": [
+        "Pasta integrale con zucchine"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "recentDates": [
+        {
+          "date": "2026-12-25",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        7
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "pasta integrale con zucchine e ricotta",
       "name": "Pasta integrale con zucchine e ricotta",
       "variants": [
@@ -9929,6 +12189,39 @@
       "allergens": [
         1,
         3,
+        7
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "pasta olio e grana",
+      "name": "Pasta olio e grana",
+      "variants": [
+        "Pasta olio e grana"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
         7
       ],
       "tags": [],
@@ -10080,44 +12373,6 @@
       "isGeneric": false
     },
     {
-      "id": "patate all'origano",
-      "name": "Patate all'origano",
-      "variants": [
-        "Patate all'origano"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "sette-sale",
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "sette-sale": 1
-      },
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-10",
-      "recentDates": [
-        {
-          "date": "2026-12-10",
-          "canteenId": "sette-sale",
-          "meal": "pranzo",
-          "course": "contorni"
-        }
-      ],
-      "kcalRange": {
-        "min": 185,
-        "max": 185
-      },
-      "allergens": [],
-      "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "patate alla ghiotta",
       "name": "Patate alla ghiotta",
       "variants": [
@@ -10149,44 +12404,6 @@
       },
       "allergens": [],
       "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "patate arrosto",
-      "name": "Patate arrosto",
-      "variants": [
-        "Patate arrosto"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "de-lollis",
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 1,
-      "countByCanteen": {
-        "de-lollis": 1
-      },
-      "firstSeen": "2026-12-11",
-      "lastSeen": "2026-12-11",
-      "recentDates": [
-        {
-          "date": "2026-12-11",
-          "canteenId": "de-lollis",
-          "meal": "cena",
-          "course": "contorni"
-        }
-      ],
-      "kcalRange": {
-        "min": 183,
-        "max": 260
-      },
-      "allergens": [],
-      "tags": [
-        "vegetariano"
-      ],
       "isGeneric": false
     },
     {
@@ -10458,6 +12675,74 @@
       "isGeneric": false
     },
     {
+      "id": "penne con funghi e cannellini",
+      "name": "Penne con funghi e cannellini",
+      "variants": [
+        "Penne con funghi e cannellini"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "recentDates": [
+        {
+          "date": "2026-12-26",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "pesce spada ai ferri",
+      "name": "Pesce spada ai ferri",
+      "variants": [
+        "Pesce spada ai ferri"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "recentDates": [
+        {
+          "date": "2026-12-25",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        4,
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "pesce spada alla piastra",
       "name": "Pesce spada alla piastra",
       "variants": [
@@ -10491,10 +12776,10 @@
       "isGeneric": false
     },
     {
-      "id": "petto di pollo agli agrumi",
-      "name": "Petto di pollo agli agrumi",
+      "id": "petto di pollo al limone",
+      "name": "Petto di pollo al limone",
       "variants": [
-        "Petto di pollo agli agrumi"
+        "Petto di pollo al limone"
       ],
       "courses": [
         "secondi"
@@ -10506,21 +12791,18 @@
       "countByCanteen": {
         "coni": 1
       },
-      "firstSeen": "2026-12-09",
-      "lastSeen": "2026-12-09",
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
       "recentDates": [
         {
-          "date": "2026-12-09",
+          "date": "2026-12-24",
           "canteenId": "coni",
-          "meal": "cena",
+          "meal": "pranzo",
           "course": "secondi"
         }
       ],
       "allergens": [
         1,
-        3,
-        7,
-        9,
         12
       ],
       "tags": [],
@@ -10704,6 +12986,40 @@
       "isGeneric": false
     },
     {
+      "id": "polpette di carne al pomodoro",
+      "name": "Polpette di carne al pomodoro",
+      "variants": [
+        "Polpette di carne al pomodoro"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        7,
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "polpette di carne mista con patate al forno",
       "name": "Polpette di carne mista con patate al forno",
       "variants": [
@@ -10735,6 +13051,76 @@
         7,
         9,
         12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "polpette di legumi",
+      "name": "Polpette di legumi",
+      "variants": [
+        "Polpette di legumi"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "recentDates": [
+        {
+          "date": "2026-12-26",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "polpette di manzo",
+      "name": "Polpette di manzo",
+      "variants": [
+        "Polpette di manzo"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7,
+        9
       ],
       "tags": [],
       "isGeneric": false
@@ -10911,6 +13297,43 @@
         1,
         3,
         4
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "pomodorini gamberetti e zucchine",
+      "name": "Pomodorini, gamberetti e zucchine",
+      "variants": [
+        "Pomodorini, gamberetti e zucchine"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "recentDates": [
+        {
+          "date": "2026-12-25",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        12
       ],
       "tags": [],
       "isGeneric": false
@@ -11103,6 +13526,40 @@
       "isGeneric": false
     },
     {
+      "id": "ravioli di magro olio e salvia",
+      "name": "Ravioli di magro, olio e salvia",
+      "variants": [
+        "Ravioli di magro, olio e salvia"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "ravioli di ricotta al pomodoro",
       "name": "Ravioli di ricotta al pomodoro",
       "variants": [
@@ -11125,6 +13582,41 @@
           "date": "2026-12-19",
           "canteenId": "coni",
           "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "raviolini in brodo",
+      "name": "Raviolini in brodo",
+      "variants": [
+        "Raviolini in brodo"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "coni",
+          "meal": "cena",
           "course": "primi"
         }
       ],
@@ -11266,6 +13758,108 @@
         }
       ],
       "allergens": [
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "riso di lenticchie",
+      "name": "Riso di lenticchie",
+      "variants": [
+        "Riso di lenticchie"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "riso integrale alla parmigiana",
+      "name": "Riso integrale alla parmigiana",
+      "variants": [
+        "Riso integrale alla parmigiana"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        7,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "riso integrale con verdure",
+      "name": "Riso integrale con verdure",
+      "variants": [
+        "Riso integrale con verdure"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
         9
       ],
       "tags": [],
@@ -11426,6 +14020,39 @@
       "isGeneric": false
     },
     {
+      "id": "rotolo di frittata",
+      "name": "Rotolo di frittata",
+      "variants": [
+        "Rotolo di frittata"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        3,
+        7
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "saltimbocca di pollo",
       "name": "Saltimbocca di pollo",
       "variants": [
@@ -11521,6 +14148,41 @@
         }
       ],
       "allergens": [],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "scaloppine di tacchino",
+      "name": "Scaloppine di Tacchino",
+      "variants": [
+        "Scaloppine di Tacchino"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        7,
+        9,
+        12
+      ],
       "tags": [],
       "isGeneric": false
     },
@@ -11881,6 +14543,41 @@
       "isGeneric": false
     },
     {
+      "id": "spezzatino in bianco con patate",
+      "name": "Spezzatino in bianco con patate",
+      "variants": [
+        "Spezzatino in bianco con patate"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        7,
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "spiedini di carne mista senza salsiccia",
       "name": "Spiedini di carne mista (senza salsiccia)",
       "variants": [
@@ -11907,6 +14604,40 @@
         }
       ],
       "allergens": [
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "spiedini di pollo",
+      "name": "Spiedini di pollo",
+      "variants": [
+        "Spiedini di pollo"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "recentDates": [
+        {
+          "date": "2026-12-25",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        9,
         12
       ],
       "tags": [],
@@ -12055,6 +14786,42 @@
       "isGeneric": false
     },
     {
+      "id": "tagliatelle paglia e fieno con ragu",
+      "name": "Tagliatelle paglia e fieno con ragù",
+      "variants": [
+        "Tagliatelle paglia e fieno con ragù"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-22",
+      "lastSeen": "2026-12-22",
+      "recentDates": [
+        {
+          "date": "2026-12-22",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7,
+        9,
+        12
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "tofu al pomodoro",
       "name": "Tofu al pomodoro",
       "variants": [
@@ -12090,6 +14857,40 @@
       "tags": [
         "vegano"
       ],
+      "isGeneric": false
+    },
+    {
+      "id": "tortellini alla ricotta e spinaci con olio e salvia",
+      "name": "Tortellini alla ricotta e spinaci con olio e salvia",
+      "variants": [
+        "Tortellini alla ricotta e spinaci con olio e salvia"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "recentDates": [
+        {
+          "date": "2026-12-26",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7
+      ],
+      "tags": [],
       "isGeneric": false
     },
     {
@@ -12239,6 +15040,40 @@
       "isGeneric": false
     },
     {
+      "id": "tortino di patate e ceci",
+      "name": "Tortino di patate e ceci",
+      "variants": [
+        "Tortino di patate e ceci"
+      ],
+      "courses": [
+        "secondi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-23",
+      "lastSeen": "2026-12-23",
+      "recentDates": [
+        {
+          "date": "2026-12-23",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "secondi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "tortino ricotta broccoli e patate",
       "name": "Tortino ricotta, broccoli e patate",
       "variants": [
@@ -12311,10 +15146,10 @@
       "isGeneric": false
     },
     {
-      "id": "tranci di pizza margherita",
-      "name": "Tranci di pizza margherita",
+      "id": "trofie al forno con crema di zucca e speck",
+      "name": "Trofie al forno con crema di zucca e speck",
       "variants": [
-        "Tranci di pizza margherita"
+        "Trofie al forno con crema di zucca e speck"
       ],
       "courses": [
         "primi"
@@ -12326,19 +15161,20 @@
       "countByCanteen": {
         "coni": 1
       },
-      "firstSeen": "2026-12-12",
-      "lastSeen": "2026-12-12",
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27",
       "recentDates": [
         {
-          "date": "2026-12-12",
+          "date": "2026-12-27",
           "canteenId": "coni",
-          "meal": "cena",
+          "meal": "pranzo",
           "course": "primi"
         }
       ],
       "allergens": [
         1,
-        3
+        7,
+        9
       ],
       "tags": [],
       "isGeneric": false
@@ -12460,6 +15296,41 @@
       "isGeneric": false
     },
     {
+      "id": "vellutata di carote con pastina",
+      "name": "Vellutata di carote con pastina",
+      "variants": [
+        "Vellutata di carote con pastina"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-25",
+      "lastSeen": "2026-12-25",
+      "recentDates": [
+        {
+          "date": "2026-12-25",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
       "id": "vellutata di carote e zucchine con crostini",
       "name": "Vellutata di carote e zucchine con crostini",
       "variants": [
@@ -12480,6 +15351,40 @@
       "recentDates": [
         {
           "date": "2026-12-14",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        7,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "vellutata di ceci con pasta",
+      "name": "Vellutata di ceci con pasta",
+      "variants": [
+        "Vellutata di ceci con pasta"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-21",
+      "lastSeen": "2026-12-21",
+      "recentDates": [
+        {
+          "date": "2026-12-21",
           "canteenId": "coni",
           "meal": "cena",
           "course": "primi"
@@ -12980,28 +15885,69 @@
       "isGeneric": false
     },
     {
-      "id": "arrosto di maiale porchettato",
-      "name": "Arrosto di maiale porchettato",
+      "id": "zuppa di orzo farro e verdure",
+      "name": "Zuppa di orzo, farro e verdure",
       "variants": [
-        "Arrosto di maiale porchettato"
+        "Zuppa di orzo, farro e verdure"
       ],
       "courses": [
-        "secondi"
+        "primi"
       ],
       "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
+        "coni"
       ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 226,
-        "max": 226
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
       },
-      "allergens": [],
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "recentDates": [
+        {
+          "date": "2026-12-26",
+          "canteenId": "coni",
+          "meal": "pranzo",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        9
+      ],
+      "tags": [],
+      "isGeneric": false
+    },
+    {
+      "id": "zuppa di patate e fagioli",
+      "name": "Zuppa di patate e fagioli",
+      "variants": [
+        "Zuppa di patate e fagioli"
+      ],
+      "courses": [
+        "primi"
+      ],
+      "canteens": [
+        "coni"
+      ],
+      "totalCount": 1,
+      "countByCanteen": {
+        "coni": 1
+      },
+      "firstSeen": "2026-12-24",
+      "lastSeen": "2026-12-24",
+      "recentDates": [
+        {
+          "date": "2026-12-24",
+          "canteenId": "coni",
+          "meal": "cena",
+          "course": "primi"
+        }
+      ],
+      "allergens": [
+        1,
+        3,
+        9
+      ],
       "tags": [],
       "isGeneric": false
     },
@@ -13028,35 +15974,6 @@
       "isGeneric": false
     },
     {
-      "id": "bieta all'agro",
-      "name": "Bieta all'agro",
-      "variants": [
-        "Bieta all'agro"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 70,
-        "max": 70
-      },
-      "allergens": [],
-      "tags": [
-        "surgelato",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "bocconcini di maiale ai funghi",
       "name": "Bocconcini di maiale ai funghi",
       "variants": [
@@ -13079,34 +15996,6 @@
         "max": 232
       },
       "allergens": [],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "bocconcini di pollo burro e salvia",
-      "name": "Bocconcini di pollo burro e salvia",
-      "variants": [
-        "Bocconcini di pollo burro e salvia"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 177,
-        "max": 177
-      },
-      "allergens": [
-        7
-      ],
       "tags": [],
       "isGeneric": false
     },
@@ -13163,36 +16052,6 @@
       "allergens": [],
       "tags": [
         "surgelato",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "fagioli in umido",
-      "name": "Fagioli in umido",
-      "variants": [
-        "Fagioli in umido"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 201,
-        "max": 201
-      },
-      "allergens": [
-        9
-      ],
-      "tags": [
         "vegetariano"
       ],
       "isGeneric": false
@@ -13306,100 +16165,6 @@
       ],
       "tags": [
         "surgelato"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "frittata vegetariana",
-      "name": "Frittata vegetariana",
-      "variants": [
-        "Frittata vegetariana"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 256,
-        "max": 256
-      },
-      "allergens": [
-        3,
-        7
-      ],
-      "tags": [
-        "surgelato",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "gnocchetti al ragu",
-      "name": "Gnocchetti al ragù",
-      "variants": [
-        "Gnocchetti al ragù"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 447,
-        "max": 447
-      },
-      "allergens": [
-        1,
-        7,
-        9
-      ],
-      "tags": [
-        "surgelato"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "hamburger di legumi",
-      "name": "Hamburger di legumi",
-      "variants": [
-        "Hamburger di legumi"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 244,
-        "max": 244
-      },
-      "allergens": [
-        7
-      ],
-      "tags": [
-        "vegetariano"
       ],
       "isGeneric": false
     },
@@ -13528,100 +16293,6 @@
       "isGeneric": false
     },
     {
-      "id": "pasta alla carbonara vegetariana",
-      "name": "Pasta alla carbonara vegetariana",
-      "variants": [
-        "Pasta alla carbonara vegetariana"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 457,
-        "max": 457
-      },
-      "allergens": [
-        1,
-        3,
-        7
-      ],
-      "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta alla sorrentina",
-      "name": "Pasta alla sorrentina",
-      "variants": [
-        "Pasta alla sorrentina"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 522,
-        "max": 522
-      },
-      "allergens": [
-        1,
-        7
-      ],
-      "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta con melanzane",
-      "name": "Pasta con melanzane",
-      "variants": [
-        "Pasta con melanzane"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 399,
-        "max": 399
-      },
-      "allergens": [
-        1,
-        9
-      ],
-      "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "pasta e broccoli",
       "name": "Pasta e broccoli",
       "variants": [
@@ -13645,37 +16316,6 @@
       },
       "allergens": [
         1
-      ],
-      "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta e melanzane",
-      "name": "Pasta e melanzane",
-      "variants": [
-        "Pasta e melanzane"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 399,
-        "max": 399
-      },
-      "allergens": [
-        1,
-        9
       ],
       "tags": [
         "vegetariano"
@@ -13730,37 +16370,6 @@
       },
       "allergens": [
         1
-      ],
-      "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "pasta in crema di zucchine",
-      "name": "Pasta in crema di zucchine",
-      "variants": [
-        "Pasta in crema di zucchine"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 408,
-        "max": 408
-      },
-      "allergens": [
-        1,
-        7
       ],
       "tags": [
         "vegetariano"
@@ -13850,32 +16459,6 @@
       "isGeneric": false
     },
     {
-      "id": "pollo alla diavola",
-      "name": "Pollo alla diavola",
-      "variants": [
-        "Pollo alla diavola"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 542,
-        "max": 542
-      },
-      "allergens": [],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
       "id": "polpette di melanzane alla parmigiana",
       "name": "Polpette di melanzane alla parmigiana",
       "variants": [
@@ -13929,39 +16512,6 @@
       ],
       "tags": [
         "surgelato"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "polpette di verdure",
-      "name": "Polpette di verdure",
-      "variants": [
-        "Polpette di verdure"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 265,
-        "max": 265
-      },
-      "allergens": [
-        1,
-        3,
-        7
-      ],
-      "tags": [
-        "surgelato",
-        "vegetariano"
       ],
       "isGeneric": false
     },
@@ -14050,91 +16600,6 @@
       "kcalRange": {
         "min": 170,
         "max": 170
-      },
-      "allergens": [
-        7
-      ],
-      "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "purea di patate",
-      "name": "Purea di patate",
-      "variants": [
-        "Purea di patate"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 170,
-        "max": 170
-      },
-      "allergens": [
-        7
-      ],
-      "tags": [
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "quiche di verdure",
-      "name": "Quiche di verdure",
-      "variants": [
-        "Quiche di verdure"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "allergens": [],
-      "tags": [
-        "surgelato",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "riso e piselli",
-      "name": "Riso e piselli",
-      "variants": [
-        "Riso e piselli"
-      ],
-      "courses": [
-        "primi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 444,
-        "max": 444
       },
       "allergens": [
         7
@@ -14305,94 +16770,6 @@
       "isGeneric": false
     },
     {
-      "id": "spezzatino con patate",
-      "name": "Spezzatino con patate",
-      "variants": [
-        "Spezzatino con patate"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 291,
-        "max": 291
-      },
-      "allergens": [
-        9,
-        12
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "spezzatino di manzo all'arancia",
-      "name": "Spezzatino di manzo all'arancia",
-      "variants": [
-        "Spezzatino di manzo all'arancia"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 270,
-        "max": 270
-      },
-      "allergens": [
-        1
-      ],
-      "tags": [],
-      "isGeneric": false
-    },
-    {
-      "id": "spinaci al burro",
-      "name": "Spinaci al burro",
-      "variants": [
-        "Spinaci al burro"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 91,
-        "max": 91
-      },
-      "allergens": [
-        7
-      ],
-      "tags": [
-        "surgelato",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
       "id": "straccetti di vitello",
       "name": "Straccetti di vitello",
       "variants": [
@@ -14449,96 +16826,6 @@
       ],
       "tags": [
         "surgelato",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "torta rustica vegetariana",
-      "name": "Torta rustica vegetariana",
-      "variants": [
-        "Torta rustica vegetariana"
-      ],
-      "courses": [
-        "secondi"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 584,
-        "max": 584
-      },
-      "allergens": [
-        1,
-        3,
-        7
-      ],
-      "tags": [
-        "surgelato",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "tris di verdure",
-      "name": "Tris di verdure",
-      "variants": [
-        "Tris di verdure"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 121,
-        "max": 121
-      },
-      "allergens": [],
-      "tags": [
-        "surgelato",
-        "vegetariano"
-      ],
-      "isGeneric": false
-    },
-    {
-      "id": "verza ripassata",
-      "name": "Verza ripassata",
-      "variants": [
-        "Verza ripassata"
-      ],
-      "courses": [
-        "contorni"
-      ],
-      "canteens": [
-        "roma-tre",
-        "castro-laurenziano"
-      ],
-      "totalCount": 0,
-      "countByCanteen": {},
-      "firstSeen": "ciclo-vivenda",
-      "lastSeen": "ciclo-vivenda",
-      "recentDates": [],
-      "kcalRange": {
-        "min": 186,
-        "max": 186
-      },
-      "allergens": [],
-      "tags": [
         "vegetariano"
       ],
       "isGeneric": false
