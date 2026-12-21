@@ -47,8 +47,6 @@ const FIXTURE_FILES: Record<string, string> = {
   'casal-bertone': 'casal-bertone.html',
   'sette-sale': 'sette-sale.html',
   'foro-italico': 'foro-italico-roma.html',
-  'citta-metropolitana': 'citta-metropolitana-roma.html',
-  coni: 'coni.html',
 };
 
 async function readJson<T>(filePath: string): Promise<T> {

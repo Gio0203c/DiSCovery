@@ -301,10 +301,6 @@ export function TodayView({
           if (da !== db) return da - db;
           return 0;
         }
-        // Le mense secondarie restano in fondo al carosello salvo aggiunta ai preferiti
-        const aSec = Boolean(a.meta.secondary) && !a.isFavorite;
-        const bSec = Boolean(b.meta.secondary) && !b.isFavorite;
-        if (aSec !== bSec) return aSec ? 1 : -1;
         if (a.mealAvailable !== b.mealAvailable) return a.mealAvailable ? -1 : 1;
         if (a.isFavorite !== b.isFavorite) return a.isFavorite ? -1 : 1;
         return 0;
@@ -494,7 +490,7 @@ export function TodayView({
 
       {isCurrentWeek && romeNow.dayOfWeek === 7 && selectedDayOfWeek !== 7 && (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
-          Domenica le mense universitarie sono chiuse (attiva solo Centro Olimpico) · anteprima {formatWeekDateRange(menuPayload.mondayDate, menuPayload.sundayDate)}.
+          Domenica le mense DiSCo sono chiuse · anteprima {formatWeekDateRange(menuPayload.mondayDate, menuPayload.sundayDate)}.
         </div>
       )}
 

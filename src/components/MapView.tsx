@@ -215,10 +215,6 @@ export function MapView({
       if (sortMode === 'nearest' && a.distanceInfo && b.distanceInfo) {
         return a.distanceInfo.meters - b.distanceInfo.meters;
       }
-      // Le sedi secondarie restano in fondo all'elenco di default salvo aggiunta ai preferiti
-      const aSec = Boolean(a.meta.secondary) && !a.isFavorite;
-      const bSec = Boolean(b.meta.secondary) && !b.isFavorite;
-      if (aSec !== bSec) return aSec ? 1 : -1;
       const prioDiff =
         getStatusPriority(a.liveStatus) - getStatusPriority(b.liveStatus);
       if (prioDiff !== 0) return prioDiff;

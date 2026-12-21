@@ -4,16 +4,14 @@
  * lo stato di apertura, gli snapshot settimanali archiviati e il database storico dei piatti.
  */
 
-/** Identificativi univoci delle 8 mense a Roma coperte dall'app (6 principali DiSCo + 2 sedi CIMAS secondarie). */
+/** Identificativi univoci delle 6 mense DiSCo Lazio a Roma coperte dall'app. */
 export type CanteenId =
   | 'de-lollis'
   | 'casal-bertone'
   | 'sette-sale'
   | 'foro-italico'
   | 'roma-tre'
-  | 'castro-laurenziano'
-  | 'citta-metropolitana'
-  | 'coni';
+  | 'castro-laurenziano';
 
 /** Gestore della mensa: CIMAS pubblica i menù settimanali online; Vivenda usa un ciclo PDF di 4 settimane. */
 export type Provider = 'cimas' | 'vivenda';
@@ -106,8 +104,6 @@ export interface CanteenMetadata {
   address: string;
   area: string;
   provider: Provider;
-  /** True per sedi romane meno usate rispetto alle 6 mense universitarie principali (ordinate in fondo di default). */
-  secondary?: boolean;
   sourceUrl?: string;
   mapsUrl: string;
   /** Coordinate geografiche per mappa interattiva e calcolo della distanza. */

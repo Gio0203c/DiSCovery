@@ -12,13 +12,8 @@ import {
 } from '../src/lib/geo';
 
 describe('coordinate mense e helper geografici', () => {
-  it('include coordinate valide nell’area di Roma per tutte le 8 mense e tiene le secondarie in fondo', () => {
-    expect(CANTEENS).toHaveLength(8);
-    expect(CANTEENS.slice(-2).map((c) => c.id)).toEqual([
-      'citta-metropolitana',
-      'coni',
-    ]);
-    expect(CANTEENS.slice(-2).every((c) => c.secondary === true)).toBe(true);
+  it('include coordinate valide nell’area di Roma per tutte le 6 mense DiSCo', () => {
+    expect(CANTEENS).toHaveLength(6);
     for (const canteen of CANTEENS) {
       expect(canteen.coords.lat).toBeGreaterThan(41.8);
       expect(canteen.coords.lat).toBeLessThan(42.0);
@@ -109,7 +104,7 @@ describe('coordinate mense e helper geografici', () => {
       CANTEEN_BY_ID['de-lollis'].coords,
       CANTEENS,
     );
-    expect(Object.keys(fallback)).toHaveLength(8);
+    expect(Object.keys(fallback)).toHaveLength(6);
     expect(fallback['de-lollis']?.source).toBe('straight');
     expect(fallback['de-lollis']?.meters).toBe(0);
     expect(fallback['de-lollis']?.walkMinutes).toBe(1);

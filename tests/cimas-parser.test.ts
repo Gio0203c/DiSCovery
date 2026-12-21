@@ -150,66 +150,6 @@ describe('parseCimasHtml', () => {
     expect(tofu?.kcal).toBe(300);
   });
 
-  it('parsa Città Metropolitana estraendo orario Lun–Gio 12:30–15:30, note e tag surgelato (*)', () => {
-    const menu = parseCimasHtml(
-      loadFixture('citta-metropolitana-roma.html'),
-      CANTEEN_BY_ID['citta-metropolitana'],
-    );
-
-    expect(menu.days).toHaveLength(4);
-    expect(menu.days[0].meals.pranzo?.available).toBe(false);
-    expect(menu.days[0].meals.pranzo?.closedReason).toMatch(/festivit/i);
-    expect(menu.days[2].meals.pranzo?.available).toBe(true);
-    expect(menu.days[2].meals.cena).toBeUndefined();
-
-    expect(menu.hoursText).toContain('12:30');
-    expect(menu.hoursText).toContain('15:30');
-    expect(menu.notes).toContain('MENU GRILL');
-    expect(menu.schedule[3]?.pranzo).toEqual({ open: '12:30', close: '15:30' });
-    expect(menu.schedule[5]).toBeUndefined();
-
-    const allDishes = getAllDishes(menu);
-    const lasagna = allDishes.find((d) => d.name === 'Lasagna ai carciofi');
-    expect(lasagna).toBeDefined();
-    expect(lasagna?.tags).toContain('surgelato');
-    expect(lasagna?.allergens).toEqual([1, 3, 6, 7, 9, 10]);
-
-    const ombrina = allDishes.find((d) =>
-      d.name === 'Filetto di ombrina in crosta di patate',
-    );
-    expect(ombrina?.tags).toContain('surgelato');
-    expect(ombrina?.allergens).toEqual([2, 4, 14]);
-
-    const burger = allDishes.find((d) => d.name === 'Burger di verdure');
-    expect(burger?.tags).toContain('surgelato');
-    expect(burger?.allergens).toEqual([1, 6, 10]);
-  });
-
-  it('parsa CONI gestendo Lun–Dom Pranzo/Cena e tag <sup> anche annidati', () => {
-    const menu = parseCimasHtml(loadFixture('coni.html'), CANTEEN_BY_ID.coni);
-
-    expect(menu.days).toHaveLength(7);
-    expect(menu.days[5].meals.cena?.available).toBe(true);
-    expect(menu.days[6].dayName).toBe('Domenica');
-    expect(menu.days[6].meals.pranzo?.available).toBe(true);
-    expect(menu.days[6].meals.cena?.available).toBe(true);
-    expect(menu.schedule[7]?.pranzo).toEqual({ open: '12:00', close: '14:30' });
-    expect(menu.schedule[7]?.cena).toEqual({ open: '19:00', close: '21:00' });
-
-    const allDishes = getAllDishes(menu);
-    const orzotto = allDishes.find((d) => d.name === 'Orzotto con verdure');
-    expect(orzotto).toBeDefined();
-    expect(orzotto?.allergens).toEqual([1, 3, 7, 9]);
-
-    const roastBeef = allDishes.find((d) => d.name === 'Roast-beef');
-    expect(roastBeef).toBeDefined();
-    expect(roastBeef?.allergens).toEqual([9, 12]);
-
-    const risotto = allDishes.find((d) => d.name === 'Risotto ai 4 formaggi');
-    expect(risotto).toBeDefined();
-    expect(risotto?.allergens).toEqual([1, 7, 8, 12]);
-  });
-
   it('gestisce refusi CIMAS come 150kcqal e 1-101-3-6-7-2-4-14', () => {
     const html = loadFixture('sette-sale.html').replace(
       /Arrosto di maiale al marsala[\s\S]*?<\/li>/,

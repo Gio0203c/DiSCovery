@@ -141,56 +141,6 @@ export const CANTEENS: CanteenMetadata[] = [
       5: { pranzo: { open: '12:00', close: '15:00' } },
     },
   },
-  {
-    id: 'citta-metropolitana',
-    name: 'Ribotta',
-    shortName: 'Ribotta',
-    subtitle: 'Città Metropolitana · Punto Ristoro EUR',
-    address: 'Via Giorgio Ribotta 41/43, Roma',
-    area: 'EUR / Torrino',
-    provider: 'cimas',
-    secondary: true,
-    sourceUrl: 'https://www.cimasristorazione.com/menu-mense/citta-metropolitana-roma/',
-    mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Via+Giorgio+Ribotta+41+Roma',
-    coords: { lat: 41.8171, lng: 12.4569 },
-    defaultHoursSummary: 'Lun–Gio 12:30–15:30 (solo pranzo)',
-    defaultSchedule: {
-      1: { pranzo: { open: '12:30', close: '15:30' } },
-      2: { pranzo: { open: '12:30', close: '15:30' } },
-      3: { pranzo: { open: '12:30', close: '15:30' } },
-      4: { pranzo: { open: '12:30', close: '15:30' } },
-    },
-    defaultNotes:
-      'Disponibili ogni giorno pasta/riso in bianco o al pomodoro, piatti freddi, verdure di stagione e menù alternativi (Grill, Insalatona, Hamburger, Piadina, Pizza).',
-  },
-  {
-    id: 'coni',
-    name: 'Centro Olimpico',
-    shortName: 'Centro Olimpico',
-    subtitle: 'CONI · Acqua Acetosa',
-    address: 'Largo Giulio Onesti 1, Roma',
-    area: 'Acqua Acetosa / Parioli',
-    provider: 'cimas',
-    secondary: true,
-    sourceUrl: 'https://www.cimasristorazione.com/menu-mense/coni/',
-    mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Centro+Preparazione+Olimpica+Giulio+Onesti+Largo+Giulio+Onesti+1+Roma',
-    coords: { lat: 41.9376, lng: 12.4925 },
-    defaultHoursSummary:
-      'Lun–Dom Pranzo e Cena (orari indicativi 12:00–14:30 · 19:00–21:00)',
-    defaultSchedule: {
-      1: { pranzo: { open: '12:00', close: '14:30' }, cena: { open: '19:00', close: '21:00' } },
-      2: { pranzo: { open: '12:00', close: '14:30' }, cena: { open: '19:00', close: '21:00' } },
-      3: { pranzo: { open: '12:00', close: '14:30' }, cena: { open: '19:00', close: '21:00' } },
-      4: { pranzo: { open: '12:00', close: '14:30' }, cena: { open: '19:00', close: '21:00' } },
-      5: { pranzo: { open: '12:00', close: '14:30' }, cena: { open: '19:00', close: '21:00' } },
-      6: { pranzo: { open: '12:00', close: '14:30' }, cena: { open: '19:00', close: '21:00' } },
-      7: { pranzo: { open: '12:00', close: '14:30' }, cena: { open: '19:00', close: '21:00' } },
-    },
-    defaultNotes:
-      'Mensa interna del Centro di Preparazione Olimpica "Giulio Onesti": accesso regolamentato per atleti, tecnici, ospiti e personale autorizzato; gli orari seguono i raduni federali.',
-  },
 ];
 
 /** Accesso rapido ai metadati di una mensa dato il suo `CanteenId`. */
