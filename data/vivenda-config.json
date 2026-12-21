@@ -14,5 +14,13 @@
     { "date": "2027-05-01", "name": "Festa dei Lavoratori" },
     { "date": "2027-06-02", "name": "Festa della Repubblica" },
     { "date": "2027-06-29", "name": "SS. Pietro e Paolo (Roma)" }
+  ],
+  "closures": [
+    {
+      "startDate": "2026-12-20",
+      "endDate": "2027-01-06",
+      "reopenDate": "2027-01-07",
+      "message": "La mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi."
+    }
   ]
 }

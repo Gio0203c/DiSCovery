@@ -133,6 +133,15 @@ describe('weeks navigation & unpublished handling', () => {
     expect(future?.canteens['de-lollis'].sourceStatus).toBe('unpublished');
     expect(future?.canteens['de-lollis'].days).toHaveLength(0);
     expect(future?.canteens['castro-laurenziano'].sourceStatus).toBe('static_cycle');
-    expect(future?.canteens['castro-laurenziano'].days).toHaveLength(5);
+    expect(future?.canteens['castro-laurenziano'].days).toHaveLength(0);
+    expect(future?.canteens['castro-laurenziano'].closure?.reopenDate).toBe('2027-01-07');
+
+    const afterReopen = buildFutureWeekPayload(
+      '2027-W02',
+      baseMenus,
+      { config, dataset },
+      null,
+    );
+    expect(afterReopen?.canteens['castro-laurenziano'].days).toHaveLength(5);
   });
 });

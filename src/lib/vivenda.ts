@@ -94,13 +94,35 @@ export function buildVivendaCanteenWeekMenu(
   }
 
   const holidayMap = new Map(config.holidays.map((h) => [h.date, h.name]));
+  const closures = config.closures ?? [];
   const fridayIso = addDaysToIso(mondayIso, 4);
+
+  const fullClosure = closures.find(
+    (c) => mondayIso >= c.startDate && fridayIso <= c.endDate,
+  );
+  if (fullClosure) {
+    return {
+      canteenId: canteen.id,
+      provider: 'vivenda',
+      weekLabel: `${weekSeed.label} di 4 · dal ${formatShortItalianDate(mondayIso)} al ${formatShortItalianDate(fridayIso)}`,
+      hoursText: canteen.defaultHoursSummary,
+      schedule: canteen.defaultSchedule,
+      notes: canteen.defaultNotes,
+      vivendaWeekNumber: weekNumber,
+      days: [],
+      sourceStatus: 'static_cycle',
+      closure: fullClosure,
+    };
+  }
 
   const days: DayMenu[] = weekSeed.days.map((daySeed) => {
     const date = addDaysToIso(mondayIso, daySeed.dayOfWeek - 1);
     const holidayName = holidayMap.get(date);
+    const activeClosure = closures.find(
+      (c) => date >= c.startDate && date <= c.endDate,
+    );
 
-    if (holidayName) {
+    if (holidayName || activeClosure) {
       return {
         date,
         dayOfWeek: daySeed.dayOfWeek,
@@ -109,7 +131,9 @@ export function buildVivendaCanteenWeekMenu(
         meals: {
           pranzo: {
             available: false,
-            closedReason: `Chiuso per festività (${holidayName})`,
+            closedReason: holidayName
+              ? `Chiuso per festività (${holidayName})`
+              : 'Chiusa per le festività natalizie',
             courses: [],
           },
         },

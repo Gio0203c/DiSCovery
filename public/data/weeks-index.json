@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-21T00:32:05.727Z",
+  "generatedAt": "2026-12-21T11:18:30.316Z",
   "weeks": [
     {
       "weekId": "2026-W52",
       "mondayDate": "2026-12-21",
       "sundayDate": "2026-12-27",
       "vivendaWeekNumber": 4,
-      "scrapedAt": "2026-12-21T00:32:05.727Z",
+      "scrapedAt": "2026-12-21T11:18:30.316Z",
       "canteenCount": 8
     },
     {
@@ -14,7 +14,7 @@
       "mondayDate": "2026-12-14",
       "sundayDate": "2026-12-20",
       "vivendaWeekNumber": 3,
-      "scrapedAt": "2026-12-20T15:38:01.387Z",
+      "scrapedAt": "2026-12-20T10:57:07.943Z",
       "canteenCount": 8
     },
     {

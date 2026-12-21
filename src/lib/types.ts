@@ -206,6 +206,7 @@ export interface VivendaConfig {
   anchorWeekNumber: 1 | 2 | 3 | 4;
   cycleLength: 4;
   holidays: VivendaHoliday[];
+  closures?: CanteenClosureNotice[];
 }
 
 export interface VivendaDishSeed {
