@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T11:18:30.316Z",
+  "generatedAt": "2026-12-21T13:17:42.505Z",
   "weekId": "2026-W52",
   "mondayDate": "2026-12-21",
   "sundayDate": "2026-12-27",
@@ -247,8 +247,8 @@
     "citta-metropolitana": {
       "canteenId": "citta-metropolitana",
       "provider": "cimas",
-      "weekLabel": "Settimana dal 20 Dicembre 2026 al 06 Gennaio 2027",
-      "hoursText": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi. Vi auguriamo buone feste! 🎄✨",
+      "weekLabel": "Settimana dal 21 Dicembre 2026 al 24 Dicembre 2026",
+      "hoursText": "Siamo aperti dal lunedì al giovedì · Dalle 12:30 alle 15:30",
       "schedule": {
         "1": {
           "pranzo": {
@@ -275,15 +275,403 @@
           }
         }
       },
-      "notes": "Disponibili ogni giorno pasta/riso in bianco o al pomodoro, piatti freddi, verdure di stagione e menù alternativi (Grill, Insalatona, Hamburger, Piadina, Pizza).",
-      "days": [],
-      "sourceStatus": "live",
-      "closure": {
-        "startDate": "2026-12-20",
-        "endDate": "2027-01-06",
-        "reopenDate": "2027-01-07",
-        "message": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi."
-      }
+      "notes": "Vi informiamo che la mensa resterà chiusa per le festività natalizie i giorni: 24,25,26 e 31 Dicembre e 01, 06 Gennaio Ogni giorno saranno disponibili: • Pasta/Riso in bianco o al pomodoro come primo • Piatti freddi a base di formaggi/prosciutto/salmone/uova come secondi • Verdura al vapore e crudites di verdure stagionali come contorni • Frutta o macedonia/yogurt alla frutta o bianco o bianco magro/dessert o dolce (crostata, ciambellone, etc…) 3 volte a settimana E saranno presenti anche i seguenti menù: • MENU GRILL (secondo di carne o pesce alla griglia + contorno di verdure + frutta/yogurt/dessert) • MENU INSALATONA (insalatona piatto unico + frutta/yogurt/dessert) • MENU HAMBURGER (panino con hamburger + patate fritte + frutta/yogurt/dessert) • MENU PIADINA (piadina farcita + patate fritte + frutta/yogurt/dessert) • MENU PIZZA (trancio di pizza + patate fritte + frutta/yogurt/dessert)",
+      "days": [
+        {
+          "date": "2026-12-21",
+          "dayOfWeek": 1,
+          "dayName": "Lunedì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Girello di manzo al pepe verde",
+                      "normalizedKey": "girello di manzo al pepe verde",
+                      "tags": [],
+                      "allergens": [
+                        7,
+                        10,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Girello di manzo al pepe verde 10/7/12"
+                    },
+                    {
+                      "name": "trancio di salmone o tonno in crosta di sesamo e soia",
+                      "normalizedKey": "trancio di salmone o tonno in crosta di sesamo e soia",
+                      "tags": [],
+                      "allergens": [
+                        2,
+                        4,
+                        6,
+                        11,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "trancio di salmone o tonno in crosta di sesamo e soia 2/4/14/11/6"
+                    },
+                    {
+                      "name": "Parmigiana di melanzane",
+                      "normalizedKey": "parmigiana di melanzane",
+                      "tags": [],
+                      "allergens": [
+                        3,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Parmigiana di melanzane 7/3"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Cicoria saltata",
+                      "normalizedKey": "cicoria saltata",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Cicoria* saltata"
+                    },
+                    {
+                      "name": "Patate al forno al rosmarino e paprika dolce",
+                      "normalizedKey": "patate al forno al rosmarino e paprika dolce",
+                      "tags": [],
+                      "allergens": [
+                        1
+                      ],
+                      "isGeneric": false,
+                      "raw": "Patate al forno al rosmarino e paprika dolce 1"
+                    },
+                    {
+                      "name": "Ceci tostati allo zafferano",
+                      "normalizedKey": "ceci tostati allo zafferano",
+                      "tags": [],
+                      "allergens": [
+                        1
+                      ],
+                      "isGeneric": false,
+                      "raw": "Ceci tostati allo zafferano 1"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-22",
+          "dayOfWeek": 2,
+          "dayName": "Martedì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Risotto alla pescatora",
+                      "normalizedKey": "risotto alla pescatora",
+                      "tags": [],
+                      "allergens": [
+                        2,
+                        4,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Risotto alla pescatora 2/4/14"
+                    },
+                    {
+                      "name": "Pasta e ceci",
+                      "normalizedKey": "pasta e ceci",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        11,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta e ceci 1/10/13/6/9/11"
+                    },
+                    {
+                      "name": "Pasta al pesto",
+                      "normalizedKey": "pasta al pesto",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        2,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta al pesto 1/10/13/6/8/7/9/11/12/2/4/14/5"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Filetto di merluzzo alla mugnaia",
+                      "normalizedKey": "filetto di merluzzo alla mugnaia",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [
+                        1,
+                        2,
+                        4,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Filetto di merluzzo* alla mugnaia 2/4/14/1"
+                    },
+                    {
+                      "name": "Omelette al formaggio",
+                      "normalizedKey": "omelette al formaggio",
+                      "tags": [],
+                      "allergens": [
+                        3,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Omelette al formaggio 7/3"
+                    },
+                    {
+                      "name": "Arrosto di tacchino al forno",
+                      "normalizedKey": "arrosto di tacchino al forno",
+                      "tags": [],
+                      "allergens": [
+                        9,
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Arrosto di tacchino al forno 12/9"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Carote al vapore",
+                      "normalizedKey": "carote al vapore",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Carote al vapore"
+                    },
+                    {
+                      "name": "Bietole olio e limone",
+                      "normalizedKey": "bietole olio e limone",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Bietole* olio e limone"
+                    },
+                    {
+                      "name": "Fagioli in agrodolce",
+                      "normalizedKey": "fagioli in agrodolce",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        6,
+                        10,
+                        11,
+                        12,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Fagioli in agrodolce 11/10/13/6/12/1"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-23",
+          "dayOfWeek": 3,
+          "dayName": "Mercoledì",
+          "meals": {
+            "pranzo": {
+              "available": true,
+              "courses": [
+                {
+                  "category": "primi",
+                  "label": "Primi",
+                  "dishes": [
+                    {
+                      "name": "Pasta in salsa aurora",
+                      "normalizedKey": "pasta in salsa aurora",
+                      "tags": [],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pasta in salsa aurora 1/10/13/6/7/3"
+                    },
+                    {
+                      "name": "Minestrone di verdure con pasta corta",
+                      "normalizedKey": "minestrone di verdure con pasta corta",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [
+                        1,
+                        6,
+                        9,
+                        10,
+                        13
+                      ],
+                      "isGeneric": false,
+                      "raw": "Minestrone di verdure* con pasta corta 1/10/13/6/9"
+                    },
+                    {
+                      "name": "Risotto alla zucca",
+                      "normalizedKey": "risotto alla zucca",
+                      "tags": [],
+                      "allergens": [
+                        3,
+                        7
+                      ],
+                      "isGeneric": false,
+                      "raw": "Risotto alla zucca 7/3"
+                    }
+                  ]
+                },
+                {
+                  "category": "secondi",
+                  "label": "Secondi",
+                  "dishes": [
+                    {
+                      "name": "Pollo al forno",
+                      "normalizedKey": "pollo al forno",
+                      "tags": [],
+                      "allergens": [
+                        12
+                      ],
+                      "isGeneric": false,
+                      "raw": "Pollo al forno 12"
+                    },
+                    {
+                      "name": "Torta rustica con spinaci e mozzarella",
+                      "normalizedKey": "torta rustica con spinaci e mozzarella",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [
+                        1,
+                        3,
+                        6,
+                        7,
+                        9,
+                        10
+                      ],
+                      "isGeneric": false,
+                      "raw": "Torta rustica * con spinaci* e mozzarella 1/7/3/6/10/9"
+                    },
+                    {
+                      "name": "Filetto di platessa in crosta di patate",
+                      "normalizedKey": "filetto di platessa in crosta di patate",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [
+                        2,
+                        4,
+                        14
+                      ],
+                      "isGeneric": false,
+                      "raw": "Filetto di platessa* in crosta di patate 2/4/14"
+                    }
+                  ]
+                },
+                {
+                  "category": "contorni",
+                  "label": "Contorni",
+                  "dishes": [
+                    {
+                      "name": "Verza ripassata",
+                      "normalizedKey": "verza ripassata",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Verza* ripassata"
+                    },
+                    {
+                      "name": "Patate al forno",
+                      "normalizedKey": "patate al forno",
+                      "tags": [],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Patate al forno"
+                    },
+                    {
+                      "name": "Piselli al tegame",
+                      "normalizedKey": "piselli al tegame",
+                      "tags": [
+                        "surgelato"
+                      ],
+                      "allergens": [],
+                      "isGeneric": false,
+                      "raw": "Piselli* al tegame"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "date": "2026-12-24",
+          "dayOfWeek": 4,
+          "dayName": "Giovedì",
+          "meals": {
+            "pranzo": {
+              "available": false,
+              "closedReason": "CHIUSO PER FESTIVITA'",
+              "courses": []
+            }
+          }
+        }
+      ],
+      "sourceStatus": "live"
     },
     "coni": {
       "canteenId": "coni",
