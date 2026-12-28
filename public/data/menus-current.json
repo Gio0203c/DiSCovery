@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-21T14:52:59.427Z",
-  "weekId": "2026-W52",
-  "mondayDate": "2026-12-21",
-  "sundayDate": "2026-12-27",
-  "vivendaWeekNumber": 4,
+  "generatedAt": "2026-12-28T14:36:32.179Z",
+  "weekId": "2026-W53",
+  "mondayDate": "2026-12-28",
+  "sundayDate": "2027-01-03",
+  "vivendaWeekNumber": 1,
   "warnings": {},
   "canteens": {
     "de-lollis": {
@@ -247,7 +247,7 @@
     "castro-laurenziano": {
       "canteenId": "castro-laurenziano",
       "provider": "vivenda",
-      "weekLabel": "Settimana IV di 4 · dal 21 dic al 25 dic",
+      "weekLabel": "Settimana I di 4 · dal 28 dic al 1 gen",
       "hoursText": "Lun–Ven 11:45–15:00 (solo pranzo)",
       "schedule": {
         "1": {
@@ -282,7 +282,7 @@
         }
       },
       "notes": "Menù ciclico Vivenda su 4 settimane. Legenda primi: C=Condito, V=Vegetariano, M=Minestra/Legumi, NML=Normale/In bianco. *Può contenere prodotti surgelati.",
-      "vivendaWeekNumber": 4,
+      "vivendaWeekNumber": 1,
       "days": [],
       "sourceStatus": "static_cycle",
       "closure": {
@@ -295,7 +295,7 @@
     "roma-tre": {
       "canteenId": "roma-tre",
       "provider": "vivenda",
-      "weekLabel": "Settimana IV di 4 · dal 21 dic al 25 dic",
+      "weekLabel": "Settimana I di 4 · dal 28 dic al 1 gen",
       "hoursText": "Lun–Ven 12:00–15:00 (solo pranzo)",
       "schedule": {
         "1": {
@@ -330,7 +330,7 @@
         }
       },
       "notes": "Menù ciclico Vivenda su 4 settimane. Legenda primi: C=Condito, V=Vegetariano, M=Minestra/Legumi, NML=Normale/In bianco. *Può contenere prodotti surgelati.",
-      "vivendaWeekNumber": 4,
+      "vivendaWeekNumber": 1,
       "days": [],
       "sourceStatus": "static_cycle",
       "closure": {

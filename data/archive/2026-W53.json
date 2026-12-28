@@ -1,0 +1,344 @@
+{
+  "weekId": "2026-W53",
+  "mondayDate": "2026-12-28",
+  "sundayDate": "2027-01-03",
+  "vivendaWeekNumber": 1,
+  "scrapedAt": "2026-12-28T14:36:32.179Z",
+  "contentHash": "b83904875646d23e1effc484a9e302e204d9a5d09a4fe8433feb117c32781e6e",
+  "canteens": {
+    "de-lollis": {
+      "canteenId": "de-lollis",
+      "provider": "cimas",
+      "weekLabel": "Settimana dal 20 Dicembre 2026 al 06 Gennaio 2027",
+      "hoursText": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi. Vi auguriamo buone feste! 🎄✨",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "18:45",
+            "close": "21:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "18:45",
+            "close": "21:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "18:45",
+            "close": "21:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "18:45",
+            "close": "21:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "18:45",
+            "close": "21:00"
+          }
+        },
+        "6": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        }
+      },
+      "notes": "Possibilità di servizio take away erogato nel rispetto dei due turni.",
+      "days": [],
+      "sourceStatus": "live",
+      "closure": {
+        "startDate": "2026-12-20",
+        "endDate": "2027-01-06",
+        "reopenDate": "2027-01-07",
+        "message": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi."
+      }
+    },
+    "casal-bertone": {
+      "canteenId": "casal-bertone",
+      "provider": "cimas",
+      "weekLabel": "Settimana dal 20 Dicembre 2026 al 06 Gennaio 2027",
+      "hoursText": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi. Vi auguriamo buone feste! 🎄✨",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          },
+          "cena": {
+            "open": "19:00",
+            "close": "21:00"
+          }
+        },
+        "6": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        }
+      },
+      "notes": "Disponibile tutti i giorni vegetariano e mozzarella in sostituzione del primo, pasto gluten free solo su prenotazione.",
+      "days": [],
+      "sourceStatus": "live",
+      "closure": {
+        "startDate": "2026-12-20",
+        "endDate": "2027-01-06",
+        "reopenDate": "2027-01-07",
+        "message": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi."
+      }
+    },
+    "sette-sale": {
+      "canteenId": "sette-sale",
+      "provider": "cimas",
+      "weekLabel": "Settimana dal 20 Dicembre 2026 al 06 Gennaio 2027",
+      "hoursText": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi. Vi auguriamo buone feste! 🎄✨",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        }
+      },
+      "days": [],
+      "sourceStatus": "live",
+      "closure": {
+        "startDate": "2026-12-20",
+        "endDate": "2027-01-06",
+        "reopenDate": "2027-01-07",
+        "message": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi."
+      }
+    },
+    "foro-italico": {
+      "canteenId": "foro-italico",
+      "provider": "cimas",
+      "weekLabel": "Settimana dal 20 Dicembre 2026 al 06 Gennaio 2027",
+      "hoursText": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi. Vi auguriamo buone feste! 🎄✨",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        }
+      },
+      "days": [],
+      "sourceStatus": "live",
+      "closure": {
+        "startDate": "2026-12-20",
+        "endDate": "2027-01-06",
+        "reopenDate": "2027-01-07",
+        "message": "Vi informiamo che la mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi."
+      }
+    },
+    "castro-laurenziano": {
+      "canteenId": "castro-laurenziano",
+      "provider": "vivenda",
+      "weekLabel": "Settimana I di 4 · dal 28 dic al 1 gen",
+      "hoursText": "Lun–Ven 11:45–15:00 (solo pranzo)",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "11:45",
+            "close": "15:00"
+          }
+        }
+      },
+      "notes": "Menù ciclico Vivenda su 4 settimane. Legenda primi: C=Condito, V=Vegetariano, M=Minestra/Legumi, NML=Normale/In bianco. *Può contenere prodotti surgelati.",
+      "vivendaWeekNumber": 1,
+      "days": [],
+      "sourceStatus": "static_cycle",
+      "closure": {
+        "startDate": "2026-12-20",
+        "endDate": "2027-01-06",
+        "reopenDate": "2027-01-07",
+        "message": "La mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi."
+      }
+    },
+    "roma-tre": {
+      "canteenId": "roma-tre",
+      "provider": "vivenda",
+      "weekLabel": "Settimana I di 4 · dal 28 dic al 1 gen",
+      "hoursText": "Lun–Ven 12:00–15:00 (solo pranzo)",
+      "schedule": {
+        "1": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "2": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "3": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "4": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        },
+        "5": {
+          "pranzo": {
+            "open": "12:00",
+            "close": "15:00"
+          }
+        }
+      },
+      "notes": "Menù ciclico Vivenda su 4 settimane. Legenda primi: C=Condito, V=Vegetariano, M=Minestra/Legumi, NML=Normale/In bianco. *Può contenere prodotti surgelati.",
+      "vivendaWeekNumber": 1,
+      "days": [],
+      "sourceStatus": "static_cycle",
+      "closure": {
+        "startDate": "2026-12-20",
+        "endDate": "2027-01-06",
+        "reopenDate": "2027-01-07",
+        "message": "La mensa resterà chiusa per le festività natalizie dal 20 dicembre al 6 gennaio compresi."
+      }
+    }
+  }
+}
